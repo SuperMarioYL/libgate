@@ -16,15 +16,19 @@ import { describe, expect, it } from 'vitest';
  *   apis          member name -> annotation record (shape owned by the loader;
  *                 this suite only requires a populated object)
  *
- * Until the table is generated, the suite is skipped rather than failed: the
- * contract is stated here, and the data artifact lands with its generator.
+ * Before the generator ships, no data/ directory exists and the suite is skipped
+ * rather than failed: the contract is stated here, and the artifact arrives with
+ * its generator. Once data/ does exist, the index is part of the contract, so a
+ * missing data/wx-api-index.json fails the suite instead of silently skipping.
  */
 
+const DATA_DIR = fileURLToPath(new URL('../data', import.meta.url));
 const INDEX_FILE = fileURLToPath(new URL('../data/wx-api-index.json', import.meta.url));
 const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
 
+const dataDirPresent = existsSync(DATA_DIR);
 const indexFilePresent = existsSync(INDEX_FILE);
-const pendingNote = indexFilePresent ? '' : ' (pending: run npm run data:build)';
+const pendingNote = dataDirPresent ? '' : ' (pending: run npm run data:build)';
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'));
@@ -53,8 +57,16 @@ function pinnedTypingsVersion(): string {
   );
 }
 
-describe.skipIf(!indexFilePresent)(`data/wx-api-index.json provenance${pendingNote}`, () => {
-  it('records a table version and an ISO-8601 retrieval date', () => {
+describe.skipIf(!dataDirPresent)(`data/wx-api-index.json provenance${pendingNote}`, () => {
+  it('commits the generated index once a data/ directory exists', () => {
+    if (!indexFilePresent) {
+      throw new Error(
+        `data/wx-api-index.json is missing (expected at ${INDEX_FILE}); run npm run data:build to generate it`,
+      );
+    }
+  });
+
+  it.skipIf(!indexFilePresent)('records a table version and an ISO-8601 retrieval date', () => {
     const index = recordField(readJson(INDEX_FILE), 'index');
     stringField(index.dataVersion, 'dataVersion');
 
@@ -63,7 +75,7 @@ describe.skipIf(!indexFilePresent)(`data/wx-api-index.json provenance${pendingNo
     expect(Number.isNaN(Date.parse(retrievedAt))).toBe(false);
   });
 
-  it('records the exact typings package and MIT attribution it was generated from', () => {
+  it.skipIf(!indexFilePresent)('records the exact typings package and MIT attribution it was generated from', () => {
     const index = recordField(readJson(INDEX_FILE), 'index');
     const source = recordField(index.source, 'source');
 
@@ -79,7 +91,7 @@ describe.skipIf(!indexFilePresent)(`data/wx-api-index.json provenance${pendingNo
     }
   });
 
-  it('records the annotated / plugin-only / unannotated tallies and a populated api map', () => {
+  it.skipIf(!indexFilePresent)('records the annotated / plugin-only / unannotated tallies and a populated api map', () => {
     const index = recordField(readJson(INDEX_FILE), 'index');
     const coverage = recordField(index.coverage, 'coverage');
 
