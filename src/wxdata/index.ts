@@ -13,8 +13,12 @@ export interface ApiAnnotation {
 
 /** What the repository itself can decide about one privacy interface. */
 export interface PrivacyDeclaration {
-  /** `location` marks one of the eight app.json requiredPrivateInfos keys. */
-  scope: 'location';
+  /**
+   * `location` marks one of the eight app.json requiredPrivateInfos keys, which the repo
+   * can verify. `console` marks a privacy interface whose 《隐私保护指引》 declaration
+   * lives in the MP console, so it can only ever be advisory.
+   */
+  scope: 'location' | 'console';
   /** Information the interface collects, per the platform's privacy mapping. */
   collects: string;
 }
@@ -125,11 +129,12 @@ function validateIndex(value: unknown, path: string): WxApiIndex {
   const privacy: Record<string, PrivacyDeclaration> = {};
   for (const [name, entry] of Object.entries(rawPrivacy)) {
     const declaration = jsonObject(entry, `privacy.${name}`, path);
-    if (declaration.scope !== 'location') {
-      throw new WxApiIndexError(`${path}: privacy.${name}.scope must be "location"`);
+    const scope = declaration.scope;
+    if (scope !== 'location' && scope !== 'console') {
+      throw new WxApiIndexError(`${path}: privacy.${name}.scope must be "location" or "console"`);
     }
     privacy[name] = {
-      scope: 'location',
+      scope,
       collects: nonEmptyString(declaration.collects, `privacy.${name}.collects`, path),
     };
   }

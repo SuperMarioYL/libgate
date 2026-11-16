@@ -34,12 +34,32 @@ const TYPINGS_PACKAGE = 'miniprogram-api-typings';
 const TYPINGS_ENTRY = 'types/wx/lib.wx.api.d.ts';
 const DEFAULT_DATA_VERSION = '2026.11.1';
 
-/** Top-level availability line. Anchored at line start so the plugin-scoped line cannot match. */
-const TOP_LEVEL_MIN = /^[ \t]*\*?[ \t]*需要基础库：[ \t]*`?(\d+\.\d+\.\d+)`?/m;
-/** Plugin-only availability line: `在插件中使用：需要基础库 x.y.z`. */
-const PLUGIN_MIN = /^[ \t]*\*?[ \t]*在插件中使用：需要基础库[ \t]*`?(\d+\.\d+\.\d+)`?/m;
-/** Official doc page linked from the member's JSDoc summary. */
-const DOC_URL = /\]\((https:\/\/developers\.weixin\.qq\.com\/[^)\s]+)\)/;
+/**
+ * Top-level availability line. Anchored at line start so the plugin-scoped line cannot
+ * match, and accepts the opener line (`/** 需要基础库： ...`) as well as its own line.
+ */
+const TOP_LEVEL_MIN = /^[ \t]*(?:\/\*\*|\*)?[ \t]*需要基础库：[ \t]*`?(\d+\.\d+\.\d+)`?/m;
+/** Plugin-only availability line: `在插件中使用：需要基础库 x.y.z`, including on the opener. */
+const PLUGIN_MIN = /^[ \t]*(?:\/\*\*|\*)?[ \t]*在插件中使用：需要基础库[ \t]*`?(\d+\.\d+\.\d+)`?/m;
+/** Every official doc page linked from the member's JSDoc summary. */
+const DOC_LINK = /\]\((https:\/\/developers\.weixin\.qq\.com\/[^)\s]+)\)/g;
+
+/**
+ * Pick the wx API page out of the links a JSDoc block carries.
+ *
+ * Factories and task-returning calls summarize their title with a nested link:
+ * `[[RequestTask](…/RequestTask.html) wx.request(Object object)](…/wx.request.html)`.
+ * The outer link is the wx API page, so prefer a link whose path ends with
+ * `/wx.<name>.html` and only fall back to the first link when none matches.
+ */
+function preferWxDocUrl(doc, name) {
+  const links = [...doc.matchAll(DOC_LINK)].map((match) => match[1]);
+  if (links.length === 0) {
+    return null;
+  }
+  const expected = `/wx.${name}.html`;
+  return links.find((url) => new URL(url).pathname.endsWith(expected)) ?? links[0];
+}
 
 /**
  * The eight interfaces app.json requiredPrivateInfos can declare, with the information
@@ -55,6 +75,48 @@ const LOCATION_PRIVACY = {
   choosePoi: '你的位置信息',
   chooseAddress: '你的地址',
 };
+
+/**
+ * Console-declared privacy interfaces: the platform classifies them, but app.json cannot
+ * declare them because the 《隐私保护指引》 lives in the MP console, so they can only be
+ * advisories. Transcribed from the official 隐私接口 ↔ 处理的信息 table; `collects` is
+ * the row's collected-information phrase with the leading verb dropped.
+ *
+ * `wx.authorize` also appears in that table, but only as scope-qualified entries
+ * (`{scope: 'scope.record'}` etc.) whose collected information differs per scope, so a
+ * member-keyed overlay cannot represent it faithfully and leaves it out.
+ */
+const CONSOLE_PRIVACY = {
+  getUserInfo: '你的昵称、头像',
+  getUserProfile: '你的昵称、头像',
+  chooseInvoiceTitle: '你的发票信息',
+  chooseInvoice: '你的发票信息',
+  getWeRunData: '你的微信运动步数',
+  chooseLicensePlate: '你的车牌号',
+  chooseImage: '你选中的照片或视频信息',
+  chooseMedia: '你选中的照片或视频信息',
+  chooseVideo: '你选中的照片或视频信息',
+  chooseMessageFile: '你选中的文件',
+  startRecord: '你的麦克风',
+  joinVoIPChat: '你的麦克风',
+  createVKSession: '你的摄像头',
+  openBluetoothAdapter: '你的蓝牙',
+  createBLEPeripheralServer: '你的蓝牙',
+  saveImageToPhotosAlbum: '你的相册（仅写入）',
+  saveVideoToPhotosAlbum: '你的相册（仅写入）',
+  addPhoneContact: '你的通讯录（仅写入）',
+  addPhoneRepeatCalendar: '你的日历（仅写入）',
+  addPhoneCalendar: '你的日历（仅写入）',
+  startAccelerometer: '你的加速传感器',
+  startCompass: '你的磁场传感器',
+  startDeviceMotionListening: '你的方向传感器',
+  startGyroscope: '你的陀螺仪传感器',
+  setClipboardData: '你的剪切板',
+  getClipboardData: '你的剪切板',
+};
+
+const PRIVACY_MAPPING_URL =
+  'https://developers.weixin.qq.com/miniprogram/dev/framework/user-privacy/miniprogram-intro.html';
 
 function fail(message) {
   console.error(`build-index: ${message}`);
@@ -183,7 +245,7 @@ function collectMembers(sourceFile, wxInterface) {
     const record = byName.get(name) ?? { min: null, pluginMin: null, docUrl: null };
     record.min ??= TOP_LEVEL_MIN.exec(doc)?.[1] ?? null;
     record.pluginMin ??= PLUGIN_MIN.exec(doc)?.[1] ?? null;
-    record.docUrl ??= DOC_URL.exec(doc)?.[1] ?? null;
+    record.docUrl ??= preferWxDocUrl(doc, name);
     byName.set(name, record);
   }
   return byName;
@@ -220,12 +282,22 @@ function buildIndex(typings, options) {
   }
 
   const privacy = {};
-  for (const name of Object.keys(LOCATION_PRIVACY).sort()) {
-    if (apis[name] === undefined) {
-      fail(`privacy overlay names ${name}, which is not a member of \`interface Wx\``);
+  for (const [scope, mapping] of [
+    ['location', LOCATION_PRIVACY],
+    ['console', CONSOLE_PRIVACY],
+  ]) {
+    for (const name of Object.keys(mapping)) {
+      if (apis[name] === undefined) {
+        fail(`privacy overlay names ${name}, which is not a member of \`interface Wx\``);
+      }
+      privacy[name] = { scope, collects: mapping[name] };
     }
-    privacy[name] = { scope: 'location', collects: LOCATION_PRIVACY[name] };
   }
+  const sortedPrivacy = Object.fromEntries(
+    Object.keys(privacy)
+      .sort()
+      .map((name) => [name, privacy[name]]),
+  );
 
   const retrievedAt = resolveRetrievedAt(typings.version, options);
   const dataVersion = assertDataVersion(options.dataVersion ?? DEFAULT_DATA_VERSION);
@@ -240,11 +312,12 @@ function buildIndex(typings, options) {
       urls: [
         `https://www.npmjs.com/package/${TYPINGS_PACKAGE}/v/${typings.version}`,
         'https://github.com/wechat-miniprogram/api-typings',
+        PRIVACY_MAPPING_URL,
       ],
     },
     coverage,
     apis,
-    privacy,
+    privacy: sortedPrivacy,
   };
 }
 

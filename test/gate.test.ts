@@ -96,12 +96,42 @@ describe('data/wx-api-index.json', () => {
     }
   });
 
+  it('reads an annotation that shares the JSDoc opener line', () => {
+    expect(index.apis['router']?.min).toBe('2.29.2');
+    expect(index.apis['worklet']?.min).toBe('2.29.2');
+  });
+
+  it('links the wx API page rather than the returned object page', () => {
+    expect(index.apis['request']?.docUrl).toMatch(/\/wx\.request\.html$/);
+    expect(index.apis['createCanvasContext']?.docUrl).toMatch(/\/wx\.createCanvasContext\.html$/);
+    expect(index.apis['getRecorderManager']?.docUrl).toMatch(/\/wx\.getRecorderManager\.html$/);
+  });
+
   it('maps every requiredPrivateInfos interface to the information it collects', () => {
-    expect(Object.keys(index.privacy).sort()).toEqual(REQUIRED_PRIVATE_INFOS);
+    const declared = Object.entries(index.privacy)
+      .filter(([, declaration]) => declaration.scope === 'location')
+      .map(([name]) => name)
+      .sort();
+    expect(declared).toEqual(REQUIRED_PRIVATE_INFOS);
     expect(index.privacy['chooseAddress']).toEqual({ scope: 'location', collects: '你的地址' });
     expect(index.privacy['getFuzzyLocation']).toEqual({
       scope: 'location',
       collects: '你的位置信息',
+    });
+  });
+
+  it('transcribes the console-declared privacy interfaces with what they collect', () => {
+    expect(index.privacy['chooseMedia']).toEqual({
+      scope: 'console',
+      collects: '你选中的照片或视频信息',
+    });
+    expect(index.privacy['getClipboardData']).toEqual({
+      scope: 'console',
+      collects: '你的剪切板',
+    });
+    expect(index.privacy['getWeRunData']).toEqual({
+      scope: 'console',
+      collects: '你的微信运动步数',
     });
   });
 
