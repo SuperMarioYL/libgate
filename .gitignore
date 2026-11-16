@@ -1,4 +1,7 @@
 node_modules/
+# Build output plus the staged release artifact (dist/libgate-*.tgz, dist/checksums.txt).
+# publish_repo.sh uploads from the working tree, so ignoring these paths does not hide
+# them from the publish helper; it only keeps them out of git.
 dist/
 coverage/
 *.tsbuildinfo

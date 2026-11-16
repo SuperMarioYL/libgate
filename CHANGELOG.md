@@ -35,10 +35,12 @@ it never edits code, never runs the app, and never touches the network.
   `scripts/build-index.mjs`, with the 427 annotated / 55 plugin-only / 23 unannotated member
   tallies, `dataVersion` 2026.11.1, provenance, and MIT attribution. `npm run data:check` fails on
   drift; `doctor` warns when the table is more than 180 days old.
-- A 40-second asciinema demo recorded from the shipped `examples/mini-program` project, plus the
-  recording script and the captured step-by-step output in `docs/demo-results.json`.
-- 58 tests covering target resolution, diff parsing (comments, strings, templates, quoted paths,
-  hunk line numbers), all four rules, the JSON shape, and index provenance.
+- A 37.9-second asciinema demo from one run against the shipped `examples/mini-program` project,
+  with the recording script and the step-by-step transcript (`docs/demo-results.json`) generated
+  during that recording.
+- 63 tests covering target resolution, diff parsing (comments, strings, templates, quoted paths,
+  hunk line numbers, authorize scopes in any property order), all four rules, the JSON shape, and
+  index provenance.
 
 ### Notes
 

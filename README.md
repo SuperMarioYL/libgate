@@ -40,35 +40,40 @@ libgate asks the review-time question directly: **does this diff stay inside the
   <img src="assets/architecture-light.svg" width="1000" alt="Architecture: the diff, project config and committed API index feed src/diff/parse.ts, src/config/target.ts and src/wxdata/index.ts; those results feed src/check/rules.ts and src/report/render.ts, which prints a table or JSON and exits 0, 1 or 2.">
 </picture>
 
-One Node process, four pure stages, no network call and no git subprocess:
+One Node process, four deterministic stages, no network call and no git side effects:
 
 - [`src/diff/parse.ts`](src/diff/parse.ts) reads a unified diff from stdin or a file and keeps only added lines in `.js` / `.ts` files. New-file line numbers come from the hunk headers. Comments, string literals and the literal text of template literals are masked before `wx.<name>(` is matched, so an API named in a comment is not a finding; `${...}` interpolations are code and are.
 - [`src/config/target.ts`](src/config/target.ts) resolves the project target. `project.private.config.json` overrides `project.config.json`, so a private `libVersion` wins. A concrete `x.y.z` is required; `latest`, `trial`, `widelyUsed` in either file, or no `libVersion` at all, exits 2 because nothing downstream can be parameterized. `requiredPrivateInfos` is read from `app.json`, honouring `miniprogramRoot`.
 - [`src/wxdata/index.ts`](src/wxdata/index.ts) loads the committed [`data/wx-api-index.json`](data/wx-api-index.json) and compares versions numerically. The index is generated from the pinned `miniprogram-api-typings` package by [`scripts/build-index.mjs`](scripts/build-index.mjs); runtime never touches the network.
 - [`src/check/rules.ts`](src/check/rules.ts) owns all four rules and their severities; [`src/report/render.ts`](src/report/render.ts) knows nothing about `wx.*` and renders the grouped table or `--json`.
 
-One call site gets one finding. The version gate is decided first: a call that does not exist at the pinned version cannot run at all, so the privacy rules report on the next run once the call is version-safe.
+One call site gets one finding, decided in this order. A member absent from the index is reported first (`unknown-to-table`), because there is nothing to compare. Otherwise a published minimum above the pin is a `not-in-libVersion` violation, and it preempts every privacy rule: the call cannot run, so its declaration is not yet the question. A declaration rule comes next, and `unknown-version` is the fallback — it fires only when no index, version or declaration rule has already decided the site. The [outcome table](#what-it-checks) spells out each case.
 
 The API index records what the typings actually publish, and the tallies are measurements rather than assumptions: in the shipped index, 505 members are classified as 427 with a top-level `需要基础库` minimum, 55 with only a plugin-scoped minimum, and 23 with no annotation. A member with no usable annotation is never treated as available at your pin — it becomes an advisory, not a silent pass.
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/download.svg" height="18" alt=""> Install
 
-Node 22 or newer. No native dependencies.
+Node 22 or newer. No native dependencies. libgate is installed from source or from a GitHub release tarball; it is not published to npm yet, so there is no `npm install libgate` step.
 
-```bash
-npm install --save-dev libgate
-```
-
-From a clone, if you want the example project that ships with the repo:
+From source:
 
 ```bash
 git clone https://github.com/SuperMarioYL/libgate.git
 cd libgate
 npm ci
 npm run build
+node dist/cli.js --help
 ```
 
-The build writes `dist/cli.js`; `npx libgate` resolves the same binary from `node_modules/.bin` once the package is installed.
+From the tarball attached to a release:
+
+```bash
+curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.1.0/libgate-0.1.0.tgz
+npm install --save-dev ./libgate-0.1.0.tgz
+npx libgate --help
+```
+
+The source build writes `dist/cli.js`; the tarball install puts the same binary in `node_modules/.bin/libgate`.
 
 On the machine that maintains the index, `npm run data:build` regenerates it from the pinned typings package and `npm run data:check` fails on drift. Neither command is needed to use the CLI.
 
@@ -117,21 +122,31 @@ Exit code 1, because both findings are violations. The line numbers are the new-
 bash docs/demo.sh
 ```
 
-It prints the pinned config, the diff, `doctor`, the two findings with exit 1, the fix (`wx.getLocation` plus `requiredPrivateInfos: ["getLocation", "chooseAddress"]`), and the clean rerun:
+It prints the pinned config, the diff, `doctor`, the two findings with exit 1, the fix (`wx.getLocation` plus `requiredPrivateInfos: ["getLocation", "chooseAddress"]`), and the clean rerun with exit 0. The recorded session, including both summary lines, is in [Demo](#demo).
 
-```
-0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4
-```
-
-Exit code 0. The same run is recorded as [`assets/demo.cast`](assets/demo.cast): `asciinema play assets/demo.cast`.
-
-**In your own repository,** the check is one pipe. `--project` defaults to the current directory:
+**In your own repository,** the check is one pipe. `--project` defaults to the current directory. Use `npx libgate` when the release tarball is installed as a devDependency, or the source build's `node /path/to/libgate/dist/cli.js`:
 
 ```bash
 git diff | npx libgate check --diff -
 ```
 
 Add `--json` for a machine-readable report. A clean diff prints only the summary line and exits 0.
+
+## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/player-play.svg" height="18" alt=""> Demo
+
+The recorded session is [`assets/demo.cast`](assets/demo.cast), from one run of [`docs/demo.sh`](docs/demo.sh) against the shipped example project. It lasts 37.9 seconds measured: `asciinema play assets/demo.cast`. The step-by-step transcript from that recording — commands, output and exit codes — is [`docs/demo-results.json`](docs/demo-results.json).
+
+Before the fix, on `libVersion` 2.19.4, the agent's diff is stopped:
+
+```
+2 violations · 24 added lines · wx index 2026.11.1 · libVersion 2.19.4
+```
+
+After `wx.getLocation` replaces `wx.getFuzzyLocation` and `app.json` declares `getLocation` and `chooseAddress`:
+
+```
+0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4
+```
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/route.svg" height="18" alt=""> What it checks
 
@@ -142,14 +157,19 @@ Add `--json` for a machine-readable report. A clean diff prints only the summary
   <img src="assets/process-light.svg" width="1000" alt="Process: only added .js and .ts lines are read; comments and strings are masked; literal wx calls are matched; the version gate and then the privacy gate produce findings. A lower lane lists what is not inspected.">
 </picture>
 
-| Situation | Outcome | Severity | Exit |
-| --- | --- | --- | --- |
-| The `需要基础库` minimum published for the member is above your `libVersion` | `not-in-libVersion` — needs 2.25.0, project pins 2.19.4 | violation | 1 |
-| A location interface is called but missing from `app.json` `requiredPrivateInfos` | `privacy-undeclared` — add `"chooseAddress"` to `requiredPrivateInfos` | violation | 1 |
-| The member is absent from the committed API index | `unknown-to-table` — availability at your pin cannot be verified | advisory | unchanged |
-| The member is indexed but has no published minimum | `unknown-version` — no published min-version annotation | advisory | unchanged |
+The first row that applies is the finding; the precedence column is the order the check evaluates them.
 
-The eight `requiredPrivateInfos` keys are the repo-decidable ones: `getFuzzyLocation`, `getLocation`, `onLocationChange`, `startLocationUpdate`, `startLocationUpdateBackground`, `chooseLocation`, `choosePoi`, `chooseAddress`. Every other privacy-classified interface — `wx.getClipboardData`, `wx.chooseMedia`, `wx.getUserProfile`, and the rest of the platform's 隐私接口 mapping — is an advisory that names what the interface collects, because its 《隐私保护指引》 declaration lives in the MP admin console and is not visible from the repository. The same applies to `wx.authorize` calls with a literal privacy scope.
+| Precedence | Situation | Outcome | Severity | Exit |
+| --- | --- | --- | --- | --- |
+| 1 | The member is absent from the committed API index | `unknown-to-table` — availability at your pin cannot be verified | advisory | unchanged |
+| 2 | The `需要基础库` minimum published for the member is above your `libVersion` | `not-in-libVersion` — needs 2.25.0, project pins 2.19.4 | violation | 1 |
+| 3 | A location interface is called but missing from `app.json` `requiredPrivateInfos` | `privacy-undeclared` — add `"chooseAddress"` to `requiredPrivateInfos` | violation | 1 |
+| 3 | Any other privacy-classified interface, or `wx.authorize` with a literal privacy scope | `privacy-undeclared` — names what the interface collects; the console declaration is not repo-visible | advisory | unchanged |
+| 4 | The member is indexed but has no published minimum, and no earlier row applied | `unknown-version` — no published min-version annotation | advisory | unchanged |
+
+Concretely: `wx.choosePoi` is indexed without a published minimum and is one of the eight keys, so an unannotated, undeclared call is a `privacy-undeclared` violation and exits 1 — not `unknown-version`. `wx.chooseMedia` at a pin below its 2.10.0 minimum is a `not-in-libVersion` violation and exits 1, before its console advisory is considered. `unknown-version` remains only for an unannotated member when no index, version or declaration rule has decided the site.
+
+The eight `requiredPrivateInfos` keys are the repo-decidable ones: `getFuzzyLocation`, `getLocation`, `onLocationChange`, `startLocationUpdate`, `startLocationUpdateBackground`, `chooseLocation`, `choosePoi`, `chooseAddress`. Every other privacy-classified interface — `wx.getClipboardData`, `wx.chooseMedia`, `wx.getUserProfile`, and the rest of the platform's 隐私接口 mapping — is an advisory that names what the interface collects, because its 《隐私保护指引》 declaration lives in the MP admin console and is not visible from the repository. The same applies to `wx.authorize` calls with a literal privacy scope. That advisory is row 3: a version violation above it still wins.
 
 <picture>
   <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/capabilities-narrow-dark.svg">
@@ -167,6 +187,9 @@ Advisories never fail the run. They are the honest boundary of what a repository
 - **WeChat native only.** No 支付宝/抖音/百度 mini-programs, no uni-app or Taro targets, no H5.
 - **Literal call sites only.** `const w = wx`, `wx[name]()` and re-exports are not resolved.
 - **Added lines in `.js` / `.ts` only.** Deleted and context lines are not judged; WXML, WXSS, JSON and `wx.cloud.*` client calls are out of scope.
+- **No cloud functions or server-side code.** `cloudfunctionRoot` directories and `wx-server-sdk` are not read.
+- **No plugin APIs or `ext.json`.** Plugin implementations, plugin API surfaces and the `ext.json` configuration are out of scope.
+- **No deprecated-API advisories.** libgate compares against the pinned minimum; it does not warn that an API is deprecated at that pin.
 - **Repo-visible declarations only.** The console 《隐私保护指引》 cannot be verified, which is exactly why the non-location privacy rules are advisories.
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/settings.svg" height="18" alt=""> Configuration

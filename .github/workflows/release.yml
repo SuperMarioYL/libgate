@@ -1,14 +1,18 @@
 name: release
 
+# The release itself is created by the maintainer publish helper, which also uploads
+# the staged tarball. This workflow only verifies the tag and makes sure the artifact is
+# reproducible; it never creates the release, so the two owners cannot race.
+
 on:
   push:
-    tags: ['v*']
+    tags: ['v*.*.*']
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,10 +20,22 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Check the tag against VERSION
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v$(tr -d ' \n' < VERSION)" ]; then
+            echo "tag $GITHUB_REF_NAME does not match VERSION $(tr -d ' \n' < VERSION)" >&2
+            exit 1
+          fi
       - run: npm ci
-      - run: npm run build
-      - run: npm pack
-      - name: Create the release with the npm tarball
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run release:stage
+      - name: Upload the tarball when the release exists
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" ./*.tgz --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/libgate-*.tgz dist/checksums.txt --clobber
+          else
+            echo "No release for $GITHUB_REF_NAME yet; publish_repo.sh owns creation."
+          fi

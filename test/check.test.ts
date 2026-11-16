@@ -166,6 +166,50 @@ describe('unified diff parsing', () => {
     ]);
   });
 
+  it('finds the authorize scope after other properties', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,4 @@',
+        "+wx.authorize({ success() {}, scope: 'scope.userLocation' });",
+        "+wx.authorize({ fail: (err) => console.warn(err), scope: \"scope.camera\" });",
+        "+wx.authorize({ scope: `scope.record` });",
+        "+wx.authorize({ scope: 'scope.mic' /* the recorder */, success() {} });",
+      ]),
+    );
+
+    expect(scan.sites).toEqual([
+      { file: 'pages/a.js', line: 1, api: 'wx.authorize', scope: 'scope.userLocation' },
+      { file: 'pages/a.js', line: 2, api: 'wx.authorize', scope: 'scope.camera' },
+      { file: 'pages/a.js', line: 3, api: 'wx.authorize', scope: 'scope.record' },
+      { file: 'pages/a.js', line: 4, api: 'wx.authorize', scope: 'scope.mic' },
+    ]);
+  });
+
+  it('leaves the scope absent when the value or key is not a literal', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,5 @@',
+        '+wx.authorize({ scope: requestedScope });',
+        '+wx.authorize({ scope: `scope.${kind}` });',
+        '+wx.authorize({ options: { scope: "scope.userLocation" } });',
+        '+wx.authorize({ "scope": "scope.userLocation" });',
+        '+wx.authorize({ scope: "scope." + kind });',
+      ]),
+    );
+
+    expect(scan.sites).toEqual([
+      { file: 'pages/a.js', line: 1, api: 'wx.authorize' },
+      { file: 'pages/a.js', line: 2, api: 'wx.authorize' },
+      { file: 'pages/a.js', line: 3, api: 'wx.authorize' },
+      { file: 'pages/a.js', line: 4, api: 'wx.authorize' },
+      { file: 'pages/a.js', line: 5, api: 'wx.authorize' },
+    ]);
+  });
+
   it('dequotes a C-quoted path from real git output and scans the file', () => {
     const quoted = '"b/pages/\\344\\270\\255\\346\\226\\207.js"';
     const scan = parseUnifiedDiff(
@@ -325,6 +369,29 @@ describe('call-site rules', () => {
     expect(findings[1]?.detail).toContain('你的相册（仅写入）');
   });
 
+  it('advises on a parsed authorize scope that follows other properties', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,2 @@',
+        "+wx.authorize({scope:'scope.userLocation'});",
+        "+wx.authorize({ success(){}, scope:'scope.userLocation' });",
+      ]),
+    );
+    const findings = checkCallSites(scan.sites, TARGET, INDEX);
+
+    expect(findings).toHaveLength(2);
+    for (const finding of findings) {
+      expect(finding).toMatchObject({
+        rule: 'privacy-undeclared',
+        severity: 'advisory',
+        site: { api: 'wx.authorize', scope: 'scope.userLocation' },
+      });
+      expect(finding.detail).toContain('你的位置信息');
+    }
+  });
+
   it('never reports one call site twice, and gives the version gate precedence', () => {
     const findings = checkCallSites([site('wx.getFuzzyLocation')], TARGET, INDEX);
 
@@ -344,6 +411,26 @@ describe('call-site rules', () => {
 
     expect(findings[0]).toMatchObject({ rule: 'unknown-version', severity: 'advisory' });
     expect(findings[0]?.detail).toContain('no published min-version annotation');
+  });
+
+  it('reports an unannotated location key as a declaration violation, not unknown-version', () => {
+    const findings = checkCallSites([site('wx.choosePoi')], TARGET, INDEX);
+
+    expect(findings[0]).toMatchObject({
+      rule: 'privacy-undeclared',
+      severity: 'violation',
+      detail: 'add "choosePoi" to app.json requiredPrivateInfos',
+    });
+  });
+
+  it('lets a version violation preempt the console advisory', () => {
+    const findings = checkCallSites([site('wx.chooseMedia')], targetWith({ libVersion: '2.9.0' }), INDEX);
+
+    expect(findings[0]).toMatchObject({
+      rule: 'not-in-libVersion',
+      severity: 'violation',
+      detail: 'needs 2.10.0, project pins 2.9.0',
+    });
   });
 
   it('cannot verify a plugin-scoped minimum above the pin, but accepts it below', () => {

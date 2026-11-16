@@ -1,7 +1,7 @@
 {
   "product": "libgate",
   "version": "0.1.0",
-  "recordedAt": "2026-11-16T04:00:06Z",
+  "recordedAt": "2026-11-16T04:18:52Z",
   "kind": "asciinema",
   "cast": "assets/demo.cast",
   "recordingScript": "docs/demo.sh",
@@ -10,7 +10,7 @@
     "platform": "darwin arm64"
   },
   "project": {
-    "path": "/private/tmp/libgate-demo/nearby-shops",
+    "path": "/private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops",
     "source": "examples/mini-program (synthetic mini-program project shipped with the repo)",
     "libVersion": "2.19.4",
     "dataVersion": "2026.11.1"
@@ -31,7 +31,7 @@
     {
       "index": 3,
       "command": "libgate doctor",
-      "output": "libgate doctor\n  project               /private/tmp/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (0 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n",
+      "output": "libgate doctor\n  project               /private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (0 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n",
       "exitCode": 0
     },
     {

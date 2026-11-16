@@ -40,35 +40,40 @@ libgate 把审查时该问的问题直接问出来:**这份 diff 有没有越出
   <img src="assets/architecture-light.svg" width="1000" alt="架构:diff、项目配置和提交进仓库的 API 索引分别进入 src/diff/parse.ts、src/config/target.ts 和 src/wxdata/index.ts,结果再交给 src/check/rules.ts 与 src/report/render.ts,输出表格或 JSON,退出码为 0、1 或 2。">
 </picture>
 
-一个 Node 进程,四个纯函数阶段,不发网络请求,也不起 git 子进程:
+一个 Node 进程,四个确定性阶段:不发网络请求,也不产生 git 副作用:
 
 - [`src/diff/parse.ts`](src/diff/parse.ts) 从标准输入或文件读 unified diff,只保留 `.js` / `.ts` 文件里的新增行,行号由 hunk 头算出,是 new-file 行号。匹配 `wx.<name>(` 之前,注释、字符串字面量和模板字面量的文本部分会先被抹掉,所以注释里提到的 API 不算发现;而模板里的 `${...}` 插值是代码,会被检查。
 - [`src/config/target.ts`](src/config/target.ts) 负责解析项目目标。`project.private.config.json` 会逐键覆盖 `project.config.json`,私有文件里的 `libVersion` 优先。必须是一个具体的 `x.y.z`;任一文件里写 `latest`、`trial`、`widelyUsed`,或者根本没有 `libVersion`,都以退出码 2 结束,因为下游没有可参数化的东西。`requiredPrivateInfos` 从 `app.json` 读取,并遵循 `miniprogramRoot`。
 - [`src/wxdata/index.ts`](src/wxdata/index.ts) 加载提交进仓库的 [`data/wx-api-index.json`](data/wx-api-index.json),按数字比较版本。索引由 [`scripts/build-index.mjs`](scripts/build-index.mjs) 从钉住的 `miniprogram-api-typings` 包生成;运行时永远不联网。
 - [`src/check/rules.ts`](src/check/rules.ts) 拥有全部四条规则和它们的严重级别;[`src/report/render.ts`](src/report/render.ts) 完全不懂 `wx.*`,只负责输出分组表格或 `--json`。
 
-一个调用点只出一条发现。先判版本:在钉住版本上根本不存在的调用,连跑都跑不起来,所以隐私规则留到调用本身版本安全之后再报。
+一个调用点只出一条发现,按下面的顺序判定。索引里没有这个成员时先报 `unknown-to-table`,因为没有可比的东西。否则,发布的最低版本高于钉版就是 `not-in-libVersion` 违规,它优先于所有隐私规则:调用根本跑不起来,声明还不是当下要问的问题。接下来是声明规则;`unknown-version` 只是兜底 —— 只有当索引、版本、声明三类规则都没有结论时才报。每种情况见[结果表](#检查什么)。
 
 索引记录的是类型定义里真实发布的内容,三个计数是量出来的,不是假设:当前索引共 505 个成员,其中 427 个带顶层 `需要基础库` 最低版本,55 个只有插件作用域的版本行,23 个两类注释都没有。没有可用注释的成员绝不会被当成"在你钉的版本上可用" —— 它变成一条提示,而不是静默放行。
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/download.svg" height="18" alt=""> 安装
 
-需要 Node 22 或更高版本,没有原生依赖。
+需要 Node 22 或更高版本,没有原生依赖。libgate 从源码或 GitHub release 的 tarball 安装;它还没有发布到 npm,所以没有 `npm install libgate` 这一步。
 
-```bash
-npm install --save-dev libgate
-```
-
-想连同仓库里的示例项目一起跑,就从克隆开始:
+从源码安装:
 
 ```bash
 git clone https://github.com/SuperMarioYL/libgate.git
 cd libgate
 npm ci
 npm run build
+node dist/cli.js --help
 ```
 
-构建产物是 `dist/cli.js`;装好包之后,`npx libgate` 解析到的是同一个二进制(来自 `node_modules/.bin`)。
+从 release 附带的 tarball 安装:
+
+```bash
+curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.1.0/libgate-0.1.0.tgz
+npm install --save-dev ./libgate-0.1.0.tgz
+npx libgate --help
+```
+
+构建产物是 `dist/cli.js`;用 tarball 安装后,同一个二进制在 `node_modules/.bin/libgate`。
 
 只有在维护索引的机器上才需要 `npm run data:build`(从钉住的类型定义包重新生成)和 `npm run data:check`(索引漂移时失败)。日常使用 CLI 不需要它们。
 
@@ -117,21 +122,31 @@ pages/nearby/index.js
 bash docs/demo.sh
 ```
 
-它会依次打印钉住的配置、diff、`doctor`、两条发现和退出码 1,然后应用修复(把调用改成 `wx.getLocation`,并在 `requiredPrivateInfos` 里加上 `getLocation` 和 `chooseAddress`),最后是干净的复跑:
+它会依次打印钉住的配置、diff、`doctor`、两条发现和退出码 1,然后应用修复(把调用改成 `wx.getLocation`,并在 `requiredPrivateInfos` 里加上 `getLocation` 和 `chooseAddress`),最后是退出码 0 的干净复跑。完整录制(含两条汇总行)见[演示](#演示)。
 
-```
-0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4
-```
-
-退出码 0。同一次运行录在 [`assets/demo.cast`](assets/demo.cast) 里,用 `asciinema play assets/demo.cast` 回放。
-
-**在你自己的仓库里**,检查就是一根管道。`--project` 默认是当前目录:
+**在你自己的仓库里**,检查就是一根管道。`--project` 默认是当前目录。装了 release tarball 时用 `npx libgate`,源码构建时用 `node /path/to/libgate/dist/cli.js`:
 
 ```bash
 git diff | npx libgate check --diff -
 ```
 
 需要机器可读的结果就加 `--json`。干净的 diff 只打印一行汇总,退出 0。
+
+## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/player-play.svg" height="18" alt=""> 演示
+
+录制在 [`assets/demo.cast`](assets/demo.cast),来自 [`docs/demo.sh`](docs/demo.sh) 针对仓库示例项目的一次运行。实测时长 37.9 秒:`asciinema play assets/demo.cast`。这次录制的逐条记录(命令、输出和退出码)在 [`docs/demo-results.json`](docs/demo-results.json)。
+
+修复前,`libVersion` 2.19.4,智能体的 diff 被拦下:
+
+```
+2 violations · 24 added lines · wx index 2026.11.1 · libVersion 2.19.4
+```
+
+把 `wx.getFuzzyLocation` 换成 `wx.getLocation`,`app.json` 声明 `getLocation` 和 `chooseAddress` 之后:
+
+```
+0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4
+```
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/route.svg" height="18" alt=""> 检查什么
 
@@ -142,14 +157,19 @@ git diff | npx libgate check --diff -
   <img src="assets/process-light.svg" width="1000" alt="流程:只读取新增的 .js / .ts 行,抹掉注释和字符串,匹配字面量 wx 调用,先过版本闸门再过隐私闸门并产出发现;下方一层列出不检查的内容。">
 </picture>
 
-| 情况 | 发现 | 严重级别 | 退出码 |
-| --- | --- | --- | --- |
-| 该成员发布的最低 `需要基础库` 高于你的 `libVersion` | `not-in-libVersion` —— needs 2.25.0, project pins 2.19.4 | violation | 1 |
-| 调用了位置接口,但 `app.json` 的 `requiredPrivateInfos` 里没有声明 | `privacy-undeclared` —— add `"chooseAddress"` to `requiredPrivateInfos` | violation | 1 |
-| 成员不在提交进仓库的 API 索引里 | `unknown-to-table` —— 无法核实它在你的钉版上是否可用 | advisory | 不变 |
-| 成员在索引里,但没有发布最低版本 | `unknown-version` —— 没有发布最小版本注释 | advisory | 不变 |
+先命中哪一行,就报哪一条;优先级列就是检查的判定顺序。
 
-`requiredPrivateInfos` 里那八个键是仓库能自己判定的:`getFuzzyLocation`、`getLocation`、`onLocationChange`、`startLocationUpdate`、`startLocationUpdateBackground`、`chooseLocation`、`choosePoi`、`chooseAddress`。其余被平台归为 隐私接口 的调用 —— `wx.getClipboardData`、`wx.chooseMedia`、`wx.getUserProfile`,以及官方映射表上的其他成员 —— 只会得到一条提示,并写明它收集什么信息,因为对应的《隐私保护指引》声明在 MP 管理后台,仓库里看不见。带字面量 scope 的 `wx.authorize` 同理。
+| 优先级 | 情况 | 发现 | 严重级别 | 退出码 |
+| --- | --- | --- | --- | --- |
+| 1 | 成员不在提交进仓库的 API 索引里 | `unknown-to-table` —— 无法核实它在你的钉版上是否可用 | advisory | 不变 |
+| 2 | 该成员发布的最低 `需要基础库` 高于你的 `libVersion` | `not-in-libVersion` —— needs 2.25.0, project pins 2.19.4 | violation | 1 |
+| 3 | 调用了位置接口,但 `app.json` 的 `requiredPrivateInfos` 里没有声明 | `privacy-undeclared` —— add `"chooseAddress"` to `requiredPrivateInfos` | violation | 1 |
+| 3 | 其余隐私接口,或带字面量 scope 的 `wx.authorize` | `privacy-undeclared` —— 写明收集什么;后台声明仓库里看不见 | advisory | 不变 |
+| 4 | 成员在索引里但没有发布最低版本,且上面几行都没有命中 | `unknown-version` —— 没有发布最小版本注释 | advisory | 不变 |
+
+具体说:`wx.choosePoi` 在索引里但没有发布最低版本,又是那八个键之一,所以未声明时是 `privacy-undeclared` 违规、退出 1,而不是 `unknown-version`;`wx.chooseMedia` 在低于其 2.10.0 最低版本的钉版上是 `not-in-libVersion` 违规、退出 1,轮不到它的后台提示。只有当索引、版本、声明三类规则都没有结论时,无注释成员才落到 `unknown-version`。
+
+`requiredPrivateInfos` 里那八个键是仓库能自己判定的:`getFuzzyLocation`、`getLocation`、`onLocationChange`、`startLocationUpdate`、`startLocationUpdateBackground`、`chooseLocation`、`choosePoi`、`chooseAddress`。其余被平台归为 隐私接口 的调用 —— `wx.getClipboardData`、`wx.chooseMedia`、`wx.getUserProfile`,以及官方映射表上的其他成员 —— 只会得到一条提示,并写明它收集什么信息,因为对应的《隐私保护指引》声明在 MP 管理后台,仓库里看不见。带字面量 scope 的 `wx.authorize` 同理。这条提示属于第 3 档:上面还有版本违规时,版本违规优先。
 
 提示永远不会让检查失败。它们恰好是"仓库能证明什么"的边界。
 
@@ -167,6 +187,9 @@ git diff | npx libgate check --diff -
 - **只支持微信原生小程序。** 不处理支付宝/抖音/百度小程序,不处理 uni-app、Taro 交叉编译产物,也不处理 H5。
 - **只识别字面量调用点。** `const w = wx`、`wx[name]()` 和再导出都不做解析。
 - **只看 `.js` / `.ts` 的新增行。** 删除行和上下文行不判;WXML、WXSS、JSON 和 `wx.cloud.*` 客户端调用不在范围内。
+- **不检查云函数和服务端代码。** `cloudfunctionRoot` 目录和 `wx-server-sdk` 都不读。
+- **不检查插件 API 和 `ext.json`。** 插件实现、插件 API 面以及 `ext.json` 配置都在范围外。
+- **不报废弃 API 提示。** libgate 只和钉住的最低版本比对,不会提示某个 API 在该版本上已废弃。
 - **只判仓库里可见的声明。** 后台的《隐私保护指引》无法核实,这正是非位置类隐私规则只能是提示的原因。
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/settings.svg" height="18" alt=""> 配置

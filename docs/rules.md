@@ -1,7 +1,30 @@
 # Rules
 
-Four rules, two severities. One call site produces at most one finding, and the order
-below is also the precedence order.
+Four rules, two severities. One call site produces at most one finding.
+
+## Precedence
+
+The first rule that applies decides the site:
+
+1. `unknown-to-table` — the member is absent from the index, so there is nothing to
+   compare.
+2. `not-in-libVersion` — a published minimum is above the pin. This preempts every
+   privacy rule: the call cannot run, so its declaration is not yet the question.
+3. `privacy-undeclared` — a declaration rule applies: a location key missing from
+   `requiredPrivateInfos` (violation), or a console-declared interface / literal
+   `wx.authorize` scope (advisory).
+4. `unknown-version` — the member is indexed without a usable minimum, and no earlier
+   rule decided the site.
+
+Concretely: `wx.choosePoi` is indexed without a minimum and is one of the eight
+`requiredPrivateInfos` keys, so an undeclared call is `privacy-undeclared` / violation,
+not `unknown-version`. `wx.chooseMedia` at a pin below its 2.10.0 minimum is
+`not-in-libVersion` / violation, before its console advisory is considered. An
+unannotated member is `unknown-version` / advisory only when neither a version violation
+nor a declaration rule fires.
+
+The sections below describe each rule and its severity; they are not in precedence
+order.
 
 ## violation · `not-in-libVersion`
 
@@ -80,8 +103,10 @@ interface and what it collects:
 ```
 
 The same is true for `wx.authorize({ scope: 'scope.userLocation' })`: the scope-keyed
-overlay supplies what it collects, and the finding is always an advisory. A literal scope
-is required; a computed one is out of scope for v0.1.
+overlay supplies what it collects, and once the call is version-safe the finding is
+always an advisory. A literal scope is required; a computed one is out of scope for
+v0.1. The property may appear anywhere in the object — `wx.authorize({ success() {},
+scope: 'scope.userLocation' })` is read the same way.
 
 ## What is not a finding
 

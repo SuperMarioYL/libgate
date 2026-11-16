@@ -1,8 +1,8 @@
 # Architecture
 
-libgate is one Node process with four pure stages. It reads a diff, a project
+libgate is one Node process with four deterministic stages. It reads a diff, a project
 directory, and one committed JSON file; it writes a report and an exit code. There is
-no network call, no git subprocess, no simulator, and no state outside the process.
+no network call, no git side effect, no simulator, and no state outside the process.
 
 ```
 diff (stdin or --diff <file>) ─▶ src/diff/parse.ts ─▶ CallSite[]
@@ -68,10 +68,12 @@ hand-edited index fails loudly instead of producing quiet passes. The file is th
 runtime input.
 
 **`src/check/rules.ts`** owns all four rules and their severities. One call site yields
-at most one finding. The version decision runs first: a call that does not exist at the
-pinned version cannot run, so its privacy declaration is not yet the interesting
-question. `unknown-to-table` short-circuits before the version comparison, because there
-is no annotation to compare.
+at most one finding. `unknown-to-table` short-circuits first, because there is no
+annotation to compare. Otherwise a published minimum above the pin is a
+`not-in-libVersion` violation, and it preempts the privacy rules: a call that cannot run
+on the pin is not yet a declaration question. When the version is safe — or only
+`unknown-version` is possible — a declaration rule decides the site; `unknown-version`
+is the fallback when no earlier rule fired.
 
 **`src/report/render.ts`** groups findings by file and prints the table, or serializes the
 document behind `--json`. It knows nothing about `wx.*`; changing the report cannot

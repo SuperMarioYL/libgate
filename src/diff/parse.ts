@@ -22,8 +22,9 @@ export interface CallSite {
   /** The member as written, e.g. `wx.getFuzzyLocation`. */
   api: string;
   /**
-   * Literal `scope` of a `wx.authorize({ scope: 'scope.x' })` first argument. Absent
-   * for every other call and for non-literal scope arguments (out of scope for v0.1).
+   * Literal `scope` of a `wx.authorize` first argument, wherever the property appears
+   * in that object. Absent for every other call and for non-literal values (out of
+   * scope for v0.1).
    */
   scope?: string;
 }
@@ -218,15 +219,169 @@ function isScanned(path: string): boolean {
 }
 
 /**
- * The literal scope of a `wx.authorize` first argument, or null when the argument is
- * not the `{ scope: '<literal>' }` form. `start` is the offset just past the `(`.
+ * The literal scope of a `wx.authorize` first argument, or null when that argument is
+ * not an object carrying a literal `scope` property. Property order does not matter:
+ * `{ success() {}, scope: 'scope.userLocation' }` is read like
+ * `{ scope: 'scope.userLocation' }`. Only a raw string literal is accepted; an
+ * expression is never evaluated.
+ *
+ * `start` is the offset just past the `(`. The scan is line-local, like the rest of
+ * the parser, so an object literal split across lines is beyond v0.1.
  */
 function firstArgumentScope(source: string, start: number): string | null {
-  const match = /^\s*\{\s*scope\s*:\s*(?:'([^']*)'|"([^"]*)"|`([^`$]*)`)/.exec(source.slice(start));
-  if (match === null) {
+  let index = skipWhitespace(source, start);
+  if (source.charAt(index) !== '{') {
     return null;
   }
-  return match[1] ?? match[2] ?? match[3] ?? null;
+  index += 1;
+
+  let depth = 1;
+  let expectKey = true;
+  while (index < source.length) {
+    const char = source.charAt(index);
+
+    if (char === '"' || char === "'" || char === '`') {
+      index = skipStringLiteral(source, index);
+      expectKey = false;
+      continue;
+    }
+    if (char === '/' && source.charAt(index + 1) === '/') {
+      return null;
+    }
+    if (char === '/' && source.charAt(index + 1) === '*') {
+      const end = source.indexOf('*/', index + 2);
+      if (end === -1) {
+        return null;
+      }
+      index = end + 2;
+      continue;
+    }
+    if (char === '{' || char === '(' || char === '[') {
+      depth += 1;
+      expectKey = false;
+      index += 1;
+      continue;
+    }
+    if (char === '}' || char === ')' || char === ']') {
+      depth -= 1;
+      if (depth === 0) {
+        return null;
+      }
+      expectKey = false;
+      index += 1;
+      continue;
+    }
+    if (char === ',' && depth === 1) {
+      expectKey = true;
+      index += 1;
+      continue;
+    }
+    if (char === ':' && depth === 1) {
+      expectKey = false;
+      index += 1;
+      continue;
+    }
+    if (expectKey && depth === 1 && isIdentifierStart(char)) {
+      const end = identifierEnd(source, index);
+      if (source.slice(index, end) === 'scope') {
+        let valueStart = skipWhitespace(source, end);
+        if (source.charAt(valueStart) === ':') {
+          valueStart = skipWhitespace(source, valueStart + 1);
+          const literal = readStringLiteral(source, valueStart);
+          const after = skipTrailingTrivia(source, skipStringLiteral(source, valueStart));
+          if (literal !== null && (source.charAt(after) === ',' || source.charAt(after) === '}')) {
+            return literal;
+          }
+        }
+      }
+      index = end;
+      expectKey = false;
+      continue;
+    }
+
+    index += 1;
+  }
+
+  return null;
+}
+
+function skipWhitespace(source: string, start: number): number {
+  let index = start;
+  while (index < source.length && /\s/.test(source.charAt(index))) {
+    index += 1;
+  }
+  return index;
+}
+
+/** Whitespace plus any closed block comments that sit between two tokens. */
+function skipTrailingTrivia(source: string, start: number): number {
+  let index = skipWhitespace(source, start);
+  while (source.charAt(index) === '/' && source.charAt(index + 1) === '*') {
+    const end = source.indexOf('*/', index + 2);
+    if (end === -1) {
+      return source.length;
+    }
+    index = skipWhitespace(source, end + 2);
+  }
+  return index;
+}
+
+function isIdentifierStart(char: string): boolean {
+  return /[A-Za-z_$]/.test(char);
+}
+
+function identifierEnd(source: string, start: number): number {
+  let index = start + 1;
+  while (index < source.length && /[A-Za-z0-9_$]/.test(source.charAt(index))) {
+    index += 1;
+  }
+  return index;
+}
+
+/** Offset just past a quoted literal (including escape pairs), or the line end. */
+function skipStringLiteral(source: string, start: number): number {
+  const quote = source.charAt(start);
+  let index = start + 1;
+  while (index < source.length) {
+    const char = source.charAt(index);
+    if (char === '\\') {
+      index += 2;
+      continue;
+    }
+    index += 1;
+    if (char === quote) {
+      return index;
+    }
+  }
+  return source.length;
+}
+
+/**
+ * The text of a `'...'`, `"..."`, or static `` `...` `` literal, or null. A template
+ * with an `${...}` interpolation is not a literal and is rejected.
+ */
+function readStringLiteral(source: string, start: number): string | null {
+  const quote = source.charAt(start);
+  if (quote !== "'" && quote !== '"' && quote !== '`') {
+    return null;
+  }
+
+  let value = '';
+  let index = start + 1;
+  while (index < source.length) {
+    const char = source.charAt(index);
+    if (char === '\\') {
+      value += source.charAt(index + 1) ?? '';
+      index += 2;
+      continue;
+    }
+    if (char === quote) {
+      return quote === '`' && value.includes('${') ? null : value;
+    }
+    value += char;
+    index += 1;
+  }
+  return null;
 }
 
 /**

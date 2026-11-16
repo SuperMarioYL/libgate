@@ -34,7 +34,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "data:build": "node scripts/build-index.mjs",
-    "data:check": "node scripts/build-index.mjs --check"
+    "data:check": "node scripts/build-index.mjs --check",
+    "release:stage": "npm run build && node scripts/stage-release.mjs"
   },
   "dependencies": {
     "commander": "^12.1.0",
