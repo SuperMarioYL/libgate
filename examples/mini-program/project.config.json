@@ -1,0 +1,10 @@
+{
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "libVersion": "2.19.4",
+  "projectname": "nearby-shops",
+  "setting": {
+    "es6": true,
+    "minified": true
+  }
+}

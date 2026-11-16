@@ -1,0 +1,43 @@
+diff --git a/pages/address/index.js b/pages/address/index.js
+index 24a4925..bb5cd3a 100644
+--- a/pages/address/index.js
++++ b/pages/address/index.js
+@@ -1,3 +1,19 @@
+ Page({
+   data: { address: null },
++
++  onLoad() {
++    this.loadSaved();
++  },
++
++  loadSaved() {
++    this.setData({ address: app.globalData.savedAddress });
++  },
++
++  onChoose() {
++    wx.chooseAddress({
++      success: (res) => {
++        this.setData({ address: res });
++      },
++    });
++  },
+ });
+diff --git a/pages/nearby/index.js b/pages/nearby/index.js
+index 459182b..5daf25e 100644
+--- a/pages/nearby/index.js
++++ b/pages/nearby/index.js
+@@ -3,6 +3,14 @@ Page({
+ 
+   onLoad() {
+     this.loadShops();
++    this.locate();
++  },
++
++  locate() {
++    wx.getFuzzyLocation({
++      type: 'wgs84',
++      success: (res) => this.setData({ location: res }),
++    });
+   },
+ 
+   loadShops() {

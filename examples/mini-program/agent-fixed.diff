@@ -1,0 +1,29 @@
+diff --git a/app.json b/app.json
+index 392fa1e..8296834 100644
+--- a/app.json
++++ b/app.json
+@@ -3,7 +3,10 @@
+     "pages/nearby/index",
+     "pages/address/index"
+   ],
+-  "requiredPrivateInfos": [],
++  "requiredPrivateInfos": [
++    "getLocation",
++    "chooseAddress"
++  ],
+   "window": {
+     "navigationBarTitleText": "附近"
+   }
+diff --git a/pages/nearby/index.js b/pages/nearby/index.js
+index 5daf25e..5e41322 100644
+--- a/pages/nearby/index.js
++++ b/pages/nearby/index.js
+@@ -7,7 +7,7 @@ Page({
+   },
+ 
+   locate() {
+-    wx.getFuzzyLocation({
++    wx.getLocation({
+       type: 'wgs84',
+       success: (res) => this.setData({ location: res }),
+     });
