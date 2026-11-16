@@ -83,6 +83,11 @@ function evaluateSite(site: CallSite, target: ProjectTarget, index: WxApiIndex):
     return version;
   }
 
+  const authorize = authorizeScopeFinding(site, name, index);
+  if (authorize !== undefined) {
+    return authorize;
+  }
+
   const privacy = privacyFinding(site, name, target, index.privacy[name]);
   if (privacy !== undefined) {
     return privacy;
@@ -138,6 +143,31 @@ function versionFinding(
     severity: 'advisory',
     detail: `no published min-version annotation; ${libVersion} cannot be verified`,
     docUrl: annotation.docUrl,
+  };
+}
+
+/**
+ * `wx.authorize` names its privacy classification through the `scope` argument, so it
+ * is looked up against the scope-keyed overlay instead of `index.privacy`. A scope the
+ * overlay does not classify yields nothing. The 《隐私保护指引》 declaration lives in
+ * the MP console, so this is always an advisory.
+ */
+function authorizeScopeFinding(site: CallSite, name: string, index: WxApiIndex): Finding | undefined {
+  if (name !== 'authorize' || site.scope === undefined) {
+    return undefined;
+  }
+
+  const declaration = index.authorizeScopes[site.scope];
+  if (declaration === undefined) {
+    return undefined;
+  }
+
+  return {
+    site,
+    rule: 'privacy-undeclared',
+    severity: 'advisory',
+    detail: `${site.scope} collects ${declaration.collects}; the 《隐私保护指引》 declaration lives in the MP console, not in app.json`,
+    docUrl: PRIVACY_MAPPING_DOC,
   };
 }
 

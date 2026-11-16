@@ -82,9 +82,8 @@ const LOCATION_PRIVACY = {
  * advisories. Transcribed from the official 隐私接口 ↔ 处理的信息 table; `collects` is
  * the row's collected-information phrase with the leading verb dropped.
  *
- * `wx.authorize` also appears in that table, but only as scope-qualified entries
- * (`{scope: 'scope.record'}` etc.) whose collected information differs per scope, so a
- * member-keyed overlay cannot represent it faithfully and leaves it out.
+ * `wx.authorize` is classified by its `scope` argument rather than by the member name,
+ * so its rows live in AUTHORIZE_PRIVACY below.
  */
 const CONSOLE_PRIVACY = {
   getUserInfo: '你的昵称、头像',
@@ -113,6 +112,23 @@ const CONSOLE_PRIVACY = {
   startGyroscope: '你的陀螺仪传感器',
   setClipboardData: '你的剪切板',
   getClipboardData: '你的剪切板',
+};
+
+/**
+ * `wx.authorize` rows of the same official mapping. The scope literal is part of the
+ * call (`wx.authorize({ scope: 'scope.record' })`), so this overlay is keyed by scope.
+ */
+const AUTHORIZE_PRIVACY = {
+  'scope.userLocation': '你的位置信息',
+  'scope.userLocationBackground': '你的位置信息',
+  'scope.userFuzzyLocation': '你的位置信息',
+  'scope.werun': '你的微信运动步数',
+  'scope.record': '你的麦克风',
+  'scope.camera': '你的摄像头',
+  'scope.bluetooth': '你的蓝牙',
+  'scope.writePhotosAlbum': '你的相册（仅写入）',
+  'scope.addPhoneContact': '你的通讯录（仅写入）',
+  'scope.addPhoneCalendar': '你的日历（仅写入）',
 };
 
 const PRIVACY_MAPPING_URL =
@@ -299,6 +315,15 @@ function buildIndex(typings, options) {
       .map((name) => [name, privacy[name]]),
   );
 
+  if (apis['authorize'] === undefined) {
+    fail('the authorize scope overlay requires `authorize` to be a member of `interface Wx`');
+  }
+  const authorizeScopes = Object.fromEntries(
+    Object.keys(AUTHORIZE_PRIVACY)
+      .sort()
+      .map((scope) => [scope, { collects: AUTHORIZE_PRIVACY[scope] }]),
+  );
+
   const retrievedAt = resolveRetrievedAt(typings.version, options);
   const dataVersion = assertDataVersion(options.dataVersion ?? DEFAULT_DATA_VERSION);
 
@@ -318,6 +343,7 @@ function buildIndex(typings, options) {
     coverage,
     apis,
     privacy: sortedPrivacy,
+    authorizeScopes,
   };
 }
 

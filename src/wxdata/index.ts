@@ -23,6 +23,16 @@ export interface PrivacyDeclaration {
   collects: string;
 }
 
+/**
+ * `wx.authorize` carries its privacy classification in the `scope` argument rather than
+ * in the member name, so the official mapping's scope-qualified rows are keyed by the
+ * literal scope value.
+ */
+export interface AuthorizeScopeDeclaration {
+  /** Information the scope's authorization collects, per the platform's privacy mapping. */
+  collects: string;
+}
+
 export interface WxApiSource {
   package: string;
   version: string;
@@ -48,6 +58,8 @@ export interface WxApiIndex {
   apis: Record<string, ApiAnnotation>;
   /** Member name -> repo-decidable privacy requirement. */
   privacy: Record<string, PrivacyDeclaration>;
+  /** `wx.authorize` scope literal -> repo-decidable privacy requirement. */
+  authorizeScopes: Record<string, AuthorizeScopeDeclaration>;
 }
 
 /** Raised when the committed index cannot be read or does not match its contract. */
@@ -139,6 +151,15 @@ function validateIndex(value: unknown, path: string): WxApiIndex {
     };
   }
 
+  const rawAuthorizeScopes = jsonObject(root.authorizeScopes, 'authorizeScopes', path);
+  const authorizeScopes: Record<string, AuthorizeScopeDeclaration> = {};
+  for (const [scope, entry] of Object.entries(rawAuthorizeScopes)) {
+    const declaration = jsonObject(entry, `authorizeScopes.${scope}`, path);
+    authorizeScopes[scope] = {
+      collects: nonEmptyString(declaration.collects, `authorizeScopes.${scope}.collects`, path),
+    };
+  }
+
   return {
     dataVersion,
     retrievedAt,
@@ -151,6 +172,7 @@ function validateIndex(value: unknown, path: string): WxApiIndex {
     coverage: tallies,
     apis,
     privacy,
+    authorizeScopes,
   };
 }
 

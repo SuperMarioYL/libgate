@@ -27,6 +27,63 @@ const REQUIRED_PRIVATE_INFOS = [
   'startLocationUpdateBackground',
 ];
 
+/**
+ * Every `wx.*` member named in the official 隐私接口 ↔ 处理的信息 table. `wx.authorize`
+ * appears only as scope-qualified rows, so it is covered by `authorizeScopes` instead
+ * of `privacy`. Components (`<camera>`, `RecorderManager.start`, …) are not wx members
+ * and are out of scope for a call check.
+ */
+const OFFICIAL_PRIVACY_MEMBERS = [
+  'addPhoneCalendar',
+  'addPhoneContact',
+  'addPhoneRepeatCalendar',
+  'authorize',
+  'chooseAddress',
+  'chooseImage',
+  'chooseInvoice',
+  'chooseInvoiceTitle',
+  'chooseLicensePlate',
+  'chooseLocation',
+  'chooseMedia',
+  'chooseMessageFile',
+  'choosePoi',
+  'chooseVideo',
+  'createBLEPeripheralServer',
+  'createVKSession',
+  'getClipboardData',
+  'getFuzzyLocation',
+  'getLocation',
+  'getUserInfo',
+  'getUserProfile',
+  'getWeRunData',
+  'joinVoIPChat',
+  'openBluetoothAdapter',
+  'saveImageToPhotosAlbum',
+  'saveVideoToPhotosAlbum',
+  'setClipboardData',
+  'startAccelerometer',
+  'startCompass',
+  'startDeviceMotionListening',
+  'startGyroscope',
+  'startLocationUpdate',
+  'startLocationUpdateBackground',
+  'startRecord',
+];
+
+/** The ten `wx.authorize` scopes in the official mapping, sorted. */
+const OFFICIAL_AUTHORIZE_SCOPES = [
+  'scope.addPhoneCalendar',
+  'scope.addPhoneContact',
+  'scope.bluetooth',
+  'scope.camera',
+  'scope.record',
+  'scope.userFuzzyLocation',
+  'scope.userLocation',
+  'scope.userLocationBackground',
+  'scope.werun',
+  'scope.writePhotosAlbum',
+];
+
 function withProjectDir(
   files: { public?: unknown; private?: unknown; app?: unknown },
   run: (dir: string) => void,
@@ -132,6 +189,23 @@ describe('data/wx-api-index.json', () => {
     expect(index.privacy['getWeRunData']).toEqual({
       scope: 'console',
       collects: '你的微信运动步数',
+    });
+  });
+
+  it('gives every wx.* member named in the official mapping an overlay entry', () => {
+    for (const name of OFFICIAL_PRIVACY_MEMBERS) {
+      const covered =
+        index.privacy[name] !== undefined ||
+        (name === 'authorize' && Object.keys(index.authorizeScopes).length > 0);
+      expect(covered, `${name} is missing from the privacy overlay`).toBe(true);
+    }
+  });
+
+  it('classifies every authorize scope with the information it collects', () => {
+    expect(Object.keys(index.authorizeScopes).sort()).toEqual(OFFICIAL_AUTHORIZE_SCOPES);
+    expect(index.authorizeScopes['scope.userLocation']).toEqual({ collects: '你的位置信息' });
+    expect(index.authorizeScopes['scope.writePhotosAlbum']).toEqual({
+      collects: '你的相册（仅写入）',
     });
   });
 

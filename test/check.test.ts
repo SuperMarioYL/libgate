@@ -118,6 +118,72 @@ describe('unified diff parsing', () => {
     expect(scan.sites).toEqual([{ file: 'pages/a.js', line: 7, api: 'wx.getLocation' }]);
   });
 
+  it('reads a call inside a template interpolation but not the literal text around it', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,2 @@',
+        '+const message = `location: ${wx.getFuzzyLocation({})}`;',
+        '+const plain = `wx.getFuzzyLocation({})`;',
+      ]),
+    );
+
+    expect(scan.sites).toEqual([{ file: 'pages/a.js', line: 1, api: 'wx.getFuzzyLocation' }]);
+  });
+
+  it('keeps a multi-line template literal masked across lines', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,5 @@',
+        '+const hint = `',
+        '+  call wx.getFuzzyLocation({}) here',
+        '+  and wx.chooseAddress({}) too',
+        '+`;',
+        '+wx.getLocation({});',
+      ]),
+    );
+
+    expect(scan.sites).toEqual([{ file: 'pages/a.js', line: 5, api: 'wx.getLocation' }]);
+  });
+
+  it('carries the literal authorize scope into the call site', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,2 @@',
+        "+wx.authorize({ scope: 'scope.writePhotosAlbum' });",
+        '+wx.navigateTo({ url: "/pages/next/index" });',
+      ]),
+    );
+
+    expect(scan.sites).toEqual([
+      { file: 'pages/a.js', line: 1, api: 'wx.authorize', scope: 'scope.writePhotosAlbum' },
+      { file: 'pages/a.js', line: 2, api: 'wx.navigateTo' },
+    ]);
+  });
+
+  it('dequotes a C-quoted path from real git output and scans the file', () => {
+    const quoted = '"b/pages/\\344\\270\\255\\346\\226\\207.js"';
+    const scan = parseUnifiedDiff(
+      diff([
+        `diff --git "a/pages/\\344\\270\\255\\346\\226\\207.js" ${quoted}`,
+        'index 1111111..2222222 100644',
+        '--- "a/pages/\\344\\270\\255\\346\\226\\207.js"',
+        `+++ ${quoted}`,
+        '@@ -1,1 +1,2 @@',
+        ' Page({});',
+        '+wx.getFuzzyLocation({});',
+      ]),
+    );
+
+    expect(scan.files).toEqual(['pages/中文.js']);
+    expect(scan.sites).toEqual([{ file: 'pages/中文.js', line: 2, api: 'wx.getFuzzyLocation' }]);
+  });
+
   it('only inspects .js and .ts files', () => {
     const scan = parseUnifiedDiff(
       diff([
@@ -231,6 +297,32 @@ describe('call-site rules', () => {
       severity: 'advisory',
     });
     expect(findings[0]?.detail).toContain('你的剪切板');
+  });
+
+  it('reports authorize scopes as advisories carrying what the scope collects', () => {
+    const findings = checkCallSites(
+      [
+        site('wx.authorize', 4),
+        { ...site('wx.authorize', 5), scope: 'scope.userLocation' },
+        { ...site('wx.authorize', 6), scope: 'scope.writePhotosAlbum' },
+      ],
+      TARGET,
+      INDEX,
+    );
+
+    expect(findings).toHaveLength(2);
+    expect(findings[0]).toMatchObject({
+      site: { line: 5, api: 'wx.authorize', scope: 'scope.userLocation' },
+      rule: 'privacy-undeclared',
+      severity: 'advisory',
+    });
+    expect(findings[0]?.detail).toContain('你的位置信息');
+    expect(findings[1]).toMatchObject({
+      site: { line: 6, api: 'wx.authorize', scope: 'scope.writePhotosAlbum' },
+      rule: 'privacy-undeclared',
+      severity: 'advisory',
+    });
+    expect(findings[1]?.detail).toContain('你的相册（仅写入）');
   });
 
   it('never reports one call site twice, and gives the version gate precedence', () => {

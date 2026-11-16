@@ -2680,5 +2680,37 @@
       "scope": "console",
       "collects": "你的麦克风"
     }
+  },
+  "authorizeScopes": {
+    "scope.addPhoneCalendar": {
+      "collects": "你的日历（仅写入）"
+    },
+    "scope.addPhoneContact": {
+      "collects": "你的通讯录（仅写入）"
+    },
+    "scope.bluetooth": {
+      "collects": "你的蓝牙"
+    },
+    "scope.camera": {
+      "collects": "你的摄像头"
+    },
+    "scope.record": {
+      "collects": "你的麦克风"
+    },
+    "scope.userFuzzyLocation": {
+      "collects": "你的位置信息"
+    },
+    "scope.userLocation": {
+      "collects": "你的位置信息"
+    },
+    "scope.userLocationBackground": {
+      "collects": "你的位置信息"
+    },
+    "scope.werun": {
+      "collects": "你的微信运动步数"
+    },
+    "scope.writePhotosAlbum": {
+      "collects": "你的相册（仅写入）"
+    }
   }
 }
