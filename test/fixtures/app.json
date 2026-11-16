@@ -1,0 +1,10 @@
+{
+  "pages": [
+    "pages/nearby/index",
+    "pages/address/index"
+  ],
+  "requiredPrivateInfos": [],
+  "window": {
+    "navigationBarTitleText": "附近"
+  }
+}

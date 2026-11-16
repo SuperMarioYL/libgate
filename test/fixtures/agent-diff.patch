@@ -1,0 +1,64 @@
+diff --git a/pages/address/index.js b/pages/address/index.js
+new file mode 100644
+index 0000000..6e6bead
+--- /dev/null
++++ b/pages/address/index.js
+@@ -0,0 +1,26 @@
++// pages/address/index.js
++const { addressStore } = require('../../services/address');
++
++Page({
++  data: {
++    address: null,
++  },
++
++  onLoad() {
++    this.loadSaved();
++  },
++
++  loadSaved() {
++    this.setData({ address: addressStore.load() });
++  },
++
++  // wx.chooseAddress is only allowed once the declaration is in app.json
++  onChoose() {
++    wx.chooseAddress({
++      success: (res) => {
++        this.setData({ address: res });
++        wx.setClipboardData({ data: res.userName });
++      },
++    });
++  },
++});
+diff --git a/pages/nearby/index.js b/pages/nearby/index.js
+index 8ff3df6..77c3d12 100644
+--- a/pages/nearby/index.js
++++ b/pages/nearby/index.js
+@@ -10,10 +10,15 @@ Page({
+   },
+ 
+   onLoad() {
+-    wx.chooseLocation({
++    this.loadShops();
++    this.locate();
++  },
++
++  locate() {
++    wx.getFuzzyLocation({
++      type: 'wgs84',
+       success: (res) => this.setData({ location: res }),
+     });
+-    this.loadShops();
+   },
+ 
+   onPullDownRefresh() {
+diff --git a/pages/nearby/index.wxml b/pages/nearby/index.wxml
+index 4d35811..206e351 100644
+--- a/pages/nearby/index.wxml
++++ b/pages/nearby/index.wxml
+@@ -1,4 +1,5 @@
+ <view class="nearby">
+   <input value="{{keyword}}" bindinput="onInputKeyword" />
++  <view wx:if="{{loading}}">正在加载附近的店</view>
+   <view wx:for="{{shops}}" wx:key="id">{{item.name}}</view>
+ </view>
