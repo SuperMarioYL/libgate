@@ -106,7 +106,10 @@ The same is true for `wx.authorize({ scope: 'scope.userLocation' })`: the scope-
 overlay supplies what it collects, and once the call is version-safe the finding is
 always an advisory. A literal scope is required; a computed one is out of scope for
 v0.1. The property may appear anywhere in the object — `wx.authorize({ success() {},
-scope: 'scope.userLocation' })` is read the same way.
+scope: 'scope.userLocation' })` is read the same way. The scan is line-local, like the
+rest of the parser: the options-object literal must sit on the same added line as the
+call. A multi-line options object is not yet classified — the call site is still
+enumerated, but no scope is attached and no advisory is produced.
 
 ## What is not a finding
 

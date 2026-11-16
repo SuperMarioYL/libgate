@@ -191,6 +191,7 @@ git diff | npx libgate check --diff -
 - **不检查插件 API 和 `ext.json`。** 插件实现、插件 API 面以及 `ext.json` 配置都在范围外。
 - **不报废弃 API 提示。** libgate 只和钉住的最低版本比对,不会提示某个 API 在该版本上已废弃。
 - **只判仓库里可见的声明。** 后台的《隐私保护指引》无法核实,这正是非位置类隐私规则只能是提示的原因。
+- **`wx.authorize` 的 scope 只在同一新增行上读取。** 只有选项对象字面量与该调用处在同一新增行时,scope 才会被识别。跨多行的选项对象目前不做分类:调用点仍会被枚举,但不会带上 scope,也不会产生隐私提示。
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/settings.svg" height="18" alt=""> 配置
 

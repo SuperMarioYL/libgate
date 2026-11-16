@@ -191,6 +191,7 @@ Advisories never fail the run. They are the honest boundary of what a repository
 - **No plugin APIs or `ext.json`.** Plugin implementations, plugin API surfaces and the `ext.json` configuration are out of scope.
 - **No deprecated-API advisories.** libgate compares against the pinned minimum; it does not warn that an API is deprecated at that pin.
 - **Repo-visible declarations only.** The console 《隐私保护指引》 cannot be verified, which is exactly why the non-location privacy rules are advisories.
+- **`wx.authorize` scopes are read on the added line only.** A privacy scope is recognized only when the options-object literal sits on the same added line as the call. A multi-line options object is not yet classified: the call site is still enumerated, but no scope is attached and no privacy advisory is produced.
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/settings.svg" height="18" alt=""> Configuration
 

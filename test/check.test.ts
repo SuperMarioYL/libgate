@@ -392,6 +392,40 @@ describe('call-site rules', () => {
     }
   });
 
+  it('multi-line authorize options object is not yet classified', () => {
+    const scan = parseUnifiedDiff(
+      diff([
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,1 +1,5 @@',
+        "+wx.authorize({ scope: 'scope.userLocation' });",
+        '+wx.authorize({',
+        '+  success() {},',
+        "+  scope: 'scope.userLocation',",
+        '+});',
+      ]),
+    );
+
+    // The single-line call carries its scope; the multi-line one is still enumerated
+    // as a call site, but its options object is not read across lines.
+    expect(scan.sites).toEqual([
+      { file: 'pages/a.js', line: 1, api: 'wx.authorize', scope: 'scope.userLocation' },
+      { file: 'pages/a.js', line: 2, api: 'wx.authorize' },
+    ]);
+
+    const findings = checkCallSites(scan.sites, TARGET, INDEX);
+
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({
+      rule: 'privacy-undeclared',
+      severity: 'advisory',
+      site: { line: 1, api: 'wx.authorize', scope: 'scope.userLocation' },
+    });
+    expect(findings[0]?.detail).toContain('你的位置信息');
+    // Nothing is reported for the multi-line call at line 2.
+    expect(findings.some((finding) => finding.site.line === 2)).toBe(false);
+  });
+
   it('never reports one call site twice, and gives the version gate precedence', () => {
     const findings = checkCallSites([site('wx.getFuzzyLocation')], TARGET, INDEX);
 
