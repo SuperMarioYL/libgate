@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# build scratch
+.builder_*
+.build_metadata*
+.stage_*
+.spawn.*
+_build_ctx.json
+PUBLISH_BLOCKED.md
+BUILD_SETUP_NEXT_STEPS.md
+
+# local tooling
+.claude/
+CLAUDE.md

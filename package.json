@@ -1,0 +1,35 @@
+{
+  "name": "libgate",
+  "version": "0.1.0",
+  "description": "Review-time base-library and privacy checker for WeChat mini-program diffs",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "libgate": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "data"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "data:build": "node scripts/build-index.mjs",
+    "data:check": "node scripts/build-index.mjs --check"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "miniprogram-api-typings": "5.3.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
