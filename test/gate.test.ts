@@ -1,0 +1,217 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { doctorReport } from '../src/doctor.js';
+import {
+  WxApiIndexError,
+  compareLibVersions,
+  isTableStale,
+  loadWxApiIndex,
+  tableAgeInDays,
+} from '../src/wxdata/index.js';
+
+const FIXTURES = fileURLToPath(new URL('./fixtures', import.meta.url));
+const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
+
+/** The eight interfaces app.json requiredPrivateInfos can declare. */
+const REQUIRED_PRIVATE_INFOS = [
+  'chooseAddress',
+  'chooseLocation',
+  'choosePoi',
+  'getFuzzyLocation',
+  'getLocation',
+  'onLocationChange',
+  'startLocationUpdate',
+  'startLocationUpdateBackground',
+];
+
+function withProjectDir(
+  files: { public?: unknown; private?: unknown; app?: unknown },
+  run: (dir: string) => void,
+): void {
+  const dir = mkdtempSync(join(tmpdir(), 'libgate-doctor-'));
+  try {
+    if (files.public !== undefined) {
+      writeFileSync(join(dir, 'project.config.json'), JSON.stringify(files.public));
+    }
+    if (files.private !== undefined) {
+      writeFileSync(join(dir, 'project.private.config.json'), JSON.stringify(files.private));
+    }
+    if (files.app !== undefined) {
+      writeFileSync(join(dir, 'app.json'), JSON.stringify(files.app));
+    }
+    run(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function pinnedTypingsVersion(): string {
+  const manifest = JSON.parse(readFileSync(PACKAGE_FILE, 'utf8')) as {
+    devDependencies: Record<string, string>;
+  };
+  return manifest.devDependencies['miniprogram-api-typings'] as string;
+}
+
+describe('data/wx-api-index.json', () => {
+  const index = loadWxApiIndex();
+
+  it('identifies the pinned typings package it was generated from', () => {
+    expect(index.source.package).toBe('miniprogram-api-typings');
+    expect(index.source.version).toBe(pinnedTypingsVersion());
+    expect(index.source.license).toBe('MIT');
+    expect(index.dataVersion).toMatch(/^\d{4}\.\d{1,2}\.\d+$/);
+    expect(index.retrievedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('reports coverage tallies that match the api records', () => {
+    const measured = { annotated: 0, pluginOnly: 0, unannotated: 0 };
+    for (const api of Object.values(index.apis)) {
+      if (api.min !== null) {
+        measured.annotated += 1;
+      } else if (api.pluginMin !== null) {
+        measured.pluginOnly += 1;
+      } else {
+        measured.unannotated += 1;
+      }
+    }
+    expect(index.coverage).toEqual(measured);
+    expect(measured.annotated + measured.pluginOnly + measured.unannotated).toBe(
+      Object.keys(index.apis).length,
+    );
+    expect(measured.annotated).toBeGreaterThan(0);
+  });
+
+  it('looks up the versions the plan verified against the typings JSDoc', () => {
+    expect(index.apis['getFuzzyLocation']?.min).toBe('2.25.0');
+    expect(index.apis['chooseAddress']).toMatchObject({ min: '1.1.0', pluginMin: '2.16.1' });
+    expect(index.apis['requirePrivacyAuthorize']?.min).toBe('2.32.3');
+  });
+
+  it('leaves members without a published annotation unversioned instead of inventing one', () => {
+    for (const name of ['choosePoi', 'clearStorage', 'closeSocket', 'checkSession', 'getStorageInfo']) {
+      expect(index.apis[name]?.min).toBeNull();
+    }
+  });
+
+  it('maps every requiredPrivateInfos interface to the information it collects', () => {
+    expect(Object.keys(index.privacy).sort()).toEqual(REQUIRED_PRIVATE_INFOS);
+    expect(index.privacy['chooseAddress']).toEqual({ scope: 'location', collects: '你的地址' });
+    expect(index.privacy['getFuzzyLocation']).toEqual({
+      scope: 'location',
+      collects: '你的位置信息',
+    });
+  });
+
+  it('rejects an index that does not match its contract', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'libgate-index-'));
+    try {
+      const path = join(dir, 'broken.json');
+      writeFileSync(path, JSON.stringify({ dataVersion: '', retrievedAt: '2026-11-16' }));
+      expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('version comparison and table age', () => {
+  it('compares versions numerically, not lexically', () => {
+    expect(compareLibVersions('2.9.0', '2.19.4')).toBe(-1);
+    expect(compareLibVersions('2.19.10', '2.19.9')).toBe(1);
+    expect(compareLibVersions('2.19.4', '2.19.4')).toBe(0);
+    expect(compareLibVersions('3.0.0', '2.99.99')).toBe(1);
+  });
+
+  it('measures table age in whole days and flags a table past the refresh window', () => {
+    const now = new Date('2026-11-16T00:00:00Z');
+    expect(tableAgeInDays({ retrievedAt: '2026-08-01' }, now)).toBe(107);
+    expect(isTableStale({ retrievedAt: '2026-01-01' }, now)).toBe(true);
+    expect(isTableStale({ retrievedAt: '2026-11-01' }, now)).toBe(false);
+  });
+});
+
+describe('libgate doctor', () => {
+  const index = loadWxApiIndex();
+
+  it('exits 0 on the fixture project and prints the resolved target plus provenance', () => {
+    const { exitCode, lines } = doctorReport(FIXTURES);
+    const text = lines.join('\n');
+
+    expect(exitCode).toBe(0);
+    expect(text).toContain('libgate doctor');
+    expect(text).toContain('2.19.4');
+    expect(text).toContain('from project.config.json');
+    expect(text).toContain(index.dataVersion);
+    expect(text).toContain(index.retrievedAt);
+    expect(text).toContain(`${index.source.package}@${index.source.version}`);
+    expect(text).toContain(`annotated ${index.coverage.annotated}`);
+    expect(text).toContain(`plugin-only ${index.coverage.pluginOnly}`);
+    expect(text).toContain(`unannotated ${index.coverage.unannotated}`);
+  });
+
+  it('prints the location interfaces app.json declares', () => {
+    withProjectDir(
+      {
+        public: { libVersion: '2.19.4' },
+        app: { requiredPrivateInfos: ['getLocation', 'chooseAddress'] },
+      },
+      (dir) => {
+        const { exitCode, lines } = doctorReport(dir);
+        expect(exitCode).toBe(0);
+        expect(lines.join('\n')).toContain('getLocation, chooseAddress');
+      },
+    );
+  });
+
+  it('lets project.private.config.json override the public libVersion', () => {
+    withProjectDir(
+      { public: { libVersion: '2.19.4' }, private: { libVersion: '2.10.0' } },
+      (dir) => {
+        const { exitCode, lines } = doctorReport(dir);
+        const text = lines.join('\n');
+        expect(exitCode).toBe(0);
+        expect(text).toContain('2.10.0');
+        expect(text).toContain('from project.private.config.json');
+        expect(text).not.toContain('2.19.4');
+      },
+    );
+  });
+
+  it.each(['latest', 'trial', 'widelyUsed'])('exits 2 for the symbolic libVersion %s', (symbolic) => {
+    withProjectDir({ public: { libVersion: symbolic } }, (dir) => {
+      const { exitCode, lines } = doctorReport(dir);
+      expect(exitCode).toBe(2);
+      expect(lines.join('\n')).toContain('symbolic');
+    });
+  });
+
+  it('exits 2 for a symbolic libVersion in the private config even when the public one is concrete', () => {
+    withProjectDir(
+      { public: { libVersion: '2.19.4' }, private: { libVersion: 'latest' } },
+      (dir) => {
+        const { exitCode, lines } = doctorReport(dir);
+        expect(exitCode).toBe(2);
+        expect(lines.join('\n')).toContain('symbolic');
+      },
+    );
+  });
+
+  it('exits 2 when neither config file pins a libVersion', () => {
+    withProjectDir({ public: { appid: 'touristappid' } }, (dir) => {
+      const { exitCode, lines } = doctorReport(dir);
+      expect(exitCode).toBe(2);
+      expect(lines.join('\n')).toContain('no libVersion');
+    });
+  });
+
+  it('exits 2 when there is no project.config.json at all', () => {
+    withProjectDir({}, (dir) => {
+      const { exitCode, lines } = doctorReport(dir);
+      expect(exitCode).toBe(2);
+      expect(lines.join('\n')).toContain('no project.config.json');
+    });
+  });
+});

@@ -1,0 +1,2579 @@
+{
+  "dataVersion": "2026.11.1",
+  "retrievedAt": "2026-11-16",
+  "source": {
+    "package": "miniprogram-api-typings",
+    "version": "5.3.1",
+    "license": "MIT",
+    "urls": [
+      "https://www.npmjs.com/package/miniprogram-api-typings/v/5.3.1",
+      "https://github.com/wechat-miniprogram/api-typings"
+    ]
+  },
+  "coverage": {
+    "annotated": 425,
+    "pluginOnly": 55,
+    "unannotated": 25
+  },
+  "apis": {
+    "addCard": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/card/wx.addCard.html"
+    },
+    "addFileToFavorites": {
+      "min": "2.16.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/favorites/wx.addFileToFavorites.html"
+    },
+    "addPaymentPassFinish": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.addPaymentPassFinish.html"
+    },
+    "addPaymentPassGetCertificateData": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.addPaymentPassGetCertificateData.html"
+    },
+    "addPhoneCalendar": {
+      "min": "2.15.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneCalendar.html"
+    },
+    "addPhoneContact": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/contact/wx.addPhoneContact.html"
+    },
+    "addPhoneRepeatCalendar": {
+      "min": "2.15.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/calendar/wx.addPhoneRepeatCalendar.html"
+    },
+    "addVideoToFavorites": {
+      "min": "2.16.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/favorites/wx.addVideoToFavorites.html"
+    },
+    "arrayBufferToBase64": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/wx.arrayBufferToBase64.html"
+    },
+    "authPrivateMessage": {
+      "min": "2.13.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.authPrivateMessage.html"
+    },
+    "authorize": {
+      "min": "1.2.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/authorize/wx.authorize.html"
+    },
+    "authorizeForMiniProgram": {
+      "min": "2.14.4",
+      "pluginMin": "2.14.4",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/authorize/wx.authorizeForMiniProgram.html"
+    },
+    "base64ToArrayBuffer": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/wx.base64ToArrayBuffer.html"
+    },
+    "batchGetStorage": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchGetStorage.html"
+    },
+    "batchGetStorageSync": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchGetStorageSync.html"
+    },
+    "batchSetStorage": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchSetStorage.html"
+    },
+    "batchSetStorageSync": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchSetStorageSync.html"
+    },
+    "bindEmployeeRelation": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/employee-relation/wx.bindEmployeeRelation.html"
+    },
+    "canAddSecureElementPass": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.canAddSecureElementPass.html"
+    },
+    "canIUse": {
+      "min": "1.1.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/wx.canIUse.html"
+    },
+    "cancelIdleCallback": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.cancelIdleCallback.html"
+    },
+    "canvasGetImageData": {
+      "min": "1.9.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/wx.canvasGetImageData.html"
+    },
+    "canvasPutImageData": {
+      "min": "1.9.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/wx.canvasPutImageData.html"
+    },
+    "canvasToTempFilePath": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/wx.canvasToTempFilePath.html"
+    },
+    "checkDeviceSupportHevc": {
+      "min": null,
+      "pluginMin": "3.8.11",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.checkDeviceSupportHevc.html"
+    },
+    "checkEmployeeRelation": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/employee-relation/wx.checkEmployeeRelation.html"
+    },
+    "checkIsAddedToMyMiniProgram": {
+      "min": "2.29.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/my-miniprogram/wx.checkIsAddedToMyMiniProgram.html"
+    },
+    "checkIsOpenAccessibility": {
+      "min": "2.13.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/accessibility/wx.checkIsOpenAccessibility.html"
+    },
+    "checkIsPictureInPictureActive": {
+      "min": "2.29.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.checkIsPictureInPictureActive.html"
+    },
+    "checkIsSoterEnrolledInDevice": {
+      "min": "1.6.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/soter/wx.checkIsSoterEnrolledInDevice.html"
+    },
+    "checkIsSupportFacialRecognition": {
+      "min": "3.8.12",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/face/wx.checkIsSupportFacialRecognition.html"
+    },
+    "checkIsSupportSoterAuthentication": {
+      "min": "1.5.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/soter/wx.checkIsSupportSoterAuthentication.html"
+    },
+    "checkSession": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/login/wx.checkSession.html"
+    },
+    "checkTransitCardSupport": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.checkTransitCardSupport.html"
+    },
+    "chooseAddress": {
+      "min": "1.1.0",
+      "pluginMin": "2.16.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/address/wx.chooseAddress.html"
+    },
+    "chooseContact": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/contact/wx.chooseContact.html"
+    },
+    "chooseImage": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseImage.html"
+    },
+    "chooseInvoice": {
+      "min": "2.3.0",
+      "pluginMin": "2.16.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/invoice/wx.chooseInvoice.html"
+    },
+    "chooseInvoiceTitle": {
+      "min": "1.5.0",
+      "pluginMin": "2.16.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/invoice/wx.chooseInvoiceTitle.html"
+    },
+    "chooseLicensePlate": {
+      "min": "2.19.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/license-plate/wx.chooseLicensePlate.html"
+    },
+    "chooseLocation": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.chooseLocation.html"
+    },
+    "chooseMedia": {
+      "min": "2.10.0",
+      "pluginMin": "2.11.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseMedia.html"
+    },
+    "chooseMessageFile": {
+      "min": "2.5.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseMessageFile.html"
+    },
+    "choosePoi": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.choosePoi.html"
+    },
+    "chooseVideo": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseVideo.html"
+    },
+    "clearStorage": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.clearStorage.html"
+    },
+    "clearStorageSync": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.clearStorageSync.html"
+    },
+    "closeBLEConnection": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.closeBLEConnection.html"
+    },
+    "closeBluetoothAdapter": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.closeBluetoothAdapter.html"
+    },
+    "closeSocket": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.closeSocket.html"
+    },
+    "cloud": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": null
+    },
+    "compressImage": {
+      "min": "2.4.0",
+      "pluginMin": "2.12.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.compressImage.html"
+    },
+    "compressVideo": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.compressVideo.html"
+    },
+    "connectSocket": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/SocketTask.html"
+    },
+    "connectWifi": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.connectWifi.html"
+    },
+    "copyRealname": {
+      "min": "3.17.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.copyRealname.html"
+    },
+    "createAnimation": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/animation/Animation.html"
+    },
+    "createAudioContext": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/AudioContext.html"
+    },
+    "createBLEConnection": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.createBLEConnection.html"
+    },
+    "createBLEPeripheralServer": {
+      "min": "2.10.3",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-peripheral/wx.createBLEPeripheralServer.html"
+    },
+    "createBufferURL": {
+      "min": "2.14.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.createBufferURL.html"
+    },
+    "createCacheManager": {
+      "min": "2.24.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/cachemanager/CacheManager.html"
+    },
+    "createCameraContext": {
+      "min": "1.6.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/camera/CameraContext.html"
+    },
+    "createCanvasContext": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/CanvasContext.html"
+    },
+    "createGlobalPayment": {
+      "min": "3.7.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/GlobalPayment.html"
+    },
+    "createInferenceSession": {
+      "min": "2.30.0",
+      "pluginMin": "2.30.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/inference/InferenceSession.html"
+    },
+    "createInnerAudioContext": {
+      "min": "1.6.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/InnerAudioContext.html"
+    },
+    "createIntersectionObserver": {
+      "min": "1.9.3",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/wxml/IntersectionObserver.html"
+    },
+    "createInterstitialAd": {
+      "min": "2.6.0",
+      "pluginMin": "2.8.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ad/InterstitialAd.html"
+    },
+    "createLivePlayerContext": {
+      "min": "1.7.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/live/LivePlayerContext.html"
+    },
+    "createLivePusherContext": {
+      "min": "1.7.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/live/LivePusherContext.html"
+    },
+    "createMapContext": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/map/MapContext.html"
+    },
+    "createMediaAudioPlayer": {
+      "min": "2.13.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/MediaAudioPlayer.html"
+    },
+    "createMediaContainer": {
+      "min": "2.9.0",
+      "pluginMin": "2.10.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video-processing/MediaContainer.html"
+    },
+    "createMediaRecorder": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/media-recorder/MediaRecorder.html"
+    },
+    "createOffscreenCanvas": {
+      "min": "2.16.1",
+      "pluginMin": "2.16.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/canvas/OffscreenCanvas.html"
+    },
+    "createRewardedVideoAd": {
+      "min": "2.0.4",
+      "pluginMin": "2.8.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ad/RewardedVideoAd.html"
+    },
+    "createSelectorQuery": {
+      "min": "1.4.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/wxml/SelectorQuery.html"
+    },
+    "createTCPSocket": {
+      "min": "2.18.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/tcp/TCPSocket.html"
+    },
+    "createUDPSocket": {
+      "min": "2.7.0",
+      "pluginMin": "2.11.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/udp/UDPSocket.html"
+    },
+    "createVKSession": {
+      "min": "2.20.0",
+      "pluginMin": "2.20.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/VKSession.html"
+    },
+    "createVideoContext": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/VideoContext.html"
+    },
+    "createVideoDecoder": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video-decoder/VideoDecoder.html"
+    },
+    "createWebAudioContext": {
+      "min": "2.19.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/WebAudioContext.html"
+    },
+    "createWorker": {
+      "min": "1.9.90",
+      "pluginMin": "2.18.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/worker/Worker.html"
+    },
+    "cropImage": {
+      "min": "2.26.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.cropImage.html"
+    },
+    "deleteTransitCard": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.deleteTransitCard.html"
+    },
+    "disableAlertBeforeUnload": {
+      "min": "2.12.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.disableAlertBeforeUnload.html"
+    },
+    "downloadFile": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/download/DownloadTask.html"
+    },
+    "editImage": {
+      "min": "2.22.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.editImage.html"
+    },
+    "enableAlertBeforeUnload": {
+      "min": "2.12.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.enableAlertBeforeUnload.html"
+    },
+    "enterChatToolMode": {
+      "min": "3.12.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.enterChatToolMode.html"
+    },
+    "env": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": null
+    },
+    "exitMiniProgram": {
+      "min": "2.17.3",
+      "pluginMin": "2.30.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.exitMiniProgram.html"
+    },
+    "exitVoIPChat": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.exitVoIPChat.html"
+    },
+    "faceDetect": {
+      "min": "2.18.0",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/face/wx.faceDetect.html"
+    },
+    "getAccountInfoSync": {
+      "min": "2.2.2",
+      "pluginMin": "2.2.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/account-info/wx.getAccountInfoSync.html"
+    },
+    "getApiCategory": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.getApiCategory.html"
+    },
+    "getAppAuthorizeSetting": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getAppAuthorizeSetting.html"
+    },
+    "getAppBaseInfo": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getAppBaseInfo.html"
+    },
+    "getAvailableAudioSources": {
+      "min": "2.1.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.getAvailableAudioSources.html"
+    },
+    "getBLEDeviceCharacteristics": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceCharacteristics.html"
+    },
+    "getBLEDeviceRSSI": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceRSSI.html"
+    },
+    "getBLEDeviceServices": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEDeviceServices.html"
+    },
+    "getBLEMTU": {
+      "min": "2.20.1",
+      "pluginMin": "2.20.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.getBLEMTU.html"
+    },
+    "getBackgroundAudioManager": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/BackgroundAudioManager.html"
+    },
+    "getBackgroundAudioPlayerState": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.getBackgroundAudioPlayerState.html"
+    },
+    "getBackgroundFetchData": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/background-fetch/wx.getBackgroundFetchData.html"
+    },
+    "getBackgroundFetchToken": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/background-fetch/wx.getBackgroundFetchToken.html"
+    },
+    "getBatteryInfo": {
+      "min": null,
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/battery/wx.getBatteryInfo.html"
+    },
+    "getBatteryInfoSync": {
+      "min": null,
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/battery/wx.getBatteryInfoSync.html"
+    },
+    "getBeacons": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.getBeacons.html"
+    },
+    "getBluetoothAdapterState": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.getBluetoothAdapterState.html"
+    },
+    "getBluetoothDevices": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.getBluetoothDevices.html"
+    },
+    "getChannelsLiveInfo": {
+      "min": "2.15.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.getChannelsLiveInfo.html"
+    },
+    "getChannelsLiveNoticeInfo": {
+      "min": "2.19.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.getChannelsLiveNoticeInfo.html"
+    },
+    "getChannelsShareKey": {
+      "min": "2.22.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.getChannelsShareKey.html"
+    },
+    "getChatToolInfo": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.getChatToolInfo.html"
+    },
+    "getClipboardData": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/clipboard/wx.getClipboardData.html"
+    },
+    "getCommonConfig": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.getCommonConfig.html"
+    },
+    "getConnectedBluetoothDevices": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.getConnectedBluetoothDevices.html"
+    },
+    "getConnectedWifi": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.getConnectedWifi.html"
+    },
+    "getDeviceBenchmarkInfo": {
+      "min": "3.4.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getDeviceBenchmarkInfo.html"
+    },
+    "getDeviceInfo": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getDeviceInfo.html"
+    },
+    "getDeviceVoIPList": {
+      "min": "2.30.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/device-voip/wx.getDeviceVoIPList.html"
+    },
+    "getEnterOptionsSync": {
+      "min": "2.9.4",
+      "pluginMin": "2.9.4",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.getEnterOptionsSync.html"
+    },
+    "getExptInfoSync": {
+      "min": "2.17.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.getExptInfoSync.html"
+    },
+    "getExtConfig": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ext/wx.getExtConfig.html"
+    },
+    "getExtConfigSync": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ext/wx.getExtConfigSync.html"
+    },
+    "getFileSystemManager": {
+      "min": "1.9.9",
+      "pluginMin": "2.19.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/file/FileSystemManager.html"
+    },
+    "getFuzzyLocation": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.getFuzzyLocation.html"
+    },
+    "getGroupEnterInfo": {
+      "min": "2.10.4",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/group/wx.getGroupEnterInfo.html"
+    },
+    "getHCEState": {
+      "min": "1.7.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.getHCEState.html"
+    },
+    "getImageInfo": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.getImageInfo.html"
+    },
+    "getInferenceEnvInfo": {
+      "min": "2.30.1",
+      "pluginMin": "2.30.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/inference/wx.getInferenceEnvInfo.html"
+    },
+    "getLaunchOptionsSync": {
+      "min": "2.1.2",
+      "pluginMin": "2.9.4",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.getLaunchOptionsSync.html"
+    },
+    "getLocalIPAddress": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.getLocalIPAddress.html"
+    },
+    "getLocation": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.getLocation.html"
+    },
+    "getLogManager": {
+      "min": "2.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/debug/LogManager.html"
+    },
+    "getMenuButtonBoundingClientRect": {
+      "min": "2.1.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.getMenuButtonBoundingClientRect.html"
+    },
+    "getNFCAdapter": {
+      "min": "2.11.2",
+      "pluginMin": "2.11.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/NFCAdapter.html"
+    },
+    "getNetworkType": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.getNetworkType.html"
+    },
+    "getPerformance": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/Performance.html"
+    },
+    "getPluginUpdateManager": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/update/PluginUpdateManager.html"
+    },
+    "getPrivacySetting": {
+      "min": "2.32.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/privacy/wx.getPrivacySetting.html"
+    },
+    "getRandomValues": {
+      "min": "2.15.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/crypto/wx.getRandomValues.html"
+    },
+    "getRealtimeLogManager": {
+      "min": "2.7.1",
+      "pluginMin": "2.16.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/debug/RealtimeLogManager.html"
+    },
+    "getRecorderManager": {
+      "min": "1.6.0",
+      "pluginMin": "1.9.94",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/RecorderManager.html"
+    },
+    "getRendererUserAgent": {
+      "min": "2.26.3",
+      "pluginMin": "3.11.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getRendererUserAgent.html"
+    },
+    "getScreenBrightness": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.getScreenBrightness.html"
+    },
+    "getScreenRecordingState": {
+      "min": "2.24.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.getScreenRecordingState.html"
+    },
+    "getSecureElementPasses": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.getSecureElementPasses.html"
+    },
+    "getSelectedTextRange": {
+      "min": "2.7.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.getSelectedTextRange.html"
+    },
+    "getSetting": {
+      "min": "1.2.0",
+      "pluginMin": "2.6.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/setting/wx.getSetting.html"
+    },
+    "getShareInfo": {
+      "min": "1.1.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.getShareInfo.html"
+    },
+    "getShowSplashAdStatus": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ad/wx.getShowSplashAdStatus.html"
+    },
+    "getSkylineInfo": {
+      "min": "2.26.2",
+      "pluginMin": "2.26.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSkylineInfo.html"
+    },
+    "getSkylineInfoSync": {
+      "min": "2.26.2",
+      "pluginMin": "2.26.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSkylineInfoSync.html"
+    },
+    "getStorage": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorage.html"
+    },
+    "getStorageInfo": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorageInfo.html"
+    },
+    "getStorageInfoSync": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorageInfoSync.html"
+    },
+    "getStorageSync": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorageSync.html"
+    },
+    "getStoreTraceId": {
+      "min": "3.17.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/store/wx.getStoreTraceId.html"
+    },
+    "getSystemInfo": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfo.html"
+    },
+    "getSystemInfoAsync": {
+      "min": "2.14.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfoAsync.html"
+    },
+    "getSystemInfoSync": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemInfoSync.html"
+    },
+    "getSystemSetting": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getSystemSetting.html"
+    },
+    "getTransitCardCPLC": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.getTransitCardCPLC.html"
+    },
+    "getTransitCardInfo": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.getTransitCardInfo.html"
+    },
+    "getTransitCardList": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.getTransitCardList.html"
+    },
+    "getUpdateManager": {
+      "min": "1.9.90",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/update/UpdateManager.html"
+    },
+    "getUserCryptoManager": {
+      "min": "2.17.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/crypto/UserCryptoManager.html"
+    },
+    "getUserInfo": {
+      "min": null,
+      "pluginMin": "2.3.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/user-info/wx.getUserInfo.html"
+    },
+    "getUserProfile": {
+      "min": "2.10.4",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/user-info/wx.getUserProfile.html"
+    },
+    "getVideoInfo": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.getVideoInfo.html"
+    },
+    "getWeRunData": {
+      "min": "1.2.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/werun/wx.getWeRunData.html"
+    },
+    "getWifiList": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.getWifiList.html"
+    },
+    "getWindowInfo": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getWindowInfo.html"
+    },
+    "getXrFrameSystem": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": null
+    },
+    "hideHomeButton": {
+      "min": "2.8.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/navigation-bar/wx.hideHomeButton.html"
+    },
+    "hideKeyboard": {
+      "min": "2.8.2",
+      "pluginMin": "3.8.8",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.hideKeyboard.html"
+    },
+    "hideLoading": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.hideLoading.html"
+    },
+    "hideNavigationBarLoading": {
+      "min": null,
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/navigation-bar/wx.hideNavigationBarLoading.html"
+    },
+    "hideShareMenu": {
+      "min": "1.1.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.hideShareMenu.html"
+    },
+    "hideTabBar": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.hideTabBar.html"
+    },
+    "hideTabBarRedDot": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.hideTabBarRedDot.html"
+    },
+    "hideToast": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.hideToast.html"
+    },
+    "initFaceDetect": {
+      "min": "2.18.0",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/face/wx.initFaceDetect.html"
+    },
+    "isBluetoothDevicePaired": {
+      "min": "2.20.1",
+      "pluginMin": "2.19.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.isBluetoothDevicePaired.html"
+    },
+    "isVKSupport": {
+      "min": "2.22.0",
+      "pluginMin": "2.22.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/visionkit/wx.isVKSupport.html"
+    },
+    "issueTransitCard": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.issueTransitCard.html"
+    },
+    "join1v1Chat": {
+      "min": "2.20.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.join1v1Chat.html"
+    },
+    "joinVoIPChat": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.joinVoIPChat.html"
+    },
+    "jumpToOfflinePay": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.jumpToOfflinePay.html"
+    },
+    "loadBuiltInFontFace": {
+      "min": "3.7.9",
+      "pluginMin": "3.7.9",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadBuiltInFontFace.html"
+    },
+    "loadFontFace": {
+      "min": "2.1.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadFontFace.html"
+    },
+    "login": {
+      "min": null,
+      "pluginMin": "2.3.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/login/wx.login.html"
+    },
+    "makeBluetoothPair": {
+      "min": "2.12.0",
+      "pluginMin": "2.12.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.makeBluetoothPair.html"
+    },
+    "makePhoneCall": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/phone/wx.makePhoneCall.html"
+    },
+    "navigateBack": {
+      "min": null,
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.navigateBack.html"
+    },
+    "navigateBackMiniProgram": {
+      "min": "1.3.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.navigateBackMiniProgram.html"
+    },
+    "navigateTo": {
+      "min": null,
+      "pluginMin": "2.2.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.navigateTo.html"
+    },
+    "navigateToMiniProgram": {
+      "min": "1.3.0",
+      "pluginMin": "2.18.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.navigateToMiniProgram.html"
+    },
+    "nextTick": {
+      "min": "2.2.3",
+      "pluginMin": "2.7.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/custom-component/wx.nextTick.html"
+    },
+    "notifyBLECharacteristicValueChange": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.notifyBLECharacteristicValueChange.html"
+    },
+    "notifyGroupMembers": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.notifyGroupMembers.html"
+    },
+    "offAccelerometerChange": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/accelerometer/wx.offAccelerometerChange.html"
+    },
+    "offAfterPageLoad": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAfterPageLoad.html"
+    },
+    "offAfterPageUnload": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAfterPageUnload.html"
+    },
+    "offApiCategoryChange": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.offApiCategoryChange.html"
+    },
+    "offAppHide": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offAppHide.html"
+    },
+    "offAppRoute": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAppRoute.html"
+    },
+    "offAppRouteDone": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAppRouteDone.html"
+    },
+    "offAppShow": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offAppShow.html"
+    },
+    "offAudioInterruptionBegin": {
+      "min": "2.6.2",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offAudioInterruptionBegin.html"
+    },
+    "offAudioInterruptionEnd": {
+      "min": "2.6.2",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offAudioInterruptionEnd.html"
+    },
+    "offBLECharacteristicValueChange": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLECharacteristicValueChange.html"
+    },
+    "offBLEConnectionStateChange": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLEConnectionStateChange.html"
+    },
+    "offBLEMTUChange": {
+      "min": "2.20.1",
+      "pluginMin": "2.20.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.offBLEMTUChange.html"
+    },
+    "offBLEPeripheralConnectionStateChanged": {
+      "min": "2.10.3",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-peripheral/wx.offBLEPeripheralConnectionStateChanged.html"
+    },
+    "offBatteryInfoChange": {
+      "min": "3.5.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/battery/wx.offBatteryInfoChange.html"
+    },
+    "offBeaconServiceChange": {
+      "min": "2.8.1",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.offBeaconServiceChange.html"
+    },
+    "offBeaconUpdate": {
+      "min": "2.8.1",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.offBeaconUpdate.html"
+    },
+    "offBeforeAppRoute": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offBeforeAppRoute.html"
+    },
+    "offBeforePageLoad": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offBeforePageLoad.html"
+    },
+    "offBeforePageUnload": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offBeforePageUnload.html"
+    },
+    "offBluetoothAdapterStateChange": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.offBluetoothAdapterStateChange.html"
+    },
+    "offBluetoothDeviceFound": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.offBluetoothDeviceFound.html"
+    },
+    "offCompassChange": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/compass/wx.offCompassChange.html"
+    },
+    "offCopyUrl": {
+      "min": "2.14.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.offCopyUrl.html"
+    },
+    "offDeviceMotionChange": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/motion/wx.offDeviceMotionChange.html"
+    },
+    "offEmbeddedMiniProgramHeightChange": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.offEmbeddedMiniProgramHeightChange.html"
+    },
+    "offError": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offError.html"
+    },
+    "offGeneratePoster": {
+      "min": "3.12.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.offGeneratePoster.html"
+    },
+    "offGetWifiList": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.offGetWifiList.html"
+    },
+    "offGyroscopeChange": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/gyroscope/wx.offGyroscopeChange.html"
+    },
+    "offHCEMessage": {
+      "min": "2.8.1",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.offHCEMessage.html"
+    },
+    "offKeyDown": {
+      "min": "3.6.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.offKeyDown.html"
+    },
+    "offKeyUp": {
+      "min": "3.6.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.offKeyUp.html"
+    },
+    "offKeyboardHeightChange": {
+      "min": "2.9.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.offKeyboardHeightChange.html"
+    },
+    "offLazyLoadError": {
+      "min": "2.24.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offLazyLoadError.html"
+    },
+    "offLocalServiceDiscoveryStop": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.offLocalServiceDiscoveryStop.html"
+    },
+    "offLocalServiceFound": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.offLocalServiceFound.html"
+    },
+    "offLocalServiceLost": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.offLocalServiceLost.html"
+    },
+    "offLocalServiceResolveFail": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.offLocalServiceResolveFail.html"
+    },
+    "offLocationChange": {
+      "min": "2.8.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.offLocationChange.html"
+    },
+    "offLocationChangeError": {
+      "min": "2.19.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.offLocationChangeError.html"
+    },
+    "offMemoryWarning": {
+      "min": "2.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/memory/wx.offMemoryWarning.html"
+    },
+    "offMenuButtonBoundingClientRectWeightChange": {
+      "min": "3.4.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.offMenuButtonBoundingClientRectWeightChange.html"
+    },
+    "offNetworkStatusChange": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.offNetworkStatusChange.html"
+    },
+    "offNetworkWeakChange": {
+      "min": "2.21.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.offNetworkWeakChange.html"
+    },
+    "offPageNotFound": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offPageNotFound.html"
+    },
+    "offParallelStateChange": {
+      "min": "3.12.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.offParallelStateChange.html"
+    },
+    "offScreenRecordingStateChanged": {
+      "min": "2.24.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.offScreenRecordingStateChanged.html"
+    },
+    "offThemeChange": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offThemeChange.html"
+    },
+    "offUnhandledRejection": {
+      "min": "2.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.offUnhandledRejection.html"
+    },
+    "offUserCaptureScreen": {
+      "min": "2.9.3",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.offUserCaptureScreen.html"
+    },
+    "offUserOffTranslation": {
+      "min": "3.14.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.offUserOffTranslation.html"
+    },
+    "offUserTriggerTranslation": {
+      "min": "3.7.9",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.offUserTriggerTranslation.html"
+    },
+    "offVoIPChatInterrupted": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.offVoIPChatInterrupted.html"
+    },
+    "offVoIPChatMembersChanged": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.offVoIPChatMembersChanged.html"
+    },
+    "offVoIPChatSpeakersChanged": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.offVoIPChatSpeakersChanged.html"
+    },
+    "offVoIPChatStateChanged": {
+      "min": "2.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.offVoIPChatStateChanged.html"
+    },
+    "offVoIPVideoMembersChanged": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.offVoIPVideoMembersChanged.html"
+    },
+    "offWifiConnected": {
+      "min": "2.9.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.offWifiConnected.html"
+    },
+    "offWifiConnectedWithPartialInfo": {
+      "min": "2.22.0",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.offWifiConnectedWithPartialInfo.html"
+    },
+    "offWindowResize": {
+      "min": "2.3.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.offWindowResize.html"
+    },
+    "offWindowStateChange": {
+      "min": "3.8.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.offWindowStateChange.html"
+    },
+    "onAccelerometerChange": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/accelerometer/wx.onAccelerometerChange.html"
+    },
+    "onAfterPageLoad": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAfterPageLoad.html"
+    },
+    "onAfterPageUnload": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAfterPageUnload.html"
+    },
+    "onApiCategoryChange": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.onApiCategoryChange.html"
+    },
+    "onAppHide": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onAppHide.html"
+    },
+    "onAppRoute": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAppRoute.html"
+    },
+    "onAppRouteDone": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAppRouteDone.html"
+    },
+    "onAppShow": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onAppShow.html"
+    },
+    "onAudioInterruptionBegin": {
+      "min": "2.6.2",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onAudioInterruptionBegin.html"
+    },
+    "onAudioInterruptionEnd": {
+      "min": "2.6.2",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onAudioInterruptionEnd.html"
+    },
+    "onBLECharacteristicValueChange": {
+      "min": "1.1.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLECharacteristicValueChange.html"
+    },
+    "onBLEConnectionStateChange": {
+      "min": "1.1.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLEConnectionStateChange.html"
+    },
+    "onBLEMTUChange": {
+      "min": "2.20.1",
+      "pluginMin": "2.20.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.onBLEMTUChange.html"
+    },
+    "onBLEPeripheralConnectionStateChanged": {
+      "min": "2.10.3",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-peripheral/wx.onBLEPeripheralConnectionStateChanged.html"
+    },
+    "onBackgroundAudioPause": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioPause.html"
+    },
+    "onBackgroundAudioPlay": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioPlay.html"
+    },
+    "onBackgroundAudioStop": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.onBackgroundAudioStop.html"
+    },
+    "onBackgroundFetchData": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/background-fetch/wx.onBackgroundFetchData.html"
+    },
+    "onBatteryInfoChange": {
+      "min": "3.5.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/battery/wx.onBatteryInfoChange.html"
+    },
+    "onBeaconServiceChange": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.onBeaconServiceChange.html"
+    },
+    "onBeaconUpdate": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.onBeaconUpdate.html"
+    },
+    "onBeforeAppRoute": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onBeforeAppRoute.html"
+    },
+    "onBeforePageLoad": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onBeforePageLoad.html"
+    },
+    "onBeforePageUnload": {
+      "min": "3.5.5",
+      "pluginMin": "3.5.5",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onBeforePageUnload.html"
+    },
+    "onBluetoothAdapterStateChange": {
+      "min": "1.1.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.onBluetoothAdapterStateChange.html"
+    },
+    "onBluetoothDeviceFound": {
+      "min": "1.1.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.onBluetoothDeviceFound.html"
+    },
+    "onCompassChange": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/compass/wx.onCompassChange.html"
+    },
+    "onCopyUrl": {
+      "min": "2.14.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.onCopyUrl.html"
+    },
+    "onDeviceMotionChange": {
+      "min": "2.3.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/motion/wx.onDeviceMotionChange.html"
+    },
+    "onEmbeddedMiniProgramHeightChange": {
+      "min": "2.33.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.onEmbeddedMiniProgramHeightChange.html"
+    },
+    "onError": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onError.html"
+    },
+    "onGeneratePoster": {
+      "min": "3.12.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.onGeneratePoster.html"
+    },
+    "onGetWifiList": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.onGetWifiList.html"
+    },
+    "onGyroscopeChange": {
+      "min": "2.3.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/gyroscope/wx.onGyroscopeChange.html"
+    },
+    "onHCEMessage": {
+      "min": "1.7.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.onHCEMessage.html"
+    },
+    "onKeyDown": {
+      "min": "3.6.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.onKeyDown.html"
+    },
+    "onKeyUp": {
+      "min": "3.6.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.onKeyUp.html"
+    },
+    "onKeyboardHeightChange": {
+      "min": "2.7.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/keyboard/wx.onKeyboardHeightChange.html"
+    },
+    "onLazyLoadError": {
+      "min": "2.24.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onLazyLoadError.html"
+    },
+    "onLocalServiceDiscoveryStop": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.onLocalServiceDiscoveryStop.html"
+    },
+    "onLocalServiceFound": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.onLocalServiceFound.html"
+    },
+    "onLocalServiceLost": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.onLocalServiceLost.html"
+    },
+    "onLocalServiceResolveFail": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.onLocalServiceResolveFail.html"
+    },
+    "onLocationChange": {
+      "min": "2.8.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.onLocationChange.html"
+    },
+    "onLocationChangeError": {
+      "min": "2.19.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.onLocationChangeError.html"
+    },
+    "onMemoryWarning": {
+      "min": "2.0.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/memory/wx.onMemoryWarning.html"
+    },
+    "onMenuButtonBoundingClientRectWeightChange": {
+      "min": "3.4.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.onMenuButtonBoundingClientRectWeightChange.html"
+    },
+    "onNeedPrivacyAuthorization": {
+      "min": "2.32.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/privacy/wx.onNeedPrivacyAuthorization.html"
+    },
+    "onNetworkStatusChange": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.onNetworkStatusChange.html"
+    },
+    "onNetworkWeakChange": {
+      "min": "2.21.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/network/wx.onNetworkWeakChange.html"
+    },
+    "onPageNotFound": {
+      "min": "2.1.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onPageNotFound.html"
+    },
+    "onParallelStateChange": {
+      "min": "3.12.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.onParallelStateChange.html"
+    },
+    "onScreenRecordingStateChanged": {
+      "min": "2.24.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.onScreenRecordingStateChanged.html"
+    },
+    "onSocketClose": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketClose.html"
+    },
+    "onSocketError": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketError.html"
+    },
+    "onSocketMessage": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketMessage.html"
+    },
+    "onSocketOpen": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketOpen.html"
+    },
+    "onThemeChange": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onThemeChange.html"
+    },
+    "onUnhandledRejection": {
+      "min": "2.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onUnhandledRejection.html"
+    },
+    "onUserCaptureScreen": {
+      "min": "1.4.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.onUserCaptureScreen.html"
+    },
+    "onUserOffTranslation": {
+      "min": "3.14.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.onUserOffTranslation.html"
+    },
+    "onUserTriggerTranslation": {
+      "min": "3.7.9",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.onUserTriggerTranslation.html"
+    },
+    "onVoIPChatInterrupted": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.onVoIPChatInterrupted.html"
+    },
+    "onVoIPChatMembersChanged": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.onVoIPChatMembersChanged.html"
+    },
+    "onVoIPChatSpeakersChanged": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.onVoIPChatSpeakersChanged.html"
+    },
+    "onVoIPChatStateChanged": {
+      "min": "2.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.onVoIPChatStateChanged.html"
+    },
+    "onVoIPVideoMembersChanged": {
+      "min": "2.11.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.onVoIPVideoMembersChanged.html"
+    },
+    "onWifiConnected": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.onWifiConnected.html"
+    },
+    "onWifiConnectedWithPartialInfo": {
+      "min": "2.22.0",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.onWifiConnectedWithPartialInfo.html"
+    },
+    "onWindowResize": {
+      "min": "2.3.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.onWindowResize.html"
+    },
+    "onWindowStateChange": {
+      "min": "3.8.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.onWindowStateChange.html"
+    },
+    "openAppAuthorizeSetting": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.openAppAuthorizeSetting.html"
+    },
+    "openBluetoothAdapter": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.openBluetoothAdapter.html"
+    },
+    "openCard": {
+      "min": "1.1.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/card/wx.openCard.html"
+    },
+    "openChannelsActivity": {
+      "min": "2.19.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.openChannelsActivity.html"
+    },
+    "openChannelsEvent": {
+      "min": "2.21.0",
+      "pluginMin": "3.7.11",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.openChannelsEvent.html"
+    },
+    "openChannelsLive": {
+      "min": "2.15.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.openChannelsLive.html"
+    },
+    "openChannelsLiveNoticeInfo": {
+      "min": "3.13.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.openChannelsLiveNoticeInfo.html"
+    },
+    "openChannelsUserProfile": {
+      "min": "2.21.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.openChannelsUserProfile.html"
+    },
+    "openChatTool": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.openChatTool.html"
+    },
+    "openCustomerServiceChat": {
+      "min": "2.19.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/service-chat/wx.openCustomerServiceChat.html"
+    },
+    "openDesignerProfile": {
+      "min": "3.17.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/sticker/wx.openDesignerProfile.html"
+    },
+    "openDocument": {
+      "min": null,
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/file/wx.openDocument.html"
+    },
+    "openEmbeddedMiniProgram": {
+      "min": "2.20.1",
+      "pluginMin": "2.26.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openEmbeddedMiniProgram.html"
+    },
+    "openHKOfflinePayView": {
+      "min": "3.4.4",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.openHKOfflinePayView.html"
+    },
+    "openInquiriesTopic": {
+      "min": "3.14.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openInquiriesTopic.html"
+    },
+    "openLocation": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.openLocation.html"
+    },
+    "openOfficialAccountArticle": {
+      "min": "3.4.8",
+      "pluginMin": "3.15.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openOfficialAccountArticle.html"
+    },
+    "openOfficialAccountChat": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openOfficialAccountChat.html"
+    },
+    "openOfficialAccountProfile": {
+      "min": "3.7.10",
+      "pluginMin": "3.11.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openOfficialAccountProfile.html"
+    },
+    "openPhotoTopicView": {
+      "min": "3.17.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.openPhotoTopicView.html"
+    },
+    "openPrivacyContract": {
+      "min": "2.32.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/privacy/wx.openPrivacyContract.html"
+    },
+    "openSetting": {
+      "min": "1.1.0",
+      "pluginMin": "2.10.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/setting/wx.openSetting.html"
+    },
+    "openSingleStickerView": {
+      "min": "3.0.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/sticker/wx.openSingleStickerView.html"
+    },
+    "openStickerIPView": {
+      "min": "3.0.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/sticker/wx.openStickerIPView.html"
+    },
+    "openStickerSetView": {
+      "min": "3.0.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/sticker/wx.openStickerSetView.html"
+    },
+    "openStoreCouponDetail": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/store/wx.openStoreCouponDetail.html"
+    },
+    "openStoreOrderDetail": {
+      "min": "3.7.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/store/wx.openStoreOrderDetail.html"
+    },
+    "openSystemBluetoothSetting": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.openSystemBluetoothSetting.html"
+    },
+    "openVideoEditor": {
+      "min": "2.12.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.openVideoEditor.html"
+    },
+    "pageScrollTo": {
+      "min": "1.4.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/scroll/wx.pageScrollTo.html"
+    },
+    "pauseBackgroundAudio": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.pauseBackgroundAudio.html"
+    },
+    "pauseVoice": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.pauseVoice.html"
+    },
+    "playBackgroundAudio": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.playBackgroundAudio.html"
+    },
+    "playVoice": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.playVoice.html"
+    },
+    "pluginLogin": {
+      "min": "2.20.1",
+      "pluginMin": "2.20.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/login/wx.pluginLogin.html"
+    },
+    "postMessageToReferrerMiniProgram": {
+      "min": "3.2.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.postMessageToReferrerMiniProgram.html"
+    },
+    "postMessageToReferrerPage": {
+      "min": "3.7.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.postMessageToReferrerPage.html"
+    },
+    "preDownloadSubpackage": {
+      "min": "2.27.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/subpackage/PreDownloadSubpackageTask.html"
+    },
+    "preloadAssets": {
+      "min": "2.22.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.preloadAssets.html"
+    },
+    "preloadSkylineView": {
+      "min": "2.24.7",
+      "pluginMin": "2.24.7",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.preloadSkylineView.html"
+    },
+    "preloadWebview": {
+      "min": "2.15.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.preloadWebview.html"
+    },
+    "previewImage": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.previewImage.html"
+    },
+    "previewMedia": {
+      "min": "2.12.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.previewMedia.html"
+    },
+    "reLaunch": {
+      "min": "1.1.0",
+      "pluginMin": "2.3.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.reLaunch.html"
+    },
+    "readBLECharacteristicValue": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.readBLECharacteristicValue.html"
+    },
+    "rechargeTransitCard": {
+      "min": "3.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.rechargeTransitCard.html"
+    },
+    "redirectTo": {
+      "min": null,
+      "pluginMin": "2.2.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.redirectTo.html"
+    },
+    "removeSecureElementPass": {
+      "min": "3.8.5",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc/wx.removeSecureElementPass.html"
+    },
+    "removeStorage": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.removeStorage.html"
+    },
+    "removeStorageSync": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.removeStorageSync.html"
+    },
+    "removeTabBarBadge": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.removeTabBarBadge.html"
+    },
+    "reportAnalytics": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportAnalytics.html"
+    },
+    "reportEvent": {
+      "min": "2.14.4",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportEvent.html"
+    },
+    "reportMonitor": {
+      "min": "2.0.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/data-analysis/wx.reportMonitor.html"
+    },
+    "reportPerformance": {
+      "min": "2.9.2",
+      "pluginMin": "2.9.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.reportPerformance.html"
+    },
+    "request": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/request/RequestTask.html"
+    },
+    "requestAppleSubscribeSign": {
+      "min": "3.16.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestAppleSubscribeSign.html"
+    },
+    "requestAutomaticRepayment": {
+      "min": "3.17.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.requestAutomaticRepayment.html"
+    },
+    "requestCommonPayment": {
+      "min": "2.19.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestCommonPayment.html"
+    },
+    "requestDeviceVoIP": {
+      "min": "2.27.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/device-voip/wx.requestDeviceVoIP.html"
+    },
+    "requestFacialVerify": {
+      "min": "3.8.12",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/face/wx.requestFacialVerify.html"
+    },
+    "requestIdleCallback": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.requestIdleCallback.html"
+    },
+    "requestMerchantTransfer": {
+      "min": "3.3.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestMerchantTransfer.html"
+    },
+    "requestOrderPayment": {
+      "min": "2.16.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestOrderPayment.html"
+    },
+    "requestPayment": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPayment.html"
+    },
+    "requestPluginPayment": {
+      "min": "2.22.1",
+      "pluginMin": "2.22.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestPluginPayment.html"
+    },
+    "requestSubscribeDeviceMessage": {
+      "min": "2.20.0",
+      "pluginMin": "3.4.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/subscribe-message/wx.requestSubscribeDeviceMessage.html"
+    },
+    "requestSubscribeEmployeeMessage": {
+      "min": "3.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/employee-relation/wx.requestSubscribeEmployeeMessage.html"
+    },
+    "requestSubscribeMessage": {
+      "min": "2.4.4",
+      "pluginMin": "3.4.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/subscribe-message/wx.requestSubscribeMessage.html"
+    },
+    "requestVirtualPayment": {
+      "min": "2.19.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.requestVirtualPayment.html"
+    },
+    "requirePrivacyAuthorize": {
+      "min": "2.32.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/privacy/wx.requirePrivacyAuthorize.html"
+    },
+    "reserveChannelsLive": {
+      "min": "2.19.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/channels/wx.reserveChannelsLive.html"
+    },
+    "restartMiniProgram": {
+      "min": "3.0.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/navigate/wx.restartMiniProgram.html"
+    },
+    "revokeBufferURL": {
+      "min": "2.14.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.revokeBufferURL.html"
+    },
+    "rewriteRoute": {
+      "min": "3.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.rewriteRoute.html"
+    },
+    "router": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": null
+    },
+    "saveFileToDisk": {
+      "min": "2.11.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/file/wx.saveFileToDisk.html"
+    },
+    "saveImageToPhotosAlbum": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.saveImageToPhotosAlbum.html"
+    },
+    "saveMediaToPhotosAlbum": {
+      "min": "3.17.2",
+      "pluginMin": "3.17.2",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.saveMediaToPhotosAlbum.html"
+    },
+    "saveVideoToPhotosAlbum": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.saveVideoToPhotosAlbum.html"
+    },
+    "scanCode": {
+      "min": "1.0.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/scan/wx.scanCode.html"
+    },
+    "seekBackgroundAudio": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.seekBackgroundAudio.html"
+    },
+    "selectGroupMembers": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.selectGroupMembers.html"
+    },
+    "sendHCEMessage": {
+      "min": "1.7.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.sendHCEMessage.html"
+    },
+    "sendSms": {
+      "min": "2.25.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/sms/wx.sendSms.html"
+    },
+    "sendSocketMessage": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.sendSocketMessage.html"
+    },
+    "setBLEMTU": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.setBLEMTU.html"
+    },
+    "setBackgroundColor": {
+      "min": "2.1.0",
+      "pluginMin": "2.4.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/background/wx.setBackgroundColor.html"
+    },
+    "setBackgroundFetchToken": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/background-fetch/wx.setBackgroundFetchToken.html"
+    },
+    "setBackgroundTextStyle": {
+      "min": "2.1.0",
+      "pluginMin": "2.4.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/background/wx.setBackgroundTextStyle.html"
+    },
+    "setClipboardData": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/clipboard/wx.setClipboardData.html"
+    },
+    "setEnable1v1Chat": {
+      "min": "2.20.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.setEnable1v1Chat.html"
+    },
+    "setEnableDebug": {
+      "min": "1.4.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/debug/wx.setEnableDebug.html"
+    },
+    "setInnerAudioOption": {
+      "min": "2.3.0",
+      "pluginMin": "2.10.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.setInnerAudioOption.html"
+    },
+    "setKeepScreenOn": {
+      "min": "1.4.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.setKeepScreenOn.html"
+    },
+    "setNavigationBarColor": {
+      "min": "1.4.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/navigation-bar/wx.setNavigationBarColor.html"
+    },
+    "setNavigationBarTitle": {
+      "min": null,
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/navigation-bar/wx.setNavigationBarTitle.html"
+    },
+    "setScreenBrightness": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.setScreenBrightness.html"
+    },
+    "setStorage": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.setStorage.html"
+    },
+    "setStorageSync": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.setStorageSync.html"
+    },
+    "setTabBarBadge": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.setTabBarBadge.html"
+    },
+    "setTabBarItem": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.setTabBarItem.html"
+    },
+    "setTabBarStyle": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.setTabBarStyle.html"
+    },
+    "setTopBarText": {
+      "min": "1.4.3",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/sticky/wx.setTopBarText.html"
+    },
+    "setVisualEffectOnCapture": {
+      "min": "2.20.1",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/screen/wx.setVisualEffectOnCapture.html"
+    },
+    "setWifiList": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.setWifiList.html"
+    },
+    "setWindowSize": {
+      "min": "2.10.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.setWindowSize.html"
+    },
+    "shareAppMessageToGroup": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.shareAppMessageToGroup.html"
+    },
+    "shareEmojiToGroup": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.shareEmojiToGroup.html"
+    },
+    "shareFileMessage": {
+      "min": "2.16.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.shareFileMessage.html"
+    },
+    "shareFileToGroup": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.shareFileToGroup.html"
+    },
+    "shareImageToGroup": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.shareImageToGroup.html"
+    },
+    "shareToOfficialAccount": {
+      "min": "3.9.2",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.shareToOfficialAccount.html"
+    },
+    "shareToWeRun": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/werun/wx.shareToWeRun.html"
+    },
+    "shareVideoMessage": {
+      "min": "2.16.1",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.shareVideoMessage.html"
+    },
+    "shareVideoToGroup": {
+      "min": "3.7.8",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/chattool/wx.shareVideoToGroup.html"
+    },
+    "showActionSheet": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showActionSheet.html"
+    },
+    "showLoading": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showLoading.html"
+    },
+    "showModal": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showModal.html"
+    },
+    "showNavigationBarLoading": {
+      "min": null,
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/navigation-bar/wx.showNavigationBarLoading.html"
+    },
+    "showRedPackage": {
+      "min": "2.10.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/redpackage/wx.showRedPackage.html"
+    },
+    "showShareImageMenu": {
+      "min": "2.14.3",
+      "pluginMin": "2.16.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.showShareImageMenu.html"
+    },
+    "showShareMenu": {
+      "min": "1.1.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.showShareMenu.html"
+    },
+    "showTabBar": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.showTabBar.html"
+    },
+    "showTabBarRedDot": {
+      "min": "1.9.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/tab-bar/wx.showTabBarRedDot.html"
+    },
+    "showToast": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showToast.html"
+    },
+    "startAccelerometer": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/accelerometer/wx.startAccelerometer.html"
+    },
+    "startBeaconDiscovery": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.startBeaconDiscovery.html"
+    },
+    "startBluetoothDevicesDiscovery": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.startBluetoothDevicesDiscovery.html"
+    },
+    "startCompass": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/compass/wx.startCompass.html"
+    },
+    "startDeviceMotionListening": {
+      "min": "2.3.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/motion/wx.startDeviceMotionListening.html"
+    },
+    "startGyroscope": {
+      "min": "2.3.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/gyroscope/wx.startGyroscope.html"
+    },
+    "startHCE": {
+      "min": "1.7.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.startHCE.html"
+    },
+    "startLocalServiceDiscovery": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.startLocalServiceDiscovery.html"
+    },
+    "startLocationUpdate": {
+      "min": "2.8.0",
+      "pluginMin": "2.8.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.startLocationUpdate.html"
+    },
+    "startLocationUpdateBackground": {
+      "min": "2.8.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.startLocationUpdateBackground.html"
+    },
+    "startPullDownRefresh": {
+      "min": "1.5.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/pull-down-refresh/wx.startPullDownRefresh.html"
+    },
+    "startRecord": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/wx.startRecord.html"
+    },
+    "startSoterAuthentication": {
+      "min": "1.5.0",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/open-api/soter/wx.startSoterAuthentication.html"
+    },
+    "startWifi": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.startWifi.html"
+    },
+    "stopAccelerometer": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/accelerometer/wx.stopAccelerometer.html"
+    },
+    "stopBackgroundAudio": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/background-audio/wx.stopBackgroundAudio.html"
+    },
+    "stopBeaconDiscovery": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/ibeacon/wx.stopBeaconDiscovery.html"
+    },
+    "stopBluetoothDevicesDiscovery": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth/wx.stopBluetoothDevicesDiscovery.html"
+    },
+    "stopCompass": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/compass/wx.stopCompass.html"
+    },
+    "stopDeviceMotionListening": {
+      "min": "2.3.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/motion/wx.stopDeviceMotionListening.html"
+    },
+    "stopFaceDetect": {
+      "min": "2.18.0",
+      "pluginMin": "2.21.3",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ai/face/wx.stopFaceDetect.html"
+    },
+    "stopGyroscope": {
+      "min": "2.3.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/gyroscope/wx.stopGyroscope.html"
+    },
+    "stopHCE": {
+      "min": "1.7.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/nfc-hce/wx.stopHCE.html"
+    },
+    "stopLocalServiceDiscovery": {
+      "min": "2.4.0",
+      "pluginMin": "2.15.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/mdns/wx.stopLocalServiceDiscovery.html"
+    },
+    "stopLocationUpdate": {
+      "min": "2.8.0",
+      "pluginMin": "2.8.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.stopLocationUpdate.html"
+    },
+    "stopPullDownRefresh": {
+      "min": "1.5.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/ui/pull-down-refresh/wx.stopPullDownRefresh.html"
+    },
+    "stopRecord": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/recorder/wx.stopRecord.html"
+    },
+    "stopVoice": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.stopVoice.html"
+    },
+    "stopWifi": {
+      "min": "1.6.0",
+      "pluginMin": "2.9.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/wifi/wx.stopWifi.html"
+    },
+    "subscribeVoIPVideoMembers": {
+      "min": "2.11.0",
+      "pluginMin": "2.11.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.subscribeVoIPVideoMembers.html"
+    },
+    "switchTab": {
+      "min": null,
+      "pluginMin": "2.3.1",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/route/wx.switchTab.html"
+    },
+    "updateShareMenu": {
+      "min": "1.2.0",
+      "pluginMin": "2.1.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/share/wx.updateShareMenu.html"
+    },
+    "updateVoIPChatMuteConfig": {
+      "min": "2.7.0",
+      "pluginMin": "2.9.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/media/voip/wx.updateVoIPChatMuteConfig.html"
+    },
+    "updateWeChatApp": {
+      "min": "2.12.0",
+      "pluginMin": "2.12.0",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/base/update/wx.updateWeChatApp.html"
+    },
+    "uploadFile": {
+      "min": null,
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/network/upload/UploadTask.html"
+    },
+    "verifyHKPaymentPassword": {
+      "min": "3.17.4",
+      "pluginMin": null,
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/payment/wx.verifyHKPaymentPassword.html"
+    },
+    "vibrateLong": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/vibrate/wx.vibrateLong.html"
+    },
+    "vibrateShort": {
+      "min": "1.2.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/vibrate/wx.vibrateShort.html"
+    },
+    "worklet": {
+      "min": null,
+      "pluginMin": null,
+      "docUrl": null
+    },
+    "writeBLECharacteristicValue": {
+      "min": "1.1.0",
+      "pluginMin": "1.9.6",
+      "docUrl": "https://developers.weixin.qq.com/miniprogram/dev/api/device/bluetooth-ble/wx.writeBLECharacteristicValue.html"
+    }
+  },
+  "privacy": {
+    "chooseAddress": {
+      "scope": "location",
+      "collects": "你的地址"
+    },
+    "chooseLocation": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "choosePoi": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "getFuzzyLocation": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "getLocation": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "onLocationChange": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "startLocationUpdate": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    },
+    "startLocationUpdateBackground": {
+      "scope": "location",
+      "collects": "你的位置信息"
+    }
+  }
+}
