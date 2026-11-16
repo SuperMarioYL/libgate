@@ -1,0 +1,411 @@
+{
+  "schema": 3,
+  "name": "libgate",
+  "github": "https://github.com/SuperMarioYL/libgate",
+  "host": "libgate.lei6393.com",
+  "palette": "auto",
+  "lang": {
+    "primary": "en",
+    "toggle": true
+  },
+  "meta": {
+    "visual_style": "neon-particle",
+    "demo_source": "docs/demo-results.json",
+    "content_version": "v0.1.0",
+    "source_version": "v0.1.0",
+    "source_revision": "4dcea516a6681051788e9ea4e566cae311c90b35",
+    "generated_at": "2026-11-16"
+  },
+  "hero": {
+    "eyebrow": {
+      "en": "Review-time 基础库 and privacy gate for WeChat mini-program diffs",
+      "zh": "针对微信小程序 diff 的审查期基础库与隐私闸门"
+    },
+    "headline": {
+      "en": "Every added wx.* call,\nchecked against your pin",
+      "zh": "每一处新增 wx.* 调用，\n都对一遍仓库钉住的版本"
+    },
+    "sub": {
+      "en": "Claude Code and Cursor write mini-program pages against the API generation their training data remembers, not the 基础库 your project.config.json pins. libgate reads the agent's diff, matches each added wx.* call to that pin and each 隐私接口 to your repo-visible declarations, and exits non-zero on a mismatch. Offline; it never edits the code.",
+      "zh": "Claude Code 和 Cursor 写小程序页面时，用的是训练数据里记得的 API，不是 project.config.json 钉住的 基础库。libgate 读取智能体的 diff，把每一处新增的 wx.* 调用对到那个钉版，把每一处 隐私接口 对到仓库里能看到的声明，不匹配就以非零码退出。离线运行，从不改代码。"
+    },
+    "href": "#quickstart",
+    "cta": {
+      "en": "Start",
+      "zh": "开始使用"
+    },
+    "ctaGithub": {
+      "en": "View on GitHub",
+      "zh": "在 GitHub 查看"
+    }
+  },
+  "advantages": [
+    {
+      "title": {
+        "en": "Only the added lines are judged",
+        "zh": "只看新增行"
+      },
+      "body": {
+        "en": "The parser reads a unified diff from stdin or a file and keeps added lines in .js and .ts files. Comments, string literals and template-literal text are masked before wx.<name>( is matched, so an API named in a comment is not a finding; ${...} interpolations are code and are. Line numbers come from the hunk headers, matching the file a reviewer opens.",
+        "zh": "解析器从标准输入或文件读 unified diff，只保留 .js 与 .ts 文件里的新增行。匹配 wx.<name>( 之前先抹掉注释、字符串字面量和模板字面量的文本，所以注释里提到的 API 不算发现；${...} 插值属于代码，会被检查。行号来自 hunk 头，和审查者打开文件看到的一致。"
+      }
+    },
+    {
+      "title": {
+        "en": "The pin is resolved, not assumed",
+        "zh": "钉版是解析出来的，不是猜的"
+      },
+      "body": {
+        "en": "project.private.config.json overrides project.config.json key by key, so a private libVersion wins. A concrete x.y.z is required: latest, trial or widelyUsed in either file, or no libVersion at all, exits 2 because nothing downstream can be parameterized. requiredPrivateInfos is read from app.json, honouring miniprogramRoot.",
+        "zh": "project.private.config.json 会逐键覆盖 project.config.json，私有文件里的 libVersion 优先。必须是具体的 x.y.z：任一文件写 latest、trial 或 widelyUsed，或者根本没有 libVersion，都以退出码 2 结束，因为下游没有可参数化的东西。requiredPrivateInfos 从 app.json 读取，并遵循 miniprogramRoot。"
+      }
+    },
+    {
+      "title": {
+        "en": "Four rules, one finding per call site",
+        "zh": "四条规则，每个调用点只出一条发现"
+      },
+      "body": {
+        "en": "Precedence is explicit. A member absent from the committed index is unknown-to-table (advisory). A published minimum above the pin is not-in-libVersion (violation) and preempts every privacy rule. A location interface missing from requiredPrivateInfos is privacy-undeclared (violation); other privacy-classified interfaces, and wx.authorize with a literal scope, produce an advisory because their 《隐私保护指引》 lives in the console. unknown-version is the fallback. Advisories never fail the run.",
+        "zh": "优先级是明确的。索引里没有的成员是 unknown-to-table（提示）。发布的最低版本高于钉版是 not-in-libVersion（违规），并优先于所有隐私规则。位置接口没写进 requiredPrivateInfos 是 privacy-undeclared（违规）；其余隐私接口和带字面量 scope 的 wx.authorize 只给提示，因为对应的《隐私保护指引》在管理后台。unknown-version 是兜底。提示永远不会让检查失败。"
+      }
+    },
+    {
+      "title": {
+        "en": "Offline, deterministic, and it never edits",
+        "zh": "离线、确定性，且从不改代码"
+      },
+      "body": {
+        "en": "One Node process reads the diff, the project directory and one committed JSON index generated from miniprogram-api-typings@5.3.1. There is no network call and no git side effect. Output is a grouped table or --json, with exit 0 for clean or advisory-only, 1 for a violation, 2 when nothing could be checked. A checker that rewrites agent output would hide the disagreement you need to see.",
+        "zh": "一个 Node 进程读取 diff、项目目录，以及一份提交进仓库、由 miniprogram-api-typings@5.3.1 生成的 JSON 索引。不发网络请求，也不产生 git 副作用。输出是分组表格或 --json；干净或只有提示时退出 0，出现违规退出 1，什么都检查不了退出 2。一个顺手改写智能体产出的检查器，会把需要你判断的分歧藏起来。"
+      }
+    }
+  ],
+  "demo": {
+    "title": {
+      "en": "One recorded run",
+      "zh": "一次真实录制"
+    },
+    "note": {
+      "en": "Recorded 2026-11-16 on Node v22.23.1 / darwin arm64 against examples/mini-program, the synthetic project shipped with the repo: libVersion 2.19.4, index 2026.11.1. The recorded diff produced two violations and no advisories. The commands and output below are copied from docs/demo-results.json.",
+      "zh": "2026-11-16 在 Node v22.23.1 / darwin arm64 上录制，对象是仓库自带的合成示例 examples/mini-program：libVersion 2.19.4，索引 2026.11.1。这次 diff 产生两条违规，没有提示。下面的命令与输出逐字取自 docs/demo-results.json。"
+    },
+    "source": "https://github.com/SuperMarioYL/libgate/blob/main/docs/demo-results.json",
+    "steps": [
+      {
+        "label": {
+          "en": "The pin",
+          "zh": "钉住的版本"
+        },
+        "body": {
+          "en": "The example pins 基础库 2.19.4 and declares no requiredPrivateInfos.",
+          "zh": "示例钉住 基础库 2.19.4，requiredPrivateInfos 为空。"
+        },
+        "image": "/assets/demo-0-light.svg",
+        "imageDark": "/assets/demo-0-dark.svg",
+        "command": "cat project.config.json",
+        "output": "{\n  \"appid\": \"touristappid\",\n  \"compileType\": \"miniprogram\",\n  \"libVersion\": \"2.19.4\",\n  \"projectname\": \"nearby-shops\",\n  \"setting\": {\n    \"es6\": true,\n    \"minified\": true\n  }\n}\n"
+      },
+      {
+        "label": {
+          "en": "Resolve the target",
+          "zh": "解析目标"
+        },
+        "body": {
+          "en": "doctor prints the pin, the declared privacy keys and the index provenance. Exit 0.",
+          "zh": "doctor 打印钉版、已声明的隐私键和索引来源。退出 0。"
+        },
+        "image": "/assets/demo-1-light.svg",
+        "imageDark": "/assets/demo-1-dark.svg",
+        "command": "libgate doctor",
+        "output": "libgate doctor\n  project               /private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (0 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n"
+      },
+      {
+        "label": {
+          "en": "The diff is stopped",
+          "zh": "diff 被拦下"
+        },
+        "body": {
+          "en": "wx.getFuzzyLocation needs 2.25.0 at a 2.19.4 pin; wx.chooseAddress is missing from requiredPrivateInfos. Two violations, exit 1.",
+          "zh": "wx.getFuzzyLocation 需要 2.25.0，而项目钉在 2.19.4；wx.chooseAddress 没写进 requiredPrivateInfos。两条违规，退出 1。"
+        },
+        "image": "/assets/demo-2-light.svg",
+        "imageDark": "/assets/demo-2-dark.svg",
+        "command": "libgate check --diff agent.diff",
+        "output": "pages/address/index.js\n   13  wx.chooseAddress     privacy-undeclared  add \"chooseAddress\" to app.json requiredPrivateInfos\npages/nearby/index.js\n   10  wx.getFuzzyLocation  not-in-libVersion   needs 2.25.0, project pins 2.19.4\n2 violations · 24 added lines · wx index 2026.11.1 · libVersion 2.19.4\n"
+      },
+      {
+        "label": {
+          "en": "Fix the call and the declaration",
+          "zh": "改调用与声明"
+        },
+        "body": {
+          "en": "The fixed diff swaps in wx.getLocation and declares getLocation and chooseAddress. This is the resulting app.json.",
+          "zh": "修复后的 diff 换成 wx.getLocation，并声明 getLocation 与 chooseAddress。这是修复后的 app.json。"
+        },
+        "image": "/assets/demo-3-light.svg",
+        "imageDark": "/assets/demo-3-dark.svg",
+        "command": "git apply agent-fixed.diff && cat app.json",
+        "output": "{\n  \"pages\": [\n    \"pages/nearby/index\",\n    \"pages/address/index\"\n  ],\n  \"requiredPrivateInfos\": [\n    \"getLocation\",\n    \"chooseAddress\"\n  ],\n  \"window\": {\n    \"navigationBarTitleText\": \"附近\"\n  }\n}\n"
+      },
+      {
+        "label": {
+          "en": "Clean rerun",
+          "zh": "干净复跑"
+        },
+        "body": {
+          "en": "One added line, no findings, exit 0.",
+          "zh": "一条新增行，没有发现，退出 0。"
+        },
+        "image": "/assets/demo-4-light.svg",
+        "imageDark": "/assets/demo-4-dark.svg",
+        "command": "libgate check --diff agent-fixed.diff",
+        "output": "0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4\n"
+      }
+    ]
+  },
+  "quickstart": {
+    "title": {
+      "en": "From clone to first check",
+      "zh": "从 clone 到第一次检查"
+    },
+    "body": {
+      "en": "The repository exists on GitHub but is not on npm, so there is no npm install libgate step. Node 22 or newer, no native dependencies. Every command runs from the repository root; the release tarball installs the same binary as npx libgate.",
+      "zh": "仓库在 GitHub 上，但还没有发布到 npm，所以没有 npm install libgate 这一步。需要 Node 22 或更高版本，没有原生依赖。下面每条命令都在仓库根目录执行；release tarball 安装后，同一个二进制可用 npx libgate 调用。"
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Clone",
+          "zh": "克隆"
+        },
+        "code": "git clone https://github.com/SuperMarioYL/libgate.git"
+      },
+      {
+        "title": {
+          "en": "Install and build",
+          "zh": "安装并构建"
+        },
+        "code": "cd libgate && npm ci && npm run build"
+      },
+      {
+        "title": {
+          "en": "Confirm the CLI",
+          "zh": "确认 CLI"
+        },
+        "code": "node dist/cli.js --help"
+      },
+      {
+        "title": {
+          "en": "Resolve the example target",
+          "zh": "解析示例目标"
+        },
+        "code": "node dist/cli.js doctor --project examples/mini-program"
+      },
+      {
+        "title": {
+          "en": "Check the agent's diff",
+          "zh": "检查智能体的 diff"
+        },
+        "code": "node dist/cli.js check --diff examples/mini-program/agent.diff --project examples/mini-program"
+      }
+    ]
+  },
+  "limitations": [
+    {
+      "en": "No auto-fix. libgate reports; it never rewrites the agent's code. Use the finding to decide between raising the pin and changing the call.",
+      "zh": "不自动修复。libgate 只报告，从不改写智能体的代码。拿着发现去决定是抬高钉版还是换调用。"
+    },
+    {
+      "en": "No simulator, compile, upload or 体验版 check. It never boots the app. Whether the package is ready to ship is a different question.",
+      "zh": "不跑模拟器、编译、上传或体验版检查。它从不启动小程序。包能不能发，是另一个问题。"
+    },
+    {
+      "en": "WeChat native only. No 支付宝/抖音/百度 mini-programs, no uni-app or Taro targets, no H5.",
+      "zh": "只支持微信原生小程序。不处理支付宝/抖音/百度小程序，不处理 uni-app、Taro 交叉编译产物，也不处理 H5。"
+    },
+    {
+      "en": "Literal call sites only. const w = wx, wx[name]() and re-exports are not resolved.",
+      "zh": "只识别字面量调用点。const w = wx、wx[name]() 和再导出都不做解析。"
+    },
+    {
+      "en": "Added lines in .js / .ts only. Deleted and context lines are not judged; WXML, WXSS, JSON and wx.cloud.* client calls are out of scope.",
+      "zh": "只看 .js / .ts 的新增行。删除行和上下文行不判；WXML、WXSS、JSON 和 wx.cloud.* 客户端调用不在范围内。"
+    },
+    {
+      "en": "No cloud functions or server-side code. cloudfunctionRoot directories and wx-server-sdk are not read.",
+      "zh": "不检查云函数和服务端代码。cloudfunctionRoot 目录和 wx-server-sdk 都不读。"
+    },
+    {
+      "en": "No plugin APIs or ext.json. Plugin implementations, plugin API surfaces and the ext.json configuration are out of scope.",
+      "zh": "不检查插件 API 和 ext.json。插件实现、插件 API 面以及 ext.json 配置都在范围外。"
+    },
+    {
+      "en": "No deprecated-API advisories. libgate compares against the pinned minimum; it does not warn that an API is deprecated at that pin.",
+      "zh": "不报废弃 API 提示。libgate 只和钉住的最低版本比对，不会提示某个 API 在该版本上已废弃。"
+    },
+    {
+      "en": "Repo-visible declarations only. The console 《隐私保护指引》 cannot be verified, which is exactly why the non-location privacy rules are advisories.",
+      "zh": "只判仓库里可见的声明。后台的《隐私保护指引》无法核实，这正是非位置类隐私规则只能是提示的原因。"
+    },
+    {
+      "en": "wx.authorize scopes are read on the added line only. A privacy scope is recognized only when the options-object literal sits on the same added line as the call. A multi-line options object is not yet classified: the call site is still enumerated, but no scope is attached and no privacy advisory is produced.",
+      "zh": "wx.authorize 的 scope 只在同一新增行上读取。只有选项对象字面量与该调用处在同一新增行时，scope 才会被识别。跨多行的选项对象目前不做分类：调用点仍会被枚举，但不会带上 scope，也不会产生隐私提示。"
+    }
+  ],
+  "scene": {
+    "kind": "neon-graph",
+    "caption": {
+      "en": "One diff, one pinned target, two gates",
+      "zh": "一份 diff、一个钉住的版本、两道闸门"
+    },
+    "fallback": "/assets/scene-dark.svg",
+    "fallbackLight": "/assets/scene-light.svg"
+  },
+  "story": {
+    "intro": {
+      "title": {
+        "en": "The mismatch is already in the diff",
+        "zh": "不匹配已经写进 diff 了"
+      },
+      "body": {
+        "en": "A mini-program runs against a pinned platform surface. project.config.json names a concrete libVersion, the 基础库 that will actually run the code on a user's phone, and app.json may name the location interfaces the project asks permission for. Both are hard ceilings, and both live in the repository. An agent does not read them: it writes the call its training data remembers. The simulator surfaces an unavailable API only when a branch runs; typings validate against the newest definitions; an upload or review rejection arrives after the work is done, in a place that is not the diff. libgate asks the review-time question directly — does this diff stay inside the version and declarations this repository targets? — per call site, on added lines only, offline, with a non-zero exit a pipe or CI job can enforce.",
+        "zh": "小程序的运行面是被钉死的。project.config.json 里写着一个具体的 libVersion，也就是用户手机上真正会跑的那版 基础库；app.json 里可能列着项目申请的位置接口。这两个都是硬上限，而且都放在仓库里。智能体不会先读它们：它按训练数据里记得的写法敲下调用。模拟器只有在某条分支真的跑起来时才暴露不可用的 API；类型定义校验的是最新定义；上传失败或审核驳回要等工作做完才到，而且信息不在 diff 里。libgate 把审查时该问的问题直接问出来——这份 diff 有没有越出这个仓库钉住的版本和声明？——按调用点回答，只看新增行，离线运行，发现违规就以非零码退出，能直接接进管道或 CI。"
+      }
+    },
+    "sections": [
+      {
+        "title": {
+          "en": "The gate runs on the diff",
+          "zh": "闸门跑在 diff 上"
+        },
+        "body": {
+          "en": "Only added lines in .js and .ts files enter the check. Comments and string literals are masked; ${...} interpolations stay because they are code. Each literal wx.<name>( call site is matched against the committed index, and the first rule that applies decides it. Deleted lines, context lines, WXML, WXSS, JSON and wx.cloud.* calls never enter.",
+          "zh": "只有 .js 与 .ts 文件里的新增行进入检查。注释和字符串字面量先被抹掉；${...} 插值属于代码，会保留。每个字面量 wx.<name>( 调用点都和提交进仓库的索引比对，先命中的规则决定结果。删除行、上下文行、WXML、WXSS、JSON 和 wx.cloud.* 调用都不会进入。"
+        },
+        "image": {
+          "light": "/assets/process-light.svg",
+          "dark": "/assets/process-dark.svg",
+          "alt": {
+            "en": "The check path: added .js and .ts lines, comment and string masking, literal wx call matching, the version gate and then the privacy gate; a lower lane lists what is not inspected.",
+            "zh": "检查路径：新增的 .js / .ts 行，注释与字符串抹除，字面量 wx 调用匹配，先过版本闸门再过隐私闸门；下方一层列出不检查的内容。"
+          },
+          "mobile": {
+            "light": "/assets/process-mobile-light.svg",
+            "dark": "/assets/process-mobile-dark.svg"
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "Four stages, no side effects",
+          "zh": "四个阶段，没有副作用"
+        },
+        "body": {
+          "en": "src/diff/parse.ts produces call sites with new-file line numbers. src/config/target.ts resolves the pin and the app.json declarations. src/wxdata/index.ts loads the committed index and compares versions numerically. src/check/rules.ts owns all four rules and their severities; src/report/render.ts knows nothing about wx.* and prints the table or JSON. The shipped index classifies 505 members: 427 with a top-level 需要基础库 minimum, 55 with only a plugin-scoped minimum, 23 unannotated.",
+          "zh": "src/diff/parse.ts 产出带 new-file 行号的调用点。src/config/target.ts 解析钉版与 app.json 里的声明。src/wxdata/index.ts 加载提交进仓库的索引，按数字比较版本。src/check/rules.ts 拥有全部四条规则和严重级别；src/report/render.ts 完全不懂 wx.*，只输出表格或 JSON。当前索引共 505 个成员：427 个带顶层 需要基础库 最低版本，55 个只有插件作用域的最低版本，23 个没有注释。"
+        },
+        "image": {
+          "light": "/assets/architecture-light.svg",
+          "dark": "/assets/architecture-dark.svg",
+          "alt": {
+            "en": "Architecture: the diff, project config and committed API index feed the parser, target resolver and index loader; those feed the rule engine and report renderer, which print a table or JSON and exit 0, 1 or 2.",
+            "zh": "架构：diff、项目配置和提交进仓库的 API 索引分别进入解析器、目标解析器和索引加载器，结果交给规则引擎与报告渲染器，输出表格或 JSON，退出码为 0、1 或 2。"
+          },
+          "mobile": {
+            "light": "/assets/architecture-mobile-light.svg",
+            "dark": "/assets/architecture-mobile-dark.svg"
+          }
+        }
+      },
+      {
+        "title": {
+          "en": "A pipe, not a plugin",
+          "zh": "一根管道，不是插件"
+        },
+        "body": {
+          "en": "The integration surface is the diff you pipe in and the exit code you branch on. No editor extension, GitHub App, hosted service or simulator hook is claimed or shipped. Privacy findings stop at what the repository can prove: the eight requiredPrivateInfos keys are repo-decidable, while the console 《隐私保护指引》 is not, so every other privacy-classified interface is an advisory that names what it collects.",
+          "zh": "接入面就是你管道里传入的 diff，以及你用来做分支判断的退出码。没有编辑器插件、GitHub App、托管服务或模拟器钩子，也没有任何这类连接被声明为已接通。隐私发现只到仓库能证明的地方：requiredPrivateInfos 里的八个键可由仓库判定，后台的《隐私保护指引》不能，所以其余隐私接口只给提示，并写明它收集什么。"
+        },
+        "image": {
+          "light": "/assets/integration-light.svg",
+          "dark": "/assets/integration-dark.svg",
+          "alt": {
+            "en": "A git diff piped into libgate check, exiting 0, 1 or 2 into any CI or review step; a hatched column marks integrations that are not shipped or connected.",
+            "zh": "git diff 通过管道进入 libgate check，以退出码 0、1 或 2 交给任意 CI 或审查步骤；斜线区标出未交付、未接通的集成。"
+          },
+          "mobile": {
+            "light": "/assets/integration-mobile-light.svg",
+            "dark": "/assets/integration-mobile-dark.svg"
+          }
+        }
+      }
+    ],
+    "details": [
+      {
+        "title": {
+          "en": "Configuration",
+          "zh": "配置"
+        },
+        "body": {
+          "en": "project.private.config.json overrides project.config.json key by key. A concrete libVersion from either file is accepted; latest, trial, widelyUsed, a malformed value or no libVersion exits 2. miniprogramRoot from either file is honoured when locating app.json, whose requiredPrivateInfos supplies the declared location keys. libgate adds no configuration file and no annotation syntax.",
+          "zh": "project.private.config.json 会逐键覆盖 project.config.json。任一文件给出具体 libVersion 都可以；latest、trial、widelyUsed、格式错误或没有 libVersion 都以退出码 2 结束。定位 app.json 时会遵循任一文件里的 miniprogramRoot，requiredPrivateInfos 提供已声明的位置键。libgate 不新增配置文件，也不新增注解语法。"
+        },
+        "code": "node dist/cli.js doctor --project examples/mini-program"
+      },
+      {
+        "title": {
+          "en": "Data provenance",
+          "zh": "数据来源"
+        },
+        "body": {
+          "en": "The committed index records dataVersion 2026.11.1, retrievedAt 2026-11-16, the source package miniprogram-api-typings@5.3.1 (MIT), its source URLs, and the annotated / plugin-only / unannotated tallies. doctor warns when the table is more than 180 days old. Refresh is a maintainer step: bump the exact typings devDependency, run npm run data:build, review the JSON diff, update dataVersion and retrievedAt, commit.",
+          "zh": "提交进仓库的索引记录 dataVersion 2026.11.1、retrievedAt 2026-11-16、来源包 miniprogram-api-typings@5.3.1（MIT）、来源 URL，以及 annotated / plugin-only / unannotated 三个计数。索引超过 180 天时 doctor 会提醒。刷新是维护者步骤：调高精确的 typings devDependency，跑 npm run data:build，审阅 JSON diff，更新 dataVersion 与 retrievedAt，再提交。"
+        },
+        "code": "npm run data:check"
+      },
+      {
+        "title": {
+          "en": "Output contract",
+          "zh": "输出契约"
+        },
+        "body": {
+          "en": "The human report groups findings by file. --json prints one document with exitCode, error, libVersion, libVersionSource, dataVersion, addedLines, callSites, violations, advisories and findings; findings keep diff order and their field names are the CLI contract. Exit 0 means clean or advisory-only, 1 means at least one violation, 2 means nothing could be checked.",
+          "zh": "人类可读报告按文件分组。--json 输出一份文档，字段包括 exitCode、error、libVersion、libVersionSource、dataVersion、addedLines、callSites、violations、advisories 和 findings；发现按 diff 顺序排列，字段名就是 CLI 契约。退出 0 表示干净或只有提示，1 表示至少一条违规，2 表示什么都检查不了。"
+        },
+        "code": "node dist/cli.js check --diff examples/mini-program/agent.diff --json"
+      },
+      {
+        "title": {
+          "en": "Integrations",
+          "zh": "集成"
+        },
+        "body": {
+          "en": "None are claimed as connected. v0.1.0 ships a CLI, not an editor extension, GitHub App, hosted dashboard, simulator hook or upload gate. It does not post review comments; the interface is the diff you pipe in, the report you read and the exit code your CI branches on.",
+          "zh": "没有任何集成被声明为已接通。v0.1.0 交付的是 CLI，不是编辑器插件、GitHub App、托管面板、模拟器钩子或上传闸。它不会往评审里发评论；接口就是你管道里喂进去的 diff、你读到的报告，以及 CI 用来分支的退出码。"
+        },
+        "code": "git diff | node /path/to/libgate/dist/cli.js check --diff -"
+      }
+    ]
+  },
+  "cta": {
+    "headline": {
+      "en": "Put the gate on the diff.",
+      "zh": "把闸门放在 diff 上。"
+    },
+    "sub": {
+      "en": "One offline command, one exit code, and the version and privacy disagreement shows up at review time.",
+      "zh": "一条离线命令、一个退出码，让版本与隐私的分歧在审查时就暴露。"
+    },
+    "button": {
+      "en": "View it on GitHub",
+      "zh": "在 GitHub 查看"
+    }
+  },
+  "footer": {
+    "tag": {
+      "en": "MIT · offline · WeChat native only",
+      "zh": "MIT · 离线 · 仅微信原生小程序"
+    }
+  }
+}

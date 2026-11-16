@@ -1,0 +1,38 @@
+{
+  "mode": "auto",
+  "id": "56e6b6-6acee7-acf6c2-6ce2dbfc9ccd",
+  "identity": "https://github.com/supermarioyl/libgate",
+  "primary": "#56e6b6",
+  "secondary": "#6acee7",
+  "highlight": "#acf6c2",
+  "dark": {
+    "bg": "#050c10",
+    "panel": "#0c171c",
+    "code": "#0a171a",
+    "ink": "#eefdf3",
+    "muted": "#95b9bb",
+    "line": "#173c35",
+    "primary": "#56e6b6",
+    "secondary": "#6acee7",
+    "highlight": "#acf6c2",
+    "accent": "#56e6b6",
+    "buttonStart": "#328469",
+    "buttonEnd": "#427f8f",
+    "buttonText": "#ffffff"
+  },
+  "light": {
+    "bg": "#f9fefc",
+    "panel": "#f7fefb",
+    "code": "#f3fdfa",
+    "ink": "#132a29",
+    "muted": "#557a7d",
+    "line": "#cbf7e8",
+    "primary": "#308166",
+    "secondary": "#407c8c",
+    "highlight": "#577c62",
+    "accent": "#308166",
+    "buttonStart": "#328469",
+    "buttonEnd": "#427f8f",
+    "buttonText": "#ffffff"
+  }
+}
