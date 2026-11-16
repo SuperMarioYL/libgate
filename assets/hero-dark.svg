@@ -60,7 +60,7 @@
 <text class="mono" x="802.0" y="238" font-size="12" fill="#66809A" text-anchor="middle">project.config.json</text>
 <path class="anim flow" d="M 560 184 H 692" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="8 8" fill="none"/>
 <text class="mono" x="556" y="172" font-size="12" fill="#66809A" text-anchor="end">agent diff</text>
-<circle r="4.5" fill="#38BDF8"><animateMotion dur="3.4s" repeatCount="indefinite" path="M 560 184 H 692"/></circle>
+<circle class="anim breathe" cx="626" cy="184" r="3.5" fill="#38BDF8" opacity="0.9"/>
 <rect x="676" y="304" width="248" height="46" rx="12" fill="#111D30" stroke="#F87171" stroke-opacity="0.7"/>
 <circle cx="698" cy="327" r="7" fill="#F87171"/>
 <text class="mono" x="714" y="324" font-size="12.5" fill="#F87171">wx.getFuzzyLocation</text>
