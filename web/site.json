@@ -13,7 +13,7 @@
     "demo_source": "docs/demo-results.json",
     "content_version": "v0.2.0",
     "source_version": "v0.2.0",
-    "source_revision": "bfa0ade",
+    "source_revision": "d5ef9d1408532d54409aebfde189b5d0a39be361",
     "generated_at": "2026-12-20"
   },
   "hero": {
@@ -108,6 +108,20 @@
       },
       {
         "label": {
+          "en": "The agent's diff",
+          "zh": "智能体的 diff"
+        },
+        "body": {
+          "en": "The diff adds wx.chooseAddress in pages/address/index.js and wx.getFuzzyLocation in pages/nearby/index.js.",
+          "zh": "这份 diff 在 pages/address/index.js 新增了 wx.chooseAddress，在 pages/nearby/index.js 新增了 wx.getFuzzyLocation。"
+        },
+        "image": "/assets/demo-1-light.svg",
+        "imageDark": "/assets/demo-1-dark.svg",
+        "command": "cat agent.diff",
+        "output": "diff --git a/pages/address/index.js b/pages/address/index.js\nindex 24a4925..bb5cd3a 100644\n--- a/pages/address/index.js\n+++ b/pages/address/index.js\n@@ -1,3 +1,19 @@\n Page({\n   data: { address: null },\n+\n+  onLoad() {\n+    this.loadSaved();\n+  },\n+\n+  loadSaved() {\n+    this.setData({ address: app.globalData.savedAddress });\n+  },\n+\n+  onChoose() {\n+    wx.chooseAddress({\n+      success: (res) => {\n+        this.setData({ address: res });\n+      },\n+    });\n+  },\n });\ndiff --git a/pages/nearby/index.js b/pages/nearby/index.js\nindex 459182b..5daf25e 100644\n--- a/pages/nearby/index.js\n+++ b/pages/nearby/index.js\n@@ -3,6 +3,14 @@ Page({\n \n   onLoad() {\n     this.loadShops();\n+    this.locate();\n+  },\n+\n+  locate() {\n+    wx.getFuzzyLocation({\n+      type: 'wgs84',\n+      success: (res) => this.setData({ location: res }),\n+    });\n   },\n \n   loadShops() {\n"
+      },
+      {
+        "label": {
           "en": "Resolve the target",
           "zh": "解析目标"
         },
@@ -115,8 +129,8 @@
           "en": "doctor prints the pin, the declared privacy keys and the index provenance. Exit 0.",
           "zh": "doctor 打印钉版、已声明的隐私键和索引来源。退出 0。"
         },
-        "image": "/assets/demo-1-light.svg",
-        "imageDark": "/assets/demo-1-dark.svg",
+        "image": "/assets/demo-2-light.svg",
+        "imageDark": "/assets/demo-2-dark.svg",
         "command": "libgate doctor",
         "output": "libgate doctor\n  project               /private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (33 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n"
       },
@@ -129,8 +143,8 @@
           "en": "wx.getFuzzyLocation needs 2.25.0 at a 2.19.4 pin; wx.chooseAddress is missing from requiredPrivateInfos. Two violations, exit 1.",
           "zh": "wx.getFuzzyLocation 需要 2.25.0，而项目钉在 2.19.4；wx.chooseAddress 没写进 requiredPrivateInfos。两条违规，退出 1。"
         },
-        "image": "/assets/demo-2-light.svg",
-        "imageDark": "/assets/demo-2-dark.svg",
+        "image": "/assets/demo-3-light.svg",
+        "imageDark": "/assets/demo-3-dark.svg",
         "command": "libgate check --diff agent.diff",
         "output": "pages/address/index.js\n   13  wx.chooseAddress     privacy-undeclared  add \"chooseAddress\" to app.json requiredPrivateInfos\npages/nearby/index.js\n   10  wx.getFuzzyLocation  not-in-libVersion   needs 2.25.0, project pins 2.19.4\n2 violations · 24 added lines · wx index 2026.11.1 · libVersion 2.19.4\n"
       },
@@ -143,8 +157,8 @@
           "en": "The fixed diff swaps in wx.getLocation and declares getLocation and chooseAddress. This is the resulting app.json.",
           "zh": "修复后的 diff 换成 wx.getLocation，并声明 getLocation 与 chooseAddress。这是修复后的 app.json。"
         },
-        "image": "/assets/demo-3-light.svg",
-        "imageDark": "/assets/demo-3-dark.svg",
+        "image": "/assets/demo-4-light.svg",
+        "imageDark": "/assets/demo-4-dark.svg",
         "command": "git apply agent-fixed.diff && cat app.json",
         "output": "{\n  \"pages\": [\n    \"pages/nearby/index\",\n    \"pages/address/index\"\n  ],\n  \"requiredPrivateInfos\": [\n    \"getLocation\",\n    \"chooseAddress\"\n  ],\n  \"window\": {\n    \"navigationBarTitleText\": \"附近\"\n  }\n}\n"
       },
@@ -157,8 +171,8 @@
           "en": "One added line, no findings, exit 0.",
           "zh": "一条新增行，没有发现，退出 0。"
         },
-        "image": "/assets/demo-4-light.svg",
-        "imageDark": "/assets/demo-4-dark.svg",
+        "image": "/assets/demo-5-light.svg",
+        "imageDark": "/assets/demo-5-dark.svg",
         "command": "libgate check --diff agent-fixed.diff",
         "output": "0 violations · 1 added line · wx index 2026.11.1 · libVersion 2.19.4\n"
       }

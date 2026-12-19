@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 580" width="440" height="580" role="img" aria-labelledby="figTitle figDesc">
+<svg data-palette="56e6b6-6acee7-acf6c2-6ce2dbfc9ccd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 580" width="440" height="580" role="img" aria-labelledby="figTitle figDesc">
 <title id="figTitle">libgate</title>
 <desc id="figDesc">Narrow brand figure: the libgate wordmark, the claim that the agent writes the call while the pin refuses it, a wx. gate at libVersion 2.19.4, and one blocked call, wx.getFuzzyLocation, which needs 2.25.0.</desc>
 <style>
@@ -28,38 +28,38 @@
     .step1, .step2, .step3, .step4, .step5 { animation: none; opacity: 1; }
   }
 </style>
-<rect width="440" height="580" rx="18" fill="#F6FAF8"/>
-<rect x="0.5" y="0.5" width="439" height="579" rx="18" fill="none" stroke="#CFE3DA"/>
-<g stroke="#E2F0E9" stroke-width="1" opacity="0.7"><line x1="40" y1="0" x2="40" y2="580"/><line x1="80" y1="0" x2="80" y2="580"/><line x1="120" y1="0" x2="120" y2="580"/><line x1="160" y1="0" x2="160" y2="580"/><line x1="200" y1="0" x2="200" y2="580"/><line x1="240" y1="0" x2="240" y2="580"/><line x1="280" y1="0" x2="280" y2="580"/><line x1="320" y1="0" x2="320" y2="580"/><line x1="360" y1="0" x2="360" y2="580"/><line x1="400" y1="0" x2="400" y2="580"/><line x1="0" y1="40" x2="440" y2="40"/><line x1="0" y1="80" x2="440" y2="80"/><line x1="0" y1="120" x2="440" y2="120"/><line x1="0" y1="160" x2="440" y2="160"/><line x1="0" y1="200" x2="440" y2="200"/><line x1="0" y1="240" x2="440" y2="240"/><line x1="0" y1="280" x2="440" y2="280"/><line x1="0" y1="320" x2="440" y2="320"/><line x1="0" y1="360" x2="440" y2="360"/><line x1="0" y1="400" x2="440" y2="400"/><line x1="0" y1="440" x2="440" y2="440"/><line x1="0" y1="480" x2="440" y2="480"/><line x1="0" y1="520" x2="440" y2="520"/><line x1="0" y1="560" x2="440" y2="560"/></g>
+<rect width="440" height="580" rx="18" fill="#f9fefc"/>
+<rect x="0.5" y="0.5" width="439" height="579" rx="18" fill="none" stroke="#cbf7e8"/>
+<g stroke="#cbf7e8" stroke-width="1" opacity="0.7"><line x1="40" y1="0" x2="40" y2="580"/><line x1="80" y1="0" x2="80" y2="580"/><line x1="120" y1="0" x2="120" y2="580"/><line x1="160" y1="0" x2="160" y2="580"/><line x1="200" y1="0" x2="200" y2="580"/><line x1="240" y1="0" x2="240" y2="580"/><line x1="280" y1="0" x2="280" y2="580"/><line x1="320" y1="0" x2="320" y2="580"/><line x1="360" y1="0" x2="360" y2="580"/><line x1="400" y1="0" x2="400" y2="580"/><line x1="0" y1="40" x2="440" y2="40"/><line x1="0" y1="80" x2="440" y2="80"/><line x1="0" y1="120" x2="440" y2="120"/><line x1="0" y1="160" x2="440" y2="160"/><line x1="0" y1="200" x2="440" y2="200"/><line x1="0" y1="240" x2="440" y2="240"/><line x1="0" y1="280" x2="440" y2="280"/><line x1="0" y1="320" x2="440" y2="320"/><line x1="0" y1="360" x2="440" y2="360"/><line x1="0" y1="400" x2="440" y2="400"/><line x1="0" y1="440" x2="440" y2="440"/><line x1="0" y1="480" x2="440" y2="480"/><line x1="0" y1="520" x2="440" y2="520"/><line x1="0" y1="560" x2="440" y2="560"/></g>
 <defs>
 <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-  <stop offset="0" stop-color="#0A8F4C" stop-opacity="0.30"/>
-  <stop offset="1" stop-color="#0A8F4C" stop-opacity="0"/>
+  <stop offset="0" stop-color="#308166" stop-opacity="0.30"/>
+  <stop offset="1" stop-color="#308166" stop-opacity="0"/>
 </radialGradient>
 <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="#0B2A1E"/>
-  <stop offset="0.55" stop-color="#0A8F4C"/>
-  <stop offset="1" stop-color="#0369A1"/>
+  <stop offset="0" stop-color="#132a29"/>
+  <stop offset="0.55" stop-color="#308166"/>
+  <stop offset="1" stop-color="#407c8c"/>
 </linearGradient>
 <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-  <path d="M 0 0 L 10 5 L 0 10 z" fill="#8AA79A"/>
+  <path d="M 0 0 L 10 5 L 0 10 z" fill="#557a7d"/>
 </marker>
 </defs>
 <ellipse class="anim glow" cx="220" cy="370" rx="200" ry="150" fill="url(#halo)"/>
-<circle class="anim breathe" cx="36" cy="250" r="2" fill="#0A8F4C" opacity="0.3" style="animation-delay:0.00s"/><circle class="anim floaty" cx="78" cy="300" r="1.6" fill="#0A8F4C" opacity="0.44" style="animation-delay:0.30s"/><circle class="anim breathe" cx="360" cy="96" r="2.2" fill="#0A8F4C" opacity="0.5800000000000001" style="animation-delay:0.60s"/><circle class="anim floaty" cx="404" cy="190" r="1.8" fill="#0A8F4C" opacity="0.3" style="animation-delay:0.90s"/><circle class="anim breathe" cx="392" cy="320" r="2" fill="#0A8F4C" opacity="0.44" style="animation-delay:1.20s"/><circle class="anim floaty" cx="30" cy="420" r="1.7" fill="#0A8F4C" opacity="0.5800000000000001" style="animation-delay:1.50s"/><circle class="anim breathe" cx="408" cy="430" r="2.1" fill="#0A8F4C" opacity="0.3" style="animation-delay:1.80s"/><circle class="anim floaty" cx="300" cy="250" r="1.5" fill="#0A8F4C" opacity="0.44" style="animation-delay:2.10s"/><circle class="anim breathe" cx="140" cy="62" r="1.8" fill="#0A8F4C" opacity="0.5800000000000001" style="animation-delay:2.40s"/><circle class="anim floaty" cx="250" cy="54" r="1.6" fill="#0A8F4C" opacity="0.3" style="animation-delay:2.70s"/><text class="mono" x="40" y="58" font-size="11" letter-spacing="1.4" fill="#0369A1">REVIEW-TIME GATE · 小程序</text>
+<circle class="anim breathe" cx="36" cy="250" r="2" fill="#308166" opacity="0.3" style="animation-delay:0.00s"/><circle class="anim floaty" cx="78" cy="300" r="1.6" fill="#308166" opacity="0.44" style="animation-delay:0.30s"/><circle class="anim breathe" cx="360" cy="96" r="2.2" fill="#308166" opacity="0.5800000000000001" style="animation-delay:0.60s"/><circle class="anim floaty" cx="404" cy="190" r="1.8" fill="#308166" opacity="0.3" style="animation-delay:0.90s"/><circle class="anim breathe" cx="392" cy="320" r="2" fill="#308166" opacity="0.44" style="animation-delay:1.20s"/><circle class="anim floaty" cx="30" cy="420" r="1.7" fill="#308166" opacity="0.5800000000000001" style="animation-delay:1.50s"/><circle class="anim breathe" cx="408" cy="430" r="2.1" fill="#308166" opacity="0.3" style="animation-delay:1.80s"/><circle class="anim floaty" cx="300" cy="250" r="1.5" fill="#308166" opacity="0.44" style="animation-delay:2.10s"/><circle class="anim breathe" cx="140" cy="62" r="1.8" fill="#308166" opacity="0.5800000000000001" style="animation-delay:2.40s"/><circle class="anim floaty" cx="250" cy="54" r="1.6" fill="#308166" opacity="0.3" style="animation-delay:2.70s"/><text class="mono" x="40" y="58" font-size="11" letter-spacing="1.4" fill="#407c8c">REVIEW-TIME GATE · 小程序</text>
 <text class="title" x="38" y="132" font-size="56" letter-spacing="-1.5" fill="url(#wordmark)">libgate</text>
-<text class="body" x="40" y="176" font-size="18.5" fill="#0B2A1E">Your agent writes the call.</text>
-<text class="body" x="40" y="200" font-size="18.5" fill="#0B2A1E">Your pin says no.</text>
-<text class="body" x="40" y="232" font-size="13.5" fill="#4C6A5C">Every added wx.* call is matched to the</text>
-<text class="body" x="40" y="252" font-size="13.5" fill="#4C6A5C">基础库 you pin, and every 隐私接口 to app.json.</text>
-<rect x="110" y="292" width="220" height="150" rx="16" fill="#FFFFFF" stroke="#0A8F4C" stroke-width="2" stroke-opacity="0.75"/>
-<rect x="110" y="292" width="9" height="150" rx="4.5" fill="#0A8F4C"/>
-<rect x="321" y="292" width="9" height="150" rx="4.5" fill="#0A8F4C"/>
-<text class="mono" x="220" y="366" font-size="34" fill="#0B2A1E" text-anchor="middle">wx.</text>
-<text class="mono" x="220" y="392" font-size="12" fill="#4C6A5C" text-anchor="middle">libVersion 2.19.4</text>
-<text class="mono" x="220" y="412" font-size="11" fill="#8AA79A" text-anchor="middle">project.config.json</text>
-<rect x="48" y="462" width="344" height="50" rx="12" fill="#FFFFFF" stroke="#B91C1C" stroke-opacity="0.7"/>
+<text class="body" x="40" y="176" font-size="18.5" fill="#132a29">Your agent writes the call.</text>
+<text class="body" x="40" y="200" font-size="18.5" fill="#132a29">Your pin says no.</text>
+<text class="body" x="40" y="232" font-size="13.5" fill="#557a7d">Every added wx.* call is matched to the</text>
+<text class="body" x="40" y="252" font-size="13.5" fill="#557a7d">基础库 you pin, and every 隐私接口 to app.json.</text>
+<rect x="110" y="292" width="220" height="150" rx="16" fill="#f7fefb" stroke="#308166" stroke-width="2" stroke-opacity="0.75"/>
+<rect x="110" y="292" width="9" height="150" rx="4.5" fill="#308166"/>
+<rect x="321" y="292" width="9" height="150" rx="4.5" fill="#308166"/>
+<text class="mono" x="220" y="366" font-size="34" fill="#132a29" text-anchor="middle">wx.</text>
+<text class="mono" x="220" y="392" font-size="12" fill="#557a7d" text-anchor="middle">libVersion 2.19.4</text>
+<text class="mono" x="220" y="412" font-size="11" fill="#557a7d" text-anchor="middle">project.config.json</text>
+<rect x="48" y="462" width="344" height="50" rx="12" fill="#f7fefb" stroke="#B91C1C" stroke-opacity="0.7"/>
 <circle cx="70" cy="487" r="6.5" fill="#B91C1C"/>
 <text class="mono" x="86" y="483" font-size="12" fill="#B91C1C">wx.getFuzzyLocation</text>
-<text class="mono" x="86" y="500" font-size="11" fill="#4C6A5C">needs 2.25.0 · this pin 2.19.4</text>
-<g><rect x="40" y="532" width="96" height="28" rx="14.0" fill="none" stroke="#0A8F4C" stroke-opacity="0.55"/><text class="mono" x="88.0" y="550.68" font-size="13" fill="#0A8F4C" text-anchor="middle">0 clean</text></g><g><rect x="146" y="532" width="128" height="28" rx="14.0" fill="none" stroke="#B91C1C" stroke-opacity="0.55"/><text class="mono" x="210.0" y="550.68" font-size="13" fill="#B91C1C" text-anchor="middle">1 violations</text></g><g><rect x="284" y="532" width="118" height="28" rx="14.0" fill="none" stroke="#A16207" stroke-opacity="0.55"/><text class="mono" x="343.0" y="550.68" font-size="13" fill="#A16207" text-anchor="middle">2 no target</text></g></svg>
+<text class="mono" x="86" y="500" font-size="11" fill="#557a7d">needs 2.25.0 · this pin 2.19.4</text>
+<g><rect x="40" y="532" width="96" height="28" rx="14.0" fill="none" stroke="#308166" stroke-opacity="0.55"/><text class="mono" x="88.0" y="550.68" font-size="13" fill="#308166" text-anchor="middle">0 clean</text></g><g><rect x="146" y="532" width="128" height="28" rx="14.0" fill="none" stroke="#B91C1C" stroke-opacity="0.55"/><text class="mono" x="210.0" y="550.68" font-size="13" fill="#B91C1C" text-anchor="middle">1 violations</text></g><g><rect x="284" y="532" width="118" height="28" rx="14.0" fill="none" stroke="#A16207" stroke-opacity="0.55"/><text class="mono" x="343.0" y="550.68" font-size="13" fill="#A16207" text-anchor="middle">2 no target</text></g></svg>
