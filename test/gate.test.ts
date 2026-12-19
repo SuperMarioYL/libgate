@@ -14,6 +14,26 @@ import {
 
 const FIXTURES = fileURLToPath(new URL('./fixtures', import.meta.url));
 const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
+const INDEX_FILE = fileURLToPath(new URL('../data/wx-api-index.json', import.meta.url));
+
+interface MutableIndex {
+  apis: Record<string, unknown>;
+  privacy: Record<string, unknown>;
+  coverage: { annotated: number; pluginOnly: number; unannotated: number };
+}
+
+function withCorruptedIndex(mutate: (index: MutableIndex) => void, run: (path: string) => void): void {
+  const dir = mkdtempSync(join(tmpdir(), 'libgate-index-'));
+  try {
+    const index = JSON.parse(readFileSync(INDEX_FILE, 'utf8')) as MutableIndex;
+    mutate(index);
+    const path = join(dir, 'corrupted.json');
+    writeFileSync(path, JSON.stringify(index));
+    run(path);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
 
 /** The eight interfaces app.json requiredPrivateInfos can declare. */
 const REQUIRED_PRIVATE_INFOS = [
@@ -218,6 +238,72 @@ describe('data/wx-api-index.json', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('rejects an index whose coverage tallies disagree with the api records', () => {
+    withCorruptedIndex(
+      (index) => {
+        delete index.apis['getFuzzyLocation'];
+      },
+      (path) => {
+        expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+        expect(() => loadWxApiIndex(path)).toThrow(/coverage does not match apis/);
+      },
+    );
+  });
+
+  it('rejects an index with an empty apis map', () => {
+    withCorruptedIndex(
+      (index) => {
+        index.apis = {};
+      },
+      (path) => {
+        expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+        expect(() => loadWxApiIndex(path)).toThrow(/apis must not be empty/);
+      },
+    );
+  });
+
+  it('rejects an index with an empty privacy map', () => {
+    withCorruptedIndex(
+      (index) => {
+        index.privacy = {};
+      },
+      (path) => {
+        expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+        expect(() => loadWxApiIndex(path)).toThrow(/privacy must not be empty/);
+      },
+    );
+  });
+
+  it('rejects an index with zero annotated apis', () => {
+    withCorruptedIndex(
+      (index) => {
+        for (const name of Object.keys(index.apis)) {
+          index.apis[name] = { min: null, pluginMin: null, docUrl: null };
+        }
+        index.coverage = {
+          annotated: 0,
+          pluginOnly: 0,
+          unannotated: Object.keys(index.apis).length,
+        };
+      },
+      (path) => {
+        expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+        expect(() => loadWxApiIndex(path)).toThrow(/at least one annotated member/);
+      },
+    );
+  });
+
+  it('rejects an index that declares a zero annotated tally', () => {
+    withCorruptedIndex(
+      (index) => {
+        index.coverage.annotated = 0;
+      },
+      (path) => {
+        expect(() => loadWxApiIndex(path)).toThrow(WxApiIndexError);
+      },
+    );
   });
 });
 

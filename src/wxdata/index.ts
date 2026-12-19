@@ -105,6 +105,20 @@ export function loadWxApiIndex(path: string = defaultIndexPath()): WxApiIndex {
   return validateIndex(parsed, path);
 }
 
+function measureCoverage(apis: Record<string, ApiAnnotation>): WxApiCoverage {
+  const coverage: WxApiCoverage = { annotated: 0, pluginOnly: 0, unannotated: 0 };
+  for (const api of Object.values(apis)) {
+    if (api.min !== null) {
+      coverage.annotated += 1;
+    } else if (api.pluginMin !== null) {
+      coverage.pluginOnly += 1;
+    } else {
+      coverage.unannotated += 1;
+    }
+  }
+  return coverage;
+}
+
 function validateIndex(value: unknown, path: string): WxApiIndex {
   const root = jsonObject(value, 'index', path);
   const dataVersion = nonEmptyString(root.dataVersion, 'dataVersion', path);
@@ -136,6 +150,22 @@ function validateIndex(value: unknown, path: string): WxApiIndex {
       docUrl: nullableString(api.docUrl, `apis.${name}.docUrl`, path),
     };
   }
+  if (Object.keys(apis).length === 0) {
+    throw new WxApiIndexError(`${path}: apis must not be empty`);
+  }
+  const measured = measureCoverage(apis);
+  if (
+    measured.annotated !== tallies.annotated ||
+    measured.pluginOnly !== tallies.pluginOnly ||
+    measured.unannotated !== tallies.unannotated
+  ) {
+    throw new WxApiIndexError(
+      `${path}: coverage does not match apis (declared annotated ${tallies.annotated}, plugin-only ${tallies.pluginOnly}, unannotated ${tallies.unannotated}; measured annotated ${measured.annotated}, plugin-only ${measured.pluginOnly}, unannotated ${measured.unannotated})`,
+    );
+  }
+  if (measured.annotated === 0) {
+    throw new WxApiIndexError(`${path}: apis must contain at least one annotated member`);
+  }
 
   const rawPrivacy = jsonObject(root.privacy, 'privacy', path);
   const privacy: Record<string, PrivacyDeclaration> = {};
@@ -149,6 +179,9 @@ function validateIndex(value: unknown, path: string): WxApiIndex {
       scope,
       collects: nonEmptyString(declaration.collects, `privacy.${name}.collects`, path),
     };
+  }
+  if (Object.keys(privacy).length === 0) {
+    throw new WxApiIndexError(`${path}: privacy must not be empty`);
   }
 
   const rawAuthorizeScopes = jsonObject(root.authorizeScopes, 'authorizeScopes', path);
