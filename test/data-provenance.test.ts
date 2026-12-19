@@ -1,6 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { checkDiff } from '../src/check/run.js';
+import { parseUnifiedDiff } from '../src/diff/parse.js';
 
 /**
  * Provenance contract for the committed API table.
@@ -25,6 +29,7 @@ import { describe, expect, it } from 'vitest';
 const DATA_DIR = fileURLToPath(new URL('../data', import.meta.url));
 const INDEX_FILE = fileURLToPath(new URL('../data/wx-api-index.json', import.meta.url));
 const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
+const FIXTURES = fileURLToPath(new URL('./fixtures', import.meta.url));
 
 const dataDirPresent = existsSync(DATA_DIR);
 const indexFilePresent = existsSync(INDEX_FILE);
@@ -104,5 +109,162 @@ describe.skipIf(!dataDirPresent)(`data/wx-api-index.json provenance${pendingNote
 
     const apis = recordField(index.apis, 'apis');
     expect(Object.keys(apis).length).toBeGreaterThan(0);
+  });
+});
+
+function withFileTree(files: Record<string, string>, run: (dir: string) => void): void {
+  const dir = mkdtempSync(join(tmpdir(), 'libgate-parse-'));
+  try {
+    for (const [relative, content] of Object.entries(files)) {
+      const target = join(dir, relative);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, content);
+    }
+    run(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+describe('diff parser behavior', () => {
+  it('treats an added line beginning with ++ as hunk content, not a file header', () => {
+    const header = [
+      'diff --git a/pages/index.js b/pages/index.js',
+      '--- a/pages/index.js',
+      '+++ b/pages/index.js',
+      '@@ -1,1 +1,3 @@',
+      ' Page({});',
+    ];
+    const trigger = [...header, '+++ i;', '+wx.getFuzzyLocation({});'].join('\n');
+    const scan = parseUnifiedDiff(trigger);
+
+    expect(scan.files).toEqual(['pages/index.js']);
+    expect(scan.addedLines).toBe(2);
+    expect(scan.sites).toEqual([{ file: 'pages/index.js', line: 3, api: 'wx.getFuzzyLocation' }]);
+
+    const control = parseUnifiedDiff([...header, '+i++;', '+wx.getFuzzyLocation({});'].join('\n'));
+    expect(control.sites).toEqual([{ file: 'pages/index.js', line: 3, api: 'wx.getFuzzyLocation' }]);
+
+    const result = checkDiff(trigger, FIXTURES);
+    expect(result.exitCode).toBe(1);
+    expect(result.violations).toBe(1);
+    expect(result.findings[0]).toMatchObject({ rule: 'not-in-libVersion' });
+  });
+
+  it('masks regex literals before scanning the rest of the line', () => {
+    const file = 'pages/a.js';
+    const header = [`--- a/${file}`, `+++ b/${file}`, '@@ -1,1 +1,1 @@'];
+    const scan = (source: string) => parseUnifiedDiff([...header, `+${source}`].join('\n'));
+    const escapedSlashes = String.raw`if (!/^https?:\/\//.test(url)) wx.getFuzzyLocation({});`;
+    const quoteClass = "if (/[\"']/.test(v)) wx.getFuzzyLocation({});";
+    const plainRegex = 'if (/^https?/.test(url)) wx.getFuzzyLocation({});';
+
+    for (const source of [escapedSlashes, quoteClass, plainRegex]) {
+      expect(scan(source).sites).toEqual([{ file, line: 1, api: 'wx.getFuzzyLocation' }]);
+    }
+    expect(scan('const re = /wx.getLocation()/;').sites).toEqual([]);
+    expect(scan('const re = "wx.getLocation()";').sites).toEqual([]);
+    expect(scan('const x = a / b; wx.getFuzzyLocation({});').sites).toEqual([
+      { file, line: 1, api: 'wx.getFuzzyLocation' },
+    ]);
+
+    const result = checkDiff([...header, `+${escapedSlashes}`].join('\n'), FIXTURES);
+    expect(result.exitCode).toBe(1);
+    expect(result.violations).toBe(1);
+    expect(result.findings[0]?.rule).toBe('not-in-libVersion');
+  });
+
+  it('carries block-comment state across hunks in one file', () => {
+    const scan = parseUnifiedDiff(
+      [
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,2 +1,3 @@',
+        ' /*',
+        '+ * new comment line',
+        '  * still inside',
+        '@@ -8,2 +9,3 @@',
+        '  * context',
+        '+ * wx.getFuzzyLocation({}) example',
+        '  * tail',
+      ].join('\n'),
+    );
+
+    expect(scan.sites).toEqual([]);
+  });
+
+  it('seeds block-comment state from new-file content above the first hunk', () => {
+    const fileLines = [
+      '/*',
+      ' * comment',
+      ' * comment',
+      ' * comment',
+      ' * comment',
+      ' * comment',
+      ' * context',
+      ' * example',
+      ' * tail',
+      ' */',
+    ];
+    withFileTree({ 'pages/a.js': fileLines.join('\n') }, (dir) => {
+      const scan = parseUnifiedDiff(
+        [
+          '--- a/pages/a.js',
+          '+++ b/pages/a.js',
+          '@@ -7,2 +7,3 @@',
+          '  * context',
+          '+ * wx.getFuzzyLocation({}) example',
+          '  * tail',
+        ].join('\n'),
+        dir,
+      );
+
+      expect(scan.sites).toEqual([]);
+    });
+  });
+
+  it('seeds template-literal state from new-file content above the first hunk', () => {
+    const fileLines = [
+      'const hint = `',
+      '  line 1',
+      '  line 2',
+      '  line 3',
+      '  line 4',
+      '  line 5',
+      '  context',
+      '  added wx text',
+      '  tail',
+      '`;',
+    ];
+    withFileTree({ 'pages/a.js': fileLines.join('\n') }, (dir) => {
+      const scan = parseUnifiedDiff(
+        [
+          '--- a/pages/a.js',
+          '+++ b/pages/a.js',
+          '@@ -7,2 +7,3 @@',
+          '   context',
+          '+  wx.getFuzzyLocation({})',
+          '   tail',
+        ].join('\n'),
+        dir,
+      );
+
+      expect(scan.sites).toEqual([]);
+    });
+  });
+
+  it('keeps masking when the opener is a context line in the same hunk', () => {
+    const scan = parseUnifiedDiff(
+      [
+        '--- a/pages/a.js',
+        '+++ b/pages/a.js',
+        '@@ -1,2 +1,3 @@',
+        ' /*',
+        '+ * wx.getFuzzyLocation({}) example',
+        ' */',
+      ].join('\n'),
+    );
+
+    expect(scan.sites).toEqual([]);
   });
 });

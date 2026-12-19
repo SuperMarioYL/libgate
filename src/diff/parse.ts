@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 /**
  * Unified diff → added `wx.*` call sites.
  *
@@ -6,11 +9,14 @@
  * cannot contain a `wx.*` call. Line numbers are the NEW-file numbers derived from
  * the hunk header, so a finding points at the line a reviewer sees in the file.
  *
- * Comments and string literals are blanked out before matching, so an API name quoted
- * in a comment or a message is not reported. A template literal's literal text is
- * blanked too, but its `${...}` interpolations are code, so a call inside one is
- * reported; template state is carried across lines because the literal can span them.
- * Dynamic calls (`wx[name]()`, aliases) are out of scope for v0.1.
+ * Each hunk is consumed by the old/new line counts in its header, so an added line
+ * whose content starts with `++` (emitted as `+++ ...`) is content, not a file header.
+ * Comments, string literals, and regex literals are blanked out before matching, so an
+ * API name quoted in a comment, string, or regex is not reported. A template literal's
+ * literal text is blanked too, but its `${...}` interpolations are code, so a call
+ * inside one is reported; masking state is carried across lines and hunks of one file
+ * and reset only when a new file section starts. Dynamic calls (`wx[name]()`, aliases)
+ * are out of scope for v0.1.
  */
 
 /** One literal `wx.<name>(` occurrence on an added line. */
@@ -46,7 +52,51 @@ const SCANNED_EXTENSIONS = ['.js', '.ts'];
 /** A call, but not a property access on something else (`app.wx.foo`). */
 const WX_CALL = /(?<![\w$.])wx\.([A-Za-z_$][\w$]*)\s*\(/g;
 
-const HUNK_HEADER = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@/;
+const HUNK_HEADER = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
+
+/** Previous-token keywords after which a `/` starts a regex literal. */
+const REGEX_PREFIX_KEYWORDS = new Set([
+  'await',
+  'case',
+  'delete',
+  'do',
+  'else',
+  'in',
+  'instanceof',
+  'new',
+  'of',
+  'return',
+  'throw',
+  'typeof',
+  'void',
+  'yield',
+]);
+
+/** Punctuation after which a `/` starts a regex literal rather than division. */
+const REGEX_PREFIX_PUNCTUATION = new Set([
+  '(',
+  '[',
+  '{',
+  '}',
+  ',',
+  ';',
+  ':',
+  '=',
+  '!',
+  '?',
+  '&',
+  '|',
+  '*',
+  '%',
+  '^',
+  '~',
+  '<',
+  '>',
+]);
+
+function freshMask(): MaskState {
+  return { inBlockComment: false, templates: [] };
+}
 
 /** Lexical state that survives from one line of a hunk to the next. */
 interface MaskState {
@@ -61,7 +111,7 @@ interface MaskState {
   templates: number[];
 }
 
-export function parseUnifiedDiff(diffText: string): DiffScan {
+export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffScan {
   const sites: CallSite[] = [];
   const files: string[] = [];
   const seenFiles = new Set<string>();
@@ -69,23 +119,46 @@ export function parseUnifiedDiff(diffText: string): DiffScan {
   let file: string | null = null;
   let scanning = false;
   let inHunk = false;
+  let oldRemaining = 0;
+  let newRemaining = 0;
   let newLine = 0;
   let addedLines = 0;
-  let mask: MaskState = { inBlockComment: false, templates: [] };
+  let firstHunk = true;
+  let mask: MaskState = freshMask();
 
-  for (const line of diffText.split(/\r?\n/)) {
-    const hunk = HUNK_HEADER.exec(line);
-    if (hunk !== null) {
-      newLine = Number(hunk[1]);
-      inHunk = true;
-      mask = { inBlockComment: false, templates: [] };
-      continue;
-    }
+  const lines = diffText.split(/\r?\n/);
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index] ?? '';
 
     if (!inHunk) {
+      const hunk = HUNK_HEADER.exec(line);
+      if (hunk !== null) {
+        oldRemaining = hunk[2] === undefined ? 1 : Number(hunk[2]);
+        newRemaining = hunk[4] === undefined ? 1 : Number(hunk[4]);
+        newLine = Number(hunk[3]);
+        if (firstHunk) {
+          if (projectDir !== undefined && scanning && file !== null) {
+            seedMaskFromNewFile(projectDir, file, newLine, mask);
+          }
+          firstHunk = false;
+        }
+        inHunk = oldRemaining > 0 || newRemaining > 0;
+        continue;
+      }
+
+      if (line.startsWith('diff --git ') || line.startsWith('--- ')) {
+        file = null;
+        scanning = false;
+        mask = freshMask();
+        firstHunk = true;
+        continue;
+      }
+
       if (line.startsWith('+++ ')) {
         file = newFilePath(line.slice(4));
         scanning = file !== null && isScanned(file);
+        mask = freshMask();
+        firstHunk = true;
         if (file !== null && scanning && !seenFiles.has(file)) {
           seenFiles.add(file);
           files.push(file);
@@ -95,30 +168,15 @@ export function parseUnifiedDiff(diffText: string): DiffScan {
     }
 
     // Inside a hunk: the first character is the marker, the rest is file content.
+    // A line starting with `+++` here is an added line whose content starts with `++`.
     const marker = line.charAt(0);
-    if (line.startsWith('diff --git ')) {
-      inHunk = false;
-      file = null;
-      scanning = false;
-      continue;
-    }
-    if (line.startsWith('+++ ')) {
-      // A new file section begins; treat it as a header rather than content.
-      inHunk = false;
-      file = newFilePath(line.slice(4));
-      scanning = file !== null && isScanned(file);
-      if (file !== null && scanning && !seenFiles.has(file)) {
-        seenFiles.add(file);
-        files.push(file);
-      }
-      continue;
-    }
     if (marker === '\\') {
       continue;
     }
 
     const content = line.slice(1);
     if (marker === '+') {
+      newRemaining -= 1;
       const lineNumber = newLine;
       newLine += 1;
       if (scanning && file !== null) {
@@ -134,19 +192,47 @@ export function parseUnifiedDiff(diffText: string): DiffScan {
           sites.push(site);
         }
       }
-      continue;
-    }
-    if (marker === '-') {
+    } else if (marker === '-') {
       // Deleted content is not in the new file, including its lexical state.
-      continue;
+      oldRemaining -= 1;
+    } else {
+      // Context line (` `), including tools that emit an empty context line. It is part
+      // of the new file, so it advances the new-file line number and the mask state.
+      oldRemaining -= 1;
+      newRemaining -= 1;
+      newLine += 1;
+      if (scanning) {
+        maskLine(content, mask);
+      }
     }
-    // Context line (` `), including tools that emit an empty context line. It is part
-    // of the new file, so it advances the new-file line number and the mask state.
-    newLine += 1;
-    maskLine(content, mask);
+
+    if (oldRemaining <= 0 && newRemaining <= 0) {
+      inHunk = false;
+    }
   }
 
   return { sites, addedLines, files };
+}
+
+/**
+ * Replay the new-file lines above a first hunk through the lexer so a block comment
+ * or template literal opened outside the hunk's context window is still masked.
+ * Missing or unreadable files leave the mask at its file-start state.
+ */
+function seedMaskFromNewFile(projectDir: string, file: string, startLine: number, mask: MaskState): void {
+  if (startLine <= 1) {
+    return;
+  }
+  let content: string;
+  try {
+    content = readFileSync(join(projectDir, file), 'utf8');
+  } catch {
+    return;
+  }
+  const lines = content.split(/\r?\n/);
+  for (let index = 0; index < Math.min(startLine - 1, lines.length); index += 1) {
+    maskLine(lines[index] ?? '', mask);
+  }
 }
 
 /** `+++ b/pages/index.js` (git) or `+++ pages/index.js` (plain unified diff). */
@@ -385,15 +471,16 @@ function readStringLiteral(source: string, start: number): string | null {
 }
 
 /**
- * Replace every comment character, string literal, and template-literal text with a
- * space, keeping the line length so match offsets stay meaningful. Block comments and
- * open template literals continue on the next line; `${...}` interpolation bodies stay
- * visible as code, with brace depth tracked so the closing `}` is distinguished from
- * braces belonging to the expression.
+ * Replace every comment character, string literal, regex literal, and template-literal
+ * text with a space, keeping the line length so match offsets stay meaningful. Block
+ * comments and open template literals continue on the next line; `${...}` interpolation
+ * bodies stay visible as code, with brace depth tracked so the closing `}` is
+ * distinguished from braces belonging to the expression.
  */
 function maskLine(line: string, state: MaskState): string {
   let masked = '';
   let quote: string | null = null;
+  let regexAllowed = true;
   let index = 0;
 
   while (index < line.length) {
@@ -421,6 +508,7 @@ function maskLine(line: string, state: MaskState): string {
       index += 1;
       if (char === quote) {
         quote = null;
+        regexAllowed = false;
       }
       continue;
     }
@@ -448,11 +536,13 @@ function maskLine(line: string, state: MaskState): string {
         state.templates.pop();
         masked += ' ';
         index = cursor + 1;
+        regexAllowed = false;
       } else {
         // `${` opens an interpolation body; the following characters are code.
         state.templates[state.templates.length - 1] = 1;
         masked += '  ';
         index = cursor + 2;
+        regexAllowed = true;
       }
       continue;
     }
@@ -464,6 +554,21 @@ function maskLine(line: string, state: MaskState): string {
       state.inBlockComment = true;
       masked += '  ';
       index += 2;
+      continue;
+    }
+    if (char === '/') {
+      if (regexAllowed) {
+        const end = regexLiteralEnd(line, index);
+        if (end !== -1) {
+          masked += ' '.repeat(end + 1 - index);
+          index = end + 1;
+          regexAllowed = false;
+          continue;
+        }
+      }
+      masked += char;
+      index += 1;
+      regexAllowed = true;
       continue;
     }
     if (char === '"' || char === "'") {
@@ -484,14 +589,62 @@ function maskLine(line: string, state: MaskState): string {
         state.templates[state.templates.length - 1] = templateDepth + 1;
         masked += char;
         index += 1;
+        regexAllowed = true;
         continue;
       }
       if (char === '}') {
         state.templates[state.templates.length - 1] = templateDepth - 1;
         masked += templateDepth === 1 ? ' ' : char;
         index += 1;
+        regexAllowed = true;
         continue;
       }
+    }
+
+    if (/\s/.test(char)) {
+      masked += char;
+      index += 1;
+      continue;
+    }
+    if (/[A-Za-z_$]/.test(char)) {
+      let end = index + 1;
+      while (end < line.length && /[A-Za-z0-9_$]/.test(line.charAt(end))) {
+        end += 1;
+      }
+      const word = line.slice(index, end);
+      regexAllowed = REGEX_PREFIX_KEYWORDS.has(word);
+      masked += word;
+      index = end;
+      continue;
+    }
+    if (/[0-9]/.test(char)) {
+      masked += char;
+      index += 1;
+      regexAllowed = false;
+      continue;
+    }
+    if (char === '+' || char === '-') {
+      if (line.charAt(index + 1) === char) {
+        masked += char + char;
+        index += 2;
+        continue;
+      }
+      masked += char;
+      index += 1;
+      regexAllowed = true;
+      continue;
+    }
+    if (REGEX_PREFIX_PUNCTUATION.has(char)) {
+      masked += char;
+      index += 1;
+      regexAllowed = true;
+      continue;
+    }
+    if (char === ')' || char === ']' || char === '.') {
+      masked += char;
+      index += 1;
+      regexAllowed = false;
+      continue;
     }
 
     masked += char;
@@ -499,4 +652,32 @@ function maskLine(line: string, state: MaskState): string {
   }
 
   return masked;
+}
+
+/** Offset of a regex literal's closing `/`, honouring escapes and `[...]` classes. */
+function regexLiteralEnd(line: string, start: number): number {
+  let index = start + 1;
+  let inClass = false;
+  while (index < line.length) {
+    const char = line.charAt(index);
+    if (char === '\\') {
+      index += 2;
+      continue;
+    }
+    if (char === '[') {
+      inClass = true;
+      index += 1;
+      continue;
+    }
+    if (char === ']') {
+      inClass = false;
+      index += 1;
+      continue;
+    }
+    if (char === '/' && !inClass) {
+      return index;
+    }
+    index += 1;
+  }
+  return -1;
 }
