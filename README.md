@@ -19,7 +19,7 @@
 [![runtime](https://img.shields.io/badge/runtime-offline-0A8F4C?style=flat-square)](#configuration)
 [![license](https://img.shields.io/badge/license-MIT-07C160?style=flat-square)](LICENSE)
 
-`v0.1.0` · [recorded demo](docs/demo-results.json) · [ten-minute quickstart](#quickstart)
+`v0.2.0` · [recorded demo](docs/demo-results.json) · [ten-minute quickstart](#quickstart)
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/alert-triangle.svg" height="18" alt=""> Why
 
@@ -68,8 +68,8 @@ node dist/cli.js --help
 From the tarball attached to a release:
 
 ```bash
-curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.1.0/libgate-0.1.0.tgz
-npm install --save-dev ./libgate-0.1.0.tgz
+curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.2.0/libgate-0.2.0.tgz
+npm install --save-dev ./libgate-0.2.0.tgz
 npx libgate --help
 ```
 
@@ -93,7 +93,7 @@ libgate doctor
   libVersion            2.19.4 from project.config.json
   requiredPrivateInfos  (none declared)
   index dataVersion     2026.11.1
-  index retrievedAt     2026-11-16 (0 days ago)
+  index retrievedAt     2026-11-16 (33 days ago)
   index source          miniprogram-api-typings@5.3.1 (MIT)
   index members         505 annotated 427 · plugin-only 55 · unannotated 23
 ```
@@ -134,7 +134,7 @@ Add `--json` for a machine-readable report. A clean diff prints only the summary
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/player-play.svg" height="18" alt=""> Demo
 
-The recorded session is [`assets/demo.cast`](assets/demo.cast), from one run of [`docs/demo.sh`](docs/demo.sh) against the shipped example project. It lasts 37.9 seconds measured: `asciinema play assets/demo.cast`. The step-by-step transcript from that recording — commands, output and exit codes — is [`docs/demo-results.json`](docs/demo-results.json).
+The recorded session is [`assets/demo.cast`](assets/demo.cast), from one run of [`docs/demo.sh`](docs/demo.sh) against the shipped example project. It lasts 38.0 seconds measured: `asciinema play assets/demo.cast`. The step-by-step transcript from that recording — commands, output and exit codes — is [`docs/demo-results.json`](docs/demo-results.json).
 
 Before the fix, on `libVersion` 2.19.4, the agent's diff is stopped:
 
@@ -214,7 +214,7 @@ Advisories never fail the run. They are the honest boundary of what a repository
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/binary-tree.svg" height="18" alt=""> Roadmap
 
-`0.1` is the review-time gate: target resolution, the four rules, the table, `--json`, and the recorded demo. What comes next is maintenance, not a feature rush:
+`0.2` is the review-time gate: target resolution, the four rules, the table, `--json`, and the recorded demo, with the diff parser and CLI failure paths hardened since 0.1. What comes next is maintenance, not a feature rush:
 
 - Keep the index current with each `miniprogram-api-typings` release, and review the privacy overlay when the platform's 隐私接口 mapping changes.
 - Publish the data-refresh diff with each release, so the index can be audited rather than trusted.

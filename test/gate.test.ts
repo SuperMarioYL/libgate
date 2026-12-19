@@ -15,6 +15,7 @@ import {
 const FIXTURES = fileURLToPath(new URL('./fixtures', import.meta.url));
 const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
 const INDEX_FILE = fileURLToPath(new URL('../data/wx-api-index.json', import.meta.url));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 interface MutableIndex {
   apis: Record<string, unknown>;
@@ -403,5 +404,41 @@ describe('libgate doctor', () => {
       expect(exitCode).toBe(2);
       expect(lines.join('\n')).toContain('no project.config.json');
     });
+  });
+});
+
+describe('release version surfaces', () => {
+  const manifest = JSON.parse(readFileSync(PACKAGE_FILE, 'utf8')) as { name: string; version: string };
+  const version = manifest.version;
+  const tag = `v${version}`;
+  const tarball = `${manifest.name}-${version}.tgz`;
+
+  it('agrees across VERSION, the manifests, and the changelog', () => {
+    expect(readFileSync(join(ROOT, 'VERSION'), 'utf8').trim()).toBe(version);
+    const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8')) as {
+      version: string;
+      packages: Record<string, { version?: string }>;
+    };
+    expect(lock.version).toBe(version);
+    expect(lock.packages['']?.version).toBe(version);
+    expect(readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf8')).toContain(`## [${version}] - `);
+  });
+
+  it('keeps README install steps and site/demo metadata on the current release', () => {
+    for (const file of ['README.md', 'README.zh-CN.md']) {
+      const text = readFileSync(join(ROOT, file), 'utf8');
+      expect(text).toContain(`\`${tag}\``);
+      expect(text).toContain(`releases/download/${tag}/${tarball}`);
+      expect(text).toContain(`./${tarball}`);
+    }
+    const site = JSON.parse(readFileSync(join(ROOT, 'web/site.json'), 'utf8')) as {
+      meta: { content_version: string; source_version: string };
+    };
+    expect(site.meta.content_version).toBe(tag);
+    expect(site.meta.source_version).toBe(tag);
+    const demo = JSON.parse(readFileSync(join(ROOT, 'docs/demo-results.json'), 'utf8')) as {
+      version: string;
+    };
+    expect(demo.version).toBe(version);
   });
 });

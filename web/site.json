@@ -11,10 +11,10 @@
   "meta": {
     "visual_style": "neon-particle",
     "demo_source": "docs/demo-results.json",
-    "content_version": "v0.1.0",
-    "source_version": "v0.1.0",
-    "source_revision": "4dcea516a6681051788e9ea4e566cae311c90b35",
-    "generated_at": "2026-11-16"
+    "content_version": "v0.2.0",
+    "source_version": "v0.2.0",
+    "source_revision": "bfa0ade",
+    "generated_at": "2026-12-20"
   },
   "hero": {
     "eyebrow": {
@@ -87,8 +87,8 @@
       "zh": "一次真实录制"
     },
     "note": {
-      "en": "Recorded 2026-11-16 on Node v22.23.1 / darwin arm64 against examples/mini-program, the synthetic project shipped with the repo: libVersion 2.19.4, index 2026.11.1. The recorded diff produced two violations and no advisories. The commands and output below are copied from docs/demo-results.json.",
-      "zh": "2026-11-16 在 Node v22.23.1 / darwin arm64 上录制，对象是仓库自带的合成示例 examples/mini-program：libVersion 2.19.4，索引 2026.11.1。这次 diff 产生两条违规，没有提示。下面的命令与输出逐字取自 docs/demo-results.json。"
+      "en": "Recorded 2026-12-19 on Node v22.23.1 / darwin arm64 against examples/mini-program, the synthetic project shipped with the repo: libVersion 2.19.4, index 2026.11.1. The recorded diff produced two violations and no advisories. The commands and output below are copied from docs/demo-results.json.",
+      "zh": "2026-12-19 在 Node v22.23.1 / darwin arm64 上录制，对象是仓库自带的合成示例 examples/mini-program：libVersion 2.19.4，索引 2026.11.1。这次 diff 产生两条违规，没有提示。下面的命令与输出逐字取自 docs/demo-results.json。"
     },
     "source": "https://github.com/SuperMarioYL/libgate/blob/main/docs/demo-results.json",
     "steps": [
@@ -118,7 +118,7 @@
         "image": "/assets/demo-1-light.svg",
         "imageDark": "/assets/demo-1-dark.svg",
         "command": "libgate doctor",
-        "output": "libgate doctor\n  project               /private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (0 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n"
+        "output": "libgate doctor\n  project               /private/var/folders/y6/1gqlrpy15xx2k5l_cksbsfd80000gn/T/libgate-demo/nearby-shops\n  libVersion            2.19.4 from project.config.json\n  requiredPrivateInfos  (none declared)\n  index dataVersion     2026.11.1\n  index retrievedAt     2026-11-16 (33 days ago)\n  index source          miniprogram-api-typings@5.3.1 (MIT)\n  index members         505 annotated 427 · plugin-only 55 · unannotated 23\n"
       },
       {
         "label": {
@@ -381,8 +381,8 @@
           "zh": "集成"
         },
         "body": {
-          "en": "None are claimed as connected. v0.1.0 ships a CLI, not an editor extension, GitHub App, hosted dashboard, simulator hook or upload gate. It does not post review comments; the interface is the diff you pipe in, the report you read and the exit code your CI branches on.",
-          "zh": "没有任何集成被声明为已接通。v0.1.0 交付的是 CLI，不是编辑器插件、GitHub App、托管面板、模拟器钩子或上传闸。它不会往评审里发评论；接口就是你管道里喂进去的 diff、你读到的报告，以及 CI 用来分支的退出码。"
+          "en": "None are claimed as connected. v0.2.0 ships a CLI, not an editor extension, GitHub App, hosted dashboard, simulator hook or upload gate. It does not post review comments; the interface is the diff you pipe in, the report you read and the exit code your CI branches on.",
+          "zh": "没有任何集成被声明为已接通。v0.2.0 交付的是 CLI，不是编辑器插件、GitHub App、托管面板、模拟器钩子或上传闸。它不会往评审里发评论；接口就是你管道里喂进去的 diff、你读到的报告，以及 CI 用来分支的退出码。"
         },
         "code": "git diff | node /path/to/libgate/dist/cli.js check --diff -"
       }

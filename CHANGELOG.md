@@ -5,6 +5,45 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-20
+
+Fixes the failure modes found while running libgate against agent-written diffs and
+repositories whose index or diff input is damaged. The command-line interface, rules and
+exit-code contract from 0.1.0 are unchanged.
+
+### Fixed
+
+- `libgate check --json` now emits one JSON failure document with `exitCode` 2, zero counts,
+  `findings: []` and the error message when `--diff` is missing or the diff stream cannot be
+  read. Human mode keeps the `error: ...` line on stderr with empty stdout and exits 2.
+- The unified-diff parser consumes each hunk by the old and new line counts in its header, so
+  an added line that begins with `++` is treated as code instead of a new-file header.
+- Comment and template-literal mask state now carries across hunks in the same file, and the
+  first hunk is seeded from the new-file content above its context when the project directory
+  is available. Constructs opened above the hunk context no longer produce false findings.
+- Regex literals are masked by the line lexer, including escapes and character classes, so
+  quotes, `//` and call-like text inside a regex cannot hide a real call or create a bogus
+  one; division expressions keep their existing handling.
+- Non-diff input, unexpected lines outside hunks, malformed hunk headers and truncated hunks
+  are rejected with a parse error. `check` reports exit 2 instead of a clean run; empty input
+  remains a valid clean diff.
+- `npm run data:build` writes the API index through a sibling temporary file and renames it
+  into place, and it regenerates successfully when the existing index is truncated or
+  unreadable instead of aborting with a parse error.
+- API index validation recomputes the annotated, plugin-only and unannotated tallies from the
+  `apis` records and rejects an index with empty `apis` or `privacy` maps or zero annotated
+  APIs.
+- Release metadata is aligned at 0.2.0 across `VERSION`, `package.json`, `package-lock.json`,
+  `CHANGELOG.md`, both READMEs, `docs/demo-results.json` and `web/site.json`.
+
+### Notes
+
+- The recorded demo and its step-by-step transcript were regenerated from the current CLI
+  against `examples/mini-program`.
+- Expanded regression coverage for the CLI failure paths, diff parsing (hunk counts, carried
+  masks, regex literals, malformed input), atomic index rebuilds and version lockstep; the
+  suite now has 89 tests.
+
 ## [0.1.0] - 2026-11-16
 
 First release. libgate 0.1.0 checks the added lines of a WeChat mini-program diff against the

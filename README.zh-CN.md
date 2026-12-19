@@ -19,7 +19,7 @@
 [![runtime](https://img.shields.io/badge/runtime-offline-0A8F4C?style=flat-square)](#配置)
 [![license](https://img.shields.io/badge/license-MIT-07C160?style=flat-square)](LICENSE)
 
-`v0.1.0` · [演示记录](docs/demo-results.json) · [十分钟上手](#快速开始)
+`v0.2.0` · [演示记录](docs/demo-results.json) · [十分钟上手](#快速开始)
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/alert-triangle.svg" height="18" alt=""> 为什么
 
@@ -68,8 +68,8 @@ node dist/cli.js --help
 从 release 附带的 tarball 安装:
 
 ```bash
-curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.1.0/libgate-0.1.0.tgz
-npm install --save-dev ./libgate-0.1.0.tgz
+curl -LO https://github.com/SuperMarioYL/libgate/releases/download/v0.2.0/libgate-0.2.0.tgz
+npm install --save-dev ./libgate-0.2.0.tgz
 npx libgate --help
 ```
 
@@ -93,7 +93,7 @@ libgate doctor
   libVersion            2.19.4 from project.config.json
   requiredPrivateInfos  (none declared)
   index dataVersion     2026.11.1
-  index retrievedAt     2026-11-16 (0 days ago)
+  index retrievedAt     2026-11-16 (33 days ago)
   index source          miniprogram-api-typings@5.3.1 (MIT)
   index members         505 annotated 427 · plugin-only 55 · unannotated 23
 ```
@@ -134,7 +134,7 @@ git diff | npx libgate check --diff -
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/player-play.svg" height="18" alt=""> 演示
 
-录制在 [`assets/demo.cast`](assets/demo.cast),来自 [`docs/demo.sh`](docs/demo.sh) 针对仓库示例项目的一次运行。实测时长 37.9 秒:`asciinema play assets/demo.cast`。这次录制的逐条记录(命令、输出和退出码)在 [`docs/demo-results.json`](docs/demo-results.json)。
+录制在 [`assets/demo.cast`](assets/demo.cast),来自 [`docs/demo.sh`](docs/demo.sh) 针对仓库示例项目的一次运行。实测时长 38.0 秒:`asciinema play assets/demo.cast`。这次录制的逐条记录(命令、输出和退出码)在 [`docs/demo-results.json`](docs/demo-results.json)。
 
 修复前,`libVersion` 2.19.4,智能体的 diff 被拦下:
 
@@ -214,7 +214,7 @@ git diff | npx libgate check --diff -
 
 ## <img src="https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/binary-tree.svg" height="18" alt=""> 路线图
 
-`0.1` 就是审查时的那道闸:目标解析、四条规则、表格、`--json` 和录制好的演示。后面主要是维护,不是堆功能:
+`0.2` 就是审查时的那道闸:目标解析、四条规则、表格、`--json` 和录制好的演示,并在 0.1 之后加固了 diff 解析器和 CLI 失败路径。后面主要是维护,不是堆功能:
 
 - 跟着每个 `miniprogram-api-typings` 版本刷新索引;平台 隐私接口 映射变化时复核隐私覆盖层。
 - 每次发布都带上数据刷新 diff,让索引可以被审计,而不是只能被相信。
