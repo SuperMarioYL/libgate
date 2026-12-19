@@ -1,6 +1,6 @@
 {
   "name": "libgate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review-time base-library and privacy checker for WeChat mini-program diffs",
   "license": "MIT",
   "type": "module",
