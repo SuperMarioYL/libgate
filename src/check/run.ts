@@ -1,6 +1,6 @@
 import { ProjectConfigError, resolveProjectTarget, type ProjectTarget } from '../config/target.js';
 import { WxApiIndexError, loadWxApiIndex } from '../wxdata/index.js';
-import { parseUnifiedDiff } from '../diff/parse.js';
+import { DiffParseError, parseUnifiedDiff } from '../diff/parse.js';
 import { checkCallSites, countFindings, type Finding } from './rules.js';
 
 export interface CheckResult {
@@ -47,7 +47,15 @@ export function checkDiff(diffText: string, projectDir: string): CheckResult {
     throw error;
   }
 
-  const scan = parseUnifiedDiff(diffText);
+  let scan;
+  try {
+    scan = parseUnifiedDiff(diffText, projectDir);
+  } catch (error) {
+    if (error instanceof DiffParseError) {
+      return failure(error.message);
+    }
+    throw error;
+  }
   const findings = checkCallSites(scan.sites, target, index);
   const { violations, advisories } = countFindings(findings);
 
@@ -64,7 +72,7 @@ export function checkDiff(diffText: string, projectDir: string): CheckResult {
   };
 }
 
-function failure(message: string): CheckResult {
+export function failure(message: string): CheckResult {
   return {
     exitCode: 2,
     findings: [],

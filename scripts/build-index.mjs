@@ -22,7 +22,7 @@
  * `retrievedAt` only moves when the typings package version changes (or the flag is
  * given), so `--check` is stable across days.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -357,12 +357,43 @@ function resolveRetrievedAt(typingsVersion, options) {
     return assertDate(options.retrievedAt, '--retrieved-at');
   }
   if (existsSync(INDEX_PATH)) {
-    const existing = readJson(INDEX_PATH);
-    if (existing?.source?.version === typingsVersion && typeof existing.retrievedAt === 'string') {
-      return assertDate(existing.retrievedAt, `${INDEX_LABEL} retrievedAt`);
+    try {
+      const existing = readJson(INDEX_PATH);
+      if (
+        existing?.source?.version === typingsVersion &&
+        typeof existing.retrievedAt === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(existing.retrievedAt) &&
+        !Number.isNaN(Date.parse(existing.retrievedAt))
+      ) {
+        return existing.retrievedAt;
+      }
+    } catch {
+      // A truncated or otherwise unreadable committed index must not abort a rebuild:
+      // fall through to a fresh date and let the atomic write replace the broken file.
     }
   }
   return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Write the serialized index to a sibling temporary file and rename it over the
+ * committed path only once the full payload is on disk, so an interrupted or failed
+ * write leaves the previous valid index byte-identical.
+ */
+function writeIndexAtomically(serialized) {
+  mkdirSync(dirname(INDEX_PATH), { recursive: true });
+  const tempPath = `${INDEX_PATH}.tmp-${process.pid}`;
+  try {
+    writeFileSync(tempPath, serialized);
+    renameSync(tempPath, INDEX_PATH);
+  } catch (error) {
+    try {
+      rmSync(tempPath, { force: true });
+    } catch {
+      // Keep the original failure; a leftover temp file is harmless next to the index.
+    }
+    throw error;
+  }
 }
 
 function serialize(index) {
@@ -412,8 +443,7 @@ function main() {
     );
   }
 
-  mkdirSync(dirname(INDEX_PATH), { recursive: true });
-  writeFileSync(INDEX_PATH, generated);
+  writeIndexAtomically(generated);
   console.log(
     `wrote ${INDEX_LABEL}: ${summary}; dataVersion ${index.dataVersion}, retrievedAt ${index.retrievedAt}, source ${TYPINGS_PACKAGE}@${typings.version}`,
   );

@@ -11,6 +11,10 @@ import { join } from 'node:path';
  *
  * Each hunk is consumed by the old/new line counts in its header, so an added line
  * whose content starts with `++` (emitted as `+++ ...`) is content, not a file header.
+ * Non-empty input must look like a unified diff: unexpected lines outside a hunk,
+ * malformed hunk lines, and hunks cut short by the input are rejected with
+ * `DiffParseError` instead of being silently ignored as a clean scan.
+ *
  * Comments, string literals, and regex literals are blanked out before matching, so an
  * API name quoted in a comment, string, or regex is not reported. A template literal's
  * literal text is blanked too, but its `${...}` interpolations are code, so a call
@@ -18,6 +22,14 @@ import { join } from 'node:path';
  * and reset only when a new file section starts. Dynamic calls (`wx[name]()`, aliases)
  * are out of scope for v0.1.
  */
+
+/** Raised when the input is not a unified diff or is truncated mid-hunk. */
+export class DiffParseError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'DiffParseError';
+  }
+}
 
 /** One literal `wx.<name>(` occurrence on an added line. */
 export interface CallSite {
@@ -53,6 +65,29 @@ const SCANNED_EXTENSIONS = ['.js', '.ts'];
 const WX_CALL = /(?<![\w$.])wx\.([A-Za-z_$][\w$]*)\s*\(/g;
 
 const HUNK_HEADER = /^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/;
+
+/** Extended header lines git emits between file sections, never inside a hunk. */
+const GIT_HEADER_PREFIXES = [
+  'diff --git ',
+  'index ',
+  'new file mode ',
+  'deleted file mode ',
+  'old mode ',
+  'new mode ',
+  'similarity index ',
+  'dissimilarity index ',
+  'rename from ',
+  'rename to ',
+  'copy from ',
+  'copy to ',
+  'Binary files ',
+];
+
+const NO_NEWLINE_MARKER = '\\ No newline at end of file';
+
+function isGitHeader(line: string): boolean {
+  return GIT_HEADER_PREFIXES.some((prefix) => line.startsWith(prefix));
+}
 
 /** Previous-token keywords after which a `/` starts a regex literal. */
 const REGEX_PREFIX_KEYWORDS = new Set([
@@ -112,6 +147,10 @@ interface MaskState {
 }
 
 export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffScan {
+  if (diffText.trim() === '') {
+    return { sites: [], addedLines: 0, files: [] };
+  }
+
   const sites: CallSite[] = [];
   const files: string[] = [];
   const seenFiles = new Set<string>();
@@ -124,15 +163,25 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
   let newLine = 0;
   let addedLines = 0;
   let firstHunk = true;
+  let sawStructure = false;
   let mask: MaskState = freshMask();
 
   const lines = diffText.split(/\r?\n/);
+  if (lines.length > 0 && (diffText.endsWith('\n') || diffText.endsWith('\r'))) {
+    lines.pop();
+  }
+
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index] ?? '';
 
     if (!inHunk) {
+      if (line.startsWith(NO_NEWLINE_MARKER)) {
+        continue;
+      }
+
       const hunk = HUNK_HEADER.exec(line);
       if (hunk !== null) {
+        sawStructure = true;
         oldRemaining = hunk[2] === undefined ? 1 : Number(hunk[2]);
         newRemaining = hunk[4] === undefined ? 1 : Number(hunk[4]);
         newLine = Number(hunk[3]);
@@ -147,6 +196,7 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
       }
 
       if (line.startsWith('diff --git ') || line.startsWith('--- ')) {
+        sawStructure = true;
         file = null;
         scanning = false;
         mask = freshMask();
@@ -155,6 +205,7 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
       }
 
       if (line.startsWith('+++ ')) {
+        sawStructure = true;
         file = newFilePath(line.slice(4));
         scanning = file !== null && isScanned(file);
         mask = freshMask();
@@ -163,8 +214,14 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
           seenFiles.add(file);
           files.push(file);
         }
+        continue;
       }
-      continue;
+
+      if (isGitHeader(line)) {
+        continue;
+      }
+
+      throw new DiffParseError(`not a unified diff: unexpected line ${index + 1}`);
     }
 
     // Inside a hunk: the first character is the marker, the rest is file content.
@@ -173,9 +230,19 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
     if (marker === '\\') {
       continue;
     }
+    if (marker !== '+' && marker !== '-' && marker !== ' ' && marker !== '') {
+      throw new DiffParseError(
+        `malformed hunk line ${index + 1}: expected '+', '-', or a space marker`,
+      );
+    }
 
     const content = line.slice(1);
     if (marker === '+') {
+      if (newRemaining <= 0) {
+        throw new DiffParseError(
+          `hunk line ${index + 1} exceeds the new-line count in its header`,
+        );
+      }
       newRemaining -= 1;
       const lineNumber = newLine;
       newLine += 1;
@@ -194,10 +261,20 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
       }
     } else if (marker === '-') {
       // Deleted content is not in the new file, including its lexical state.
+      if (oldRemaining <= 0) {
+        throw new DiffParseError(
+          `hunk line ${index + 1} exceeds the old-line count in its header`,
+        );
+      }
       oldRemaining -= 1;
     } else {
       // Context line (` `), including tools that emit an empty context line. It is part
       // of the new file, so it advances the new-file line number and the mask state.
+      if (oldRemaining <= 0 || newRemaining <= 0) {
+        throw new DiffParseError(
+          `hunk line ${index + 1} exceeds the line counts in its header`,
+        );
+      }
       oldRemaining -= 1;
       newRemaining -= 1;
       newLine += 1;
@@ -206,9 +283,18 @@ export function parseUnifiedDiff(diffText: string, projectDir?: string): DiffSca
       }
     }
 
-    if (oldRemaining <= 0 && newRemaining <= 0) {
+    if (oldRemaining === 0 && newRemaining === 0) {
       inHunk = false;
     }
+  }
+
+  if (inHunk) {
+    throw new DiffParseError(
+      `truncated unified diff: hunk ends with ${oldRemaining} old and ${newRemaining} new lines still expected`,
+    );
+  }
+  if (!sawStructure) {
+    throw new DiffParseError('not a unified diff: no file or hunk header found');
   }
 
   return { sites, addedLines, files };

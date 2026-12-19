@@ -1,10 +1,22 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { runCheck } from '../src/cli.js';
 import { checkDiff } from '../src/check/run.js';
-import { parseUnifiedDiff } from '../src/diff/parse.js';
+import { DiffParseError, parseUnifiedDiff } from '../src/diff/parse.js';
+import { loadWxApiIndex } from '../src/wxdata/index.js';
 
 /**
  * Provenance contract for the committed API table.
@@ -30,6 +42,9 @@ const DATA_DIR = fileURLToPath(new URL('../data', import.meta.url));
 const INDEX_FILE = fileURLToPath(new URL('../data/wx-api-index.json', import.meta.url));
 const PACKAGE_FILE = fileURLToPath(new URL('../package.json', import.meta.url));
 const FIXTURES = fileURLToPath(new URL('./fixtures', import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const EXAMPLE_PROJECT = join(REPO_ROOT, 'examples', 'mini-program');
+const EXAMPLE_DIFF = join(EXAMPLE_PROJECT, 'agent.diff');
 
 const dataDirPresent = existsSync(DATA_DIR);
 const indexFilePresent = existsSync(INDEX_FILE);
@@ -153,7 +168,7 @@ describe('diff parser behavior', () => {
 
   it('masks regex literals before scanning the rest of the line', () => {
     const file = 'pages/a.js';
-    const header = [`--- a/${file}`, `+++ b/${file}`, '@@ -1,1 +1,1 @@'];
+    const header = [`--- a/${file}`, `+++ b/${file}`, '@@ -0,0 +1,1 @@'];
     const scan = (source: string) => parseUnifiedDiff([...header, `+${source}`].join('\n'));
     const escapedSlashes = String.raw`if (!/^https?:\/\//.test(url)) wx.getFuzzyLocation({});`;
     const quoteClass = "if (/[\"']/.test(v)) wx.getFuzzyLocation({});";
@@ -266,5 +281,354 @@ describe('diff parser behavior', () => {
     );
 
     expect(scan.sites).toEqual([]);
+  });
+});
+
+function captureIO(): {
+  io: { stdout: (text: string) => void; stderr: (text: string) => void };
+  stdout: () => string;
+  stderr: () => string;
+} {
+  let out = '';
+  let err = '';
+  return {
+    io: {
+      stdout: (text) => {
+        out += text;
+      },
+      stderr: (text) => {
+        err += text;
+      },
+    },
+    stdout: () => out,
+    stderr: () => err,
+  };
+}
+
+describe('checkDiff project-directory seeding (m7)', () => {
+  const projectConfig = {
+    'project.config.json': JSON.stringify({ libVersion: '2.19.4' }),
+    'app.json': JSON.stringify({ requiredPrivateInfos: [] }),
+  };
+
+  it('masks the short-hunk block-comment trigger through checkDiff', () => {
+    withFileTree(
+      {
+        ...projectConfig,
+        'pages/a.js': [
+          '/*',
+          ' * comment',
+          ' * comment',
+          ' * comment',
+          ' * comment',
+          ' * comment',
+          ' * context',
+          ' * example',
+          ' * tail',
+          ' */',
+        ].join('\n'),
+      },
+      (dir) => {
+        const result = checkDiff(
+          [
+            '--- a/pages/a.js',
+            '+++ b/pages/a.js',
+            '@@ -7,2 +7,3 @@',
+            '  * context',
+            '+ * wx.getFuzzyLocation({}) example',
+            '  * tail',
+          ].join('\n'),
+          dir,
+        );
+
+        expect(result.exitCode).toBe(0);
+        expect(result.callSites).toBe(0);
+        expect(result.findings).toEqual([]);
+      },
+    );
+  });
+
+  it('masks the short-hunk multi-line template trigger through checkDiff', () => {
+    withFileTree(
+      {
+        ...projectConfig,
+        'pages/t.js': [
+          'const hint = `',
+          '  line 1',
+          '  line 2',
+          '  line 3',
+          '  line 4',
+          '  line 5',
+          '  context',
+          '  added wx text',
+          '  tail',
+          '`;',
+        ].join('\n'),
+      },
+      (dir) => {
+        const result = checkDiff(
+          [
+            '--- a/pages/t.js',
+            '+++ b/pages/t.js',
+            '@@ -7,2 +7,3 @@',
+            '   context',
+            '+  wx.getFuzzyLocation({})',
+            '   tail',
+          ].join('\n'),
+          dir,
+        );
+
+        expect(result.exitCode).toBe(0);
+        expect(result.callSites).toBe(0);
+        expect(result.findings).toEqual([]);
+      },
+    );
+  });
+
+  it('still reports a bare call seeded with code above the hunk', () => {
+    withFileTree(
+      {
+        ...projectConfig,
+        'pages/a.js': '/*\n * comment\n */\nconst a = 1;',
+      },
+      (dir) => {
+        const result = checkDiff(
+          [
+            '--- a/pages/a.js',
+            '+++ b/pages/a.js',
+            '@@ -4,1 +4,2 @@',
+            ' const a = 1;',
+            '+wx.getFuzzyLocation({});',
+          ].join('\n'),
+          dir,
+        );
+
+        expect(result.exitCode).toBe(1);
+        expect(result.findings[0]).toMatchObject({ rule: 'not-in-libVersion' });
+      },
+    );
+  });
+});
+
+describe('libgate check CLI failure paths (m4)', () => {
+  const missing = join(FIXTURES, 'missing.patch');
+
+  it('emits one JSON failure document when --diff is unreadable or omitted', () => {
+    const cases = [
+      { diff: missing, project: FIXTURES, json: true },
+      { project: FIXTURES, json: true },
+    ];
+    for (const options of cases) {
+      const capture = captureIO();
+      const code = runCheck(options, capture.io);
+      expect(code).toBe(2);
+      expect(capture.stderr()).toBe('');
+      const report = JSON.parse(capture.stdout()) as Record<string, unknown>;
+      expect(report).toMatchObject({
+        exitCode: 2,
+        violations: 0,
+        advisories: 0,
+        addedLines: 0,
+        callSites: 0,
+        findings: [],
+      });
+      expect(typeof report.error).toBe('string');
+      expect((report.error as string).length).toBeGreaterThan(0);
+      if ('diff' in options) {
+        expect(report.error).toMatch(/cannot read .*missing\.patch/);
+      } else {
+        expect(report.error).toMatch(/--diff/);
+      }
+    }
+  });
+
+  it('keeps human-mode early failures on stderr with empty stdout', () => {
+    const cases = [{ diff: missing, project: FIXTURES }, { project: FIXTURES }];
+    for (const options of cases) {
+      const capture = captureIO();
+      const code = runCheck(options, capture.io);
+      expect(code).toBe(2);
+      expect(capture.stdout()).toBe('');
+      expect(capture.stderr()).toMatch(/^error: /);
+      if ('diff' in options) {
+        expect(capture.stderr()).toContain('cannot read');
+      } else {
+        expect(capture.stderr()).toContain('--diff');
+      }
+    }
+  });
+
+  it('keeps readable-diff and unusable-project JSON rendering unchanged', () => {
+    const readable = captureIO();
+    const code = runCheck(
+      { diff: join(FIXTURES, 'agent-diff.patch'), project: FIXTURES, json: true },
+      readable.io,
+    );
+    expect(code).toBe(1);
+    expect(readable.stderr()).toBe('');
+    const report = JSON.parse(readable.stdout()) as Record<string, unknown>;
+    expect(report).toMatchObject({ exitCode: 1, error: null, violations: 2, advisories: 1 });
+    expect(Array.isArray(report.findings)).toBe(true);
+
+    withFileTree({}, (dir) => {
+      const broken = captureIO();
+      const brokenCode = runCheck(
+        { diff: join(FIXTURES, 'agent-diff.patch'), project: dir, json: true },
+        broken.io,
+      );
+      expect(brokenCode).toBe(2);
+      const brokenReport = JSON.parse(broken.stdout()) as Record<string, unknown>;
+      expect(brokenReport).toMatchObject({ exitCode: 2, findings: [] });
+      expect(brokenReport.error).toContain('no project.config.json');
+    });
+  });
+});
+
+describe('diff parser rejection of malformed input (m9)', () => {
+  const truncatedAfterHeader = ['--- a/pages/a.js', '+++ b/pages/a.js', '@@ -1,3 +1,3 @@'].join(
+    '\n',
+  );
+  const truncatedMidHunk = [truncatedAfterHeader, '+wx.getFuzzyLocation({});'].join('\n');
+
+  it('rejects non-diff input and truncated hunks with a parse error', () => {
+    expect(() => parseUnifiedDiff('# libgate\n\nnot a diff\n')).toThrow(DiffParseError);
+    expect(() => parseUnifiedDiff('fatal: not a git repository\n')).toThrow(DiffParseError);
+    expect(() => parseUnifiedDiff(truncatedAfterHeader)).toThrow(DiffParseError);
+    expect(() => parseUnifiedDiff(truncatedMidHunk)).toThrow(DiffParseError);
+  });
+
+  it('maps parse errors to checkDiff exit 2 and CLI rendering', () => {
+    const result = checkDiff(truncatedMidHunk, FIXTURES);
+    expect(result.exitCode).toBe(2);
+    expect(result.error).toBeTruthy();
+    expect(result.findings).toEqual([]);
+
+    withFileTree(
+      {
+        'README.md': '# libgate\n\nThis is documentation, not a diff.\n',
+        'truncated.diff': truncatedMidHunk,
+      },
+      (dir) => {
+        for (const name of ['README.md', 'truncated.diff']) {
+          const capture = captureIO();
+          const code = runCheck({ diff: join(dir, name), project: FIXTURES, json: true }, capture.io);
+          expect(code).toBe(2);
+          expect(capture.stderr()).toBe('');
+          const report = JSON.parse(capture.stdout()) as Record<string, unknown>;
+          expect(report.exitCode).toBe(2);
+          expect(typeof report.error).toBe('string');
+          expect((report.error as string).length).toBeGreaterThan(0);
+          expect(report.findings).toEqual([]);
+        }
+
+        const human = captureIO();
+        const humanCode = runCheck(
+          { diff: join(dir, 'truncated.diff'), project: FIXTURES },
+          human.io,
+        );
+        expect(humanCode).toBe(2);
+        expect(human.stderr()).toBe('');
+        expect(human.stdout()).toContain('error:');
+        expect(human.stdout()).not.toContain('0 violations');
+      },
+    );
+  });
+
+  it('keeps empty, clean, and example diffs working', () => {
+    expect(checkDiff('', FIXTURES).exitCode).toBe(0);
+
+    const clean = checkDiff(
+      [
+        '--- a/pages/nearby/index.js',
+        '+++ b/pages/nearby/index.js',
+        '@@ -1,1 +1,2 @@',
+        ' Page({});',
+        '+wx.stopPullDownRefresh();',
+      ].join('\n'),
+      FIXTURES,
+    );
+    expect(clean.exitCode).toBe(0);
+
+    const example = checkDiff(readFileSync(EXAMPLE_DIFF, 'utf8'), EXAMPLE_PROJECT);
+    expect(example.exitCode).toBe(1);
+    expect(example.violations).toBe(2);
+  });
+});
+
+function withIndexRepo(files: Record<string, string>, run: (dir: string) => void): void {
+  const dir = mkdtempSync(join(tmpdir(), 'libgate-index-repo-'));
+  try {
+    mkdirSync(join(dir, 'scripts'), { recursive: true });
+    mkdirSync(join(dir, 'data'), { recursive: true });
+    writeFileSync(join(dir, 'package.json'), readFileSync(PACKAGE_FILE));
+    writeFileSync(join(dir, 'scripts', 'build-index.mjs'), readFileSync(INDEX_SCRIPT));
+    symlinkSync(join(REPO_ROOT, 'node_modules'), join(dir, 'node_modules'), 'dir');
+    for (const [relative, content] of Object.entries(files)) {
+      const target = join(dir, relative);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, content);
+    }
+    run(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const INDEX_SCRIPT = join(REPO_ROOT, 'scripts', 'build-index.mjs');
+
+function runBuildIndex(dir: string, args: string[] = []) {
+  return spawnSync(process.execPath, [join(dir, 'scripts', 'build-index.mjs'), ...args], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
+}
+
+describe('index build recovery and atomic write (m6)', () => {
+  const validIndex = readFileSync(INDEX_FILE, 'utf8');
+
+  it('rebuilds a valid index from a truncated or empty file', () => {
+    for (const broken of [validIndex.slice(0, 40), '']) {
+      withIndexRepo({ 'data/wx-api-index.json': broken }, (dir) => {
+        const built = runBuildIndex(dir);
+        expect(built.status).toBe(0);
+        expect(built.stderr).not.toContain('SyntaxError');
+
+        const rebuiltPath = join(dir, 'data', 'wx-api-index.json');
+        const index = loadWxApiIndex(rebuiltPath);
+        expect(index.source.version).toBe(pinnedTypingsVersion());
+        expect(index.dataVersion).toBe((JSON.parse(validIndex) as { dataVersion: string }).dataVersion);
+
+        const check = runBuildIndex(dir, ['--check']);
+        expect(check.status).toBe(0);
+        expect(check.stdout).toContain('data:check:');
+      });
+    }
+  });
+
+  it('keeps the valid committed index intact and stable on regeneration', () => {
+    withIndexRepo({ 'data/wx-api-index.json': validIndex }, (dir) => {
+      const built = runBuildIndex(dir);
+      expect(built.status).toBe(0);
+      expect(built.stdout).toContain('wrote data/wx-api-index.json');
+      expect(readFileSync(join(dir, 'data', 'wx-api-index.json'), 'utf8')).toBe(validIndex);
+
+      const check = runBuildIndex(dir, ['--check']);
+      expect(check.status).toBe(0);
+      expect(check.stdout).toContain('data:check:');
+    });
+  });
+
+  it('leaves the previous index byte-identical when the write fails before rename', () => {
+    withIndexRepo({ 'data/wx-api-index.json': validIndex }, (dir) => {
+      const dataDir = join(dir, 'data');
+      chmodSync(dataDir, 0o555);
+      try {
+        const result = runBuildIndex(dir);
+        expect(result.status).not.toBe(0);
+        expect(readFileSync(join(dataDir, 'wx-api-index.json'), 'utf8')).toBe(validIndex);
+      } finally {
+        chmodSync(dataDir, 0o755);
+      }
+    });
   });
 });

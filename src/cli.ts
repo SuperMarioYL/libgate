@@ -1,15 +1,68 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Command, CommanderError } from 'commander';
 import pc from 'picocolors';
 import { doctorReport } from './doctor.js';
-import { checkDiff } from './check/run.js';
+import { checkDiff, failure } from './check/run.js';
 import { renderHuman, renderJson } from './report/render.js';
 
 interface CheckOptions {
   diff?: string;
   project: string;
   json?: boolean;
+}
+
+interface CheckIO {
+  stdout: (text: string) => void;
+  stderr: (text: string) => void;
+}
+
+const processIO: CheckIO = {
+  stdout: (text) => process.stdout.write(text),
+  stderr: (text) => process.stderr.write(text),
+};
+
+/**
+ * Render an early diff-argument or diff-read failure through the same renderer as
+ * checkDiff: --json emits one failure document on stdout, human mode keeps the error
+ * on stderr with empty stdout, and both exit 2.
+ */
+function reportFailure(message: string, json: boolean | undefined, io: CheckIO): number {
+  const result = failure(message);
+  if (json) {
+    io.stdout(renderJson(result));
+  } else {
+    io.stderr(`${renderHuman(result)}\n`);
+  }
+  return result.exitCode;
+}
+
+export function runCheck(options: CheckOptions, io: CheckIO = processIO): number {
+  if (options.diff === undefined) {
+    return reportFailure(
+      'check needs --diff <path>; use --diff - to read stdin',
+      options.json,
+      io,
+    );
+  }
+
+  let diffText: string;
+  try {
+    diffText = options.diff === '-' ? readFileSync(0, 'utf8') : readFileSync(options.diff, 'utf8');
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    const source = options.diff === '-' ? 'stdin' : options.diff;
+    return reportFailure(`cannot read ${source}: ${reason}`, options.json, io);
+  }
+
+  const result = checkDiff(diffText, resolve(options.project));
+  if (options.json) {
+    io.stdout(renderJson(result));
+  } else {
+    io.stdout(`${renderHuman(result)}\n`);
+  }
+  return result.exitCode;
 }
 
 async function main(argv: string[]): Promise<void> {
@@ -39,30 +92,7 @@ async function main(argv: string[]): Promise<void> {
     .option('--project <dir>', 'mini-program project directory', '.')
     .option('--json', 'emit a machine-readable finding list')
     .action((options: CheckOptions) => {
-      if (options.diff === undefined) {
-        console.error(`${pc.red('error:')} check needs --diff <path>; use --diff - to read stdin`);
-        process.exitCode = 2;
-        return;
-      }
-
-      let diffText: string;
-      try {
-        diffText = options.diff === '-' ? readFileSync(0, 'utf8') : readFileSync(options.diff, 'utf8');
-      } catch (error) {
-        const reason = error instanceof Error ? error.message : String(error);
-        const source = options.diff === '-' ? 'stdin' : options.diff;
-        console.error(`${pc.red('error:')} cannot read ${source}: ${reason}`);
-        process.exitCode = 2;
-        return;
-      }
-
-      const result = checkDiff(diffText, resolve(options.project));
-      if (options.json) {
-        process.stdout.write(renderJson(result));
-      } else {
-        console.log(renderHuman(result));
-      }
-      process.exitCode = result.exitCode;
+      process.exitCode = runCheck(options);
     });
 
   try {
@@ -77,7 +107,21 @@ async function main(argv: string[]): Promise<void> {
   }
 }
 
-main(process.argv).catch((error: unknown) => {
-  console.error(`${pc.red('error:')} ${error instanceof Error ? error.message : String(error)}`);
-  process.exitCode = 2;
-});
+function isEntryPoint(): boolean {
+  const invoked = process.argv[1];
+  if (invoked === undefined) {
+    return false;
+  }
+  try {
+    return realpathSync(invoked) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return resolve(invoked) === fileURLToPath(import.meta.url);
+  }
+}
+
+if (isEntryPoint()) {
+  main(process.argv).catch((error: unknown) => {
+    console.error(`${pc.red('error:')} ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 2;
+  });
+}

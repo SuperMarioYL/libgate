@@ -53,7 +53,7 @@ describe('unified diff parsing', () => {
         'diff --git a/pages/a.js b/pages/a.js',
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -10,4 +10,4 @@',
+        '@@ -10,3 +10,3 @@',
         ' const kept = 1;',
         '-wx.chooseAddress({});',
         '+wx.getFuzzyLocation({});',
@@ -91,7 +91,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.ts',
         '+++ b/pages/a.ts',
-        '@@ -1,1 +1,1 @@',
+        '@@ -0,0 +1,1 @@',
         '+const w = wx.getLocation({}); app.wx.navigateTo({}); mywx.login();',
       ]),
     );
@@ -104,7 +104,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,7 @@',
+        '@@ -0,0 +1,7 @@',
         '+// wx.getFuzzyLocation({});',
         '+const message = "wx.chooseAddress({})";',
         '+/* hidden for now',
@@ -123,7 +123,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,2 @@',
+        '@@ -0,0 +1,2 @@',
         '+const message = `location: ${wx.getFuzzyLocation({})}`;',
         '+const plain = `wx.getFuzzyLocation({})`;',
       ]),
@@ -137,7 +137,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,5 @@',
+        '@@ -0,0 +1,5 @@',
         '+const hint = `',
         '+  call wx.getFuzzyLocation({}) here',
         '+  and wx.chooseAddress({}) too',
@@ -154,7 +154,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,2 @@',
+        '@@ -0,0 +1,2 @@',
         "+wx.authorize({ scope: 'scope.writePhotosAlbum' });",
         '+wx.navigateTo({ url: "/pages/next/index" });',
       ]),
@@ -171,7 +171,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,4 @@',
+        '@@ -0,0 +1,4 @@',
         "+wx.authorize({ success() {}, scope: 'scope.userLocation' });",
         "+wx.authorize({ fail: (err) => console.warn(err), scope: \"scope.camera\" });",
         "+wx.authorize({ scope: `scope.record` });",
@@ -192,7 +192,7 @@ describe('unified diff parsing', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,5 @@',
+        '@@ -0,0 +1,5 @@',
         '+wx.authorize({ scope: requestedScope });',
         '+wx.authorize({ scope: `scope.${kind}` });',
         '+wx.authorize({ options: { scope: "scope.userLocation" } });',
@@ -374,7 +374,7 @@ describe('call-site rules', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,2 @@',
+        '@@ -0,0 +1,2 @@',
         "+wx.authorize({scope:'scope.userLocation'});",
         "+wx.authorize({ success(){}, scope:'scope.userLocation' });",
       ]),
@@ -397,7 +397,7 @@ describe('call-site rules', () => {
       diff([
         '--- a/pages/a.js',
         '+++ b/pages/a.js',
-        '@@ -1,1 +1,5 @@',
+        '@@ -0,0 +1,5 @@',
         "+wx.authorize({ scope: 'scope.userLocation' });",
         '+wx.authorize({',
         '+  success() {},',
